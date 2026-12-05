@@ -70,6 +70,8 @@ f8d3513 (2026-12-05). Scripts in the home bench (`repro-upstream/`); outputs `re
 ## Suggested order (after the repro pass)
 
 1. Issues: SGLang ViT OOM (with the repro sequence), vLLM `max_num_seqs` at 1M (with the numbers above).
+   Facts packets: [sglang-vit-batch-oom](docs/upstream/packets/sglang-vit-batch-oom.md),
+   [vllm-max-num-seqs-1m](docs/upstream/packets/vllm-max-num-seqs-1m.md).
 2. Small PR once the SGLang issue is acknowledged: ViT patch budget as an `environ.py` `EnvInt`.
 3. Small issue: SGLang `nvfp4` error message.
 4. Docs: TokenSpeed parsers, SGLang cookbook DFlash2 cell. vLLM recipe verification waits for #72026.
