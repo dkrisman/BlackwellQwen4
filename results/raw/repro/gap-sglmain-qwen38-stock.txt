@@ -1,0 +1,21 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.8 - capped headroom 25.9 = 89.9 GiB -> OK
+boot ok=1 143s gpu 81663 MiB
+[2026-12-05 21:20:48 PID130] max_total_num_tokens=388700, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=29, context_len=262144, available_gpu_mem=16.07 GB
+text ~245K tok: ttft 61.64055418968201 prompt 199716: The first paragraph of the provided text states that product markets in Australia have become more concentrated over the past 15 years, raising questions about 
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 80448 MiB
+round1 single big.png: (29.378542184829712, 'ZEBRA 42', 16403)
+round1 parallel #0: ttft 48.57023763656616 prompt 16403: APPLE 11
+round1 parallel #1: ttft 77.58524918556213 prompt 16403: RIVER 12
+round1 parallel #2: ttft 106.6364004611969 prompt 16403: TIGER 13
+round1 parallel #3: ttft 116.5328094959259 prompt 16403: CLOUD 14
+round1 wall 116.8s
+round2 single big.png: (9.460833311080933, 'ZEBRA 42', 16403)
+round2 parallel #0: ttft 27.57462215423584 prompt 16403: APPLE 11
+round2 parallel #1: ttft 27.587344884872437 prompt 16403: RIVER 12
+round2 parallel #2: ttft 27.586691856384277 prompt 16403: TIGER 13
+round2 parallel #3: ttft 27.58626437187195 prompt 16403: CLOUD 14
+round2 wall 27.9s
+alive after: yes

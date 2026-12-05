@@ -19,7 +19,7 @@ services:
   repro-sglang-min:
     <<: *engine
     profiles: ["sglang-min"]
-    image: lmsysorg/sglang:qwen4
+    image: ${SGL_REPRO_IMAGE:-lmsysorg/sglang:qwen4}   # main-branch rerun: lmsysorg/sglang:latest
     container_name: repro-sglang-min
     ports: ["127.0.0.1:15187:8000"]
     environment:

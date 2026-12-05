@@ -8,8 +8,11 @@ repro), `bench/repro-upstream/gaps.sh` (all arms below); outputs `results/raw/re
 
 - Repo sgl-project/sglang. The failing code is generic multimodal scheduling plus the qwen3_vl vision tower, both
   unchanged on main (see Code), so the issue and PR go against **main**, not the `qwen4` branch.
-- The smallest repro (Qwen3.8-27B-FP8, two flags) uses a model main supports, so it can be rerun on a main image.
-  **Not done yet**: every arm here ran on the `qwen4` branch image.
+- Bug template: "The bug persists in the latest version", minimal repro (command + model), and
+  `python3 -m sglang.check_env` output ("Issues without this will be closed"). The smallest repro below was rerun on
+  the latest release image (1.0.0), whose crash-path code is byte-identical to main HEAD; its `check_env` output is in
+  `results/raw/repro/gap-sglmain-check_env.txt`.
+- A PR is judged against main HEAD: rebase and retest the patch on a main checkout or a `dev` (main) image, not 1.0.0.
 - Title format for PRs: `[Type] scope: title`. Fork PRs need a maintainer to add `run-ci` / `/approve-ci` per push.
 - New env knobs must be `SGLANG_*` `EnvInt` entries in `python/sglang/srt/environ.py`; per-deployment knobs go in
   server args. Precedent: `SGLANG_MINIMAX_VIT_TOKEN_BLOCK = EnvInt(32768)` (main `environ.py:2702-2703`).
@@ -92,6 +95,36 @@ Traceback (trimmed to sglang frames): `scheduler.run_batch` -> `tp_worker.forwar
 Patched, same args: round 1 TTFTs 48.3 / 77.2 / 106.1 / 116.0 s (the scheduler admitted them in separate steps),
 round 2 all four 27.4 s (one step, 4 images in groups of one); all answers correct; server alive.
 
+### Same repro on the latest release (`lmsysorg/sglang:latest`)
+
+| | |
+|---|---|
+| image | `lmsysorg/sglang:latest` digest `sha256:02dea624d027bf1ecd8bbab4638b7c8481f8bb90a882c5b187e609c6b7110c97`, created 2026-12-01, sglang 1.0.0, commit `168f85b3` (2026-11-30, release branch), torch 2.14.1+cu130, flashinfer 0.7.4, transformers 5.19.0 |
+| vs main | `mm_schedule._batch_encode_per_image_misses` and `qwen3_vl._get_visual_feature` byte-identical to main HEAD `6860abbd` (2026-12-05); other parts of `qwen3_vl.py` (41 diff lines) and `mm_utils.py` (263) differ |
+| patch | `vitchunk.patch` applies at offset -10 (`patches/sglang-vitchunk/qwen3_vl.v1.0.0.py`) |
+
+Same args and sequence as above (`gap-sglmain-*`):
+
+| arm | available_gpu_mem | result |
+|---|---|---|
+| stock, `--context-length 262144 --mem-fraction-static 0.91` | 5.23 GB | `big.png` OK (29.2 s); 4 parallel -> HTTP 500 x4 after 26.2 s; server down |
+| patched, same | 5.23 GB | pass; round 1 TTFT 48.4 / 77.2 / 106.1 / 116.0 s, round 2 all 27.4 s |
+| stock, `--context-length 262144` (default mem) | 16.07 GB | pass; round 2 all 27.6 s |
+
+```
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of
+which 1.02 GiB is free. ... this process has 91.75 GiB memory in use. Of the allocated memory 89.51 GiB is allocated
+by PyTorch, with 1.50 GiB allocated in private pools (e.g., CUDA Graphs), and 630.31 MiB is reserved by PyTorch but
+unallocated.
+```
+
+Frames (1.0.0 line numbers): `scheduler.run_batch:5436` -> `tp_worker.forward_batch_generation:689` ->
+`model_runner._forward_raw:2191` -> `prefill_cuda_graph_runner.execute:2562` -> `_execute_body_capture:2426` ->
+`qwen3_vl.forward:1628` -> `mm_utils.general_mm_embed_routine:951` -> `prepare_mm_inputs:843` ->
+`embed_mm_inputs:588` -> `mm_schedule.get_embedding_and_mask:812` -> `_get_chunked_prefill_embedding:669` ->
+`_batch_encode_per_image_misses:456` -> `qwen3_vl.get_image_feature:1421` -> `_get_visual_feature:1446` ->
+`visual forward:987` -> `:279` -> `:172`.
+
 ### First repro: Qwen4 DFlash config
 
 Server args that matter (from the `server_args=` log line): `kv_cache_dtype='fp4_e4m3_block16'`,
@@ -151,5 +184,5 @@ Open questions a maintainer will likely raise:
 
 ## Not measured
 
-- A main-branch image (the Qwen3.8 repro makes this possible; needs pulling a main image).
+- A main-HEAD build (`dev` tag or source); only the release image, whose crash-path code matches main.
 - Other GPUs and smaller images (we used only 4096x4096); the default-memory headroom on smaller cards.
