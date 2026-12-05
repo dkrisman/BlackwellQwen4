@@ -1,0 +1,8 @@
+sglang-warm depth 8K: 6141 tok, ttft 0.3s prefill 22303 t/s, decode 211.5 t/s
+sglang-warm depth 32K: 25969 tok, ttft 1.1s prefill 22835 t/s, decode 200.9 t/s
+sglang-warm depth 128K: 105824 tok, ttft 4.7s prefill 22464 t/s, decode 210.8 t/s
+sglang-warm depth 128K (cache hit): 105824 tok, ttft 4.7s prefill 22508 t/s, decode 203.9 t/s
+sglang-warm depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 804196 t/s, decode 198.4 t/s
+sglang-warm depth 256K: 207469 tok, ttft 9.6s prefill 21583 t/s, decode 204.0 t/s
+sglang-warm depth 512K: 485132 tok, ttft 24.8s prefill 19575 t/s, decode 211.4 t/s
+sglang-warm depth 1000K: 1019353 tok, ttft 60.8s prefill 16771 t/s, decode 213.3 t/s

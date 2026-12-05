@@ -1,0 +1,3 @@
+tokenspeed-pf-base depth 8K: 6141 tok, ttft 0.4s prefill 16936 t/s, decode 230.6 t/s
+tokenspeed-pf-base depth 512K: 485130 tok, ttft 36.4s prefill 13328 t/s, decode 218.8 t/s
+tokenspeed-pf-base depth 1000K: 1019353 tok, ttft 93.7s prefill 10873 t/s, decode 201.7 t/s

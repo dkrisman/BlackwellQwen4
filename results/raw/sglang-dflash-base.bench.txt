@@ -1,0 +1,29 @@
+sglang-dflash-base func reasoning_split: OK
+sglang-dflash-base func thinking_off: OK
+sglang-dflash-base func tool_nonstream: OK
+sglang-dflash-base func tool_stream: OK
+sglang-dflash-base decode story think=False#0: ttft 0.04s decode 169.4 t/s (913 tok)
+sglang-dflash-base decode story think=False#1: ttft 0.04s decode 170.0 t/s (908 tok)
+sglang-dflash-base decode code think=False#0: ttft 0.04s decode 484.8 t/s (1024 tok)
+sglang-dflash-base decode code think=False#1: ttft 0.04s decode 412.4 t/s (1024 tok)
+sglang-dflash-base decode math think=False#0: ttft 0.04s decode 413.0 t/s (782 tok)
+sglang-dflash-base decode math think=False#1: ttft 0.04s decode 419.0 t/s (1024 tok)
+sglang-dflash-base decode story think=True#0: ttft 0.04s decode 193.4 t/s (1024 tok)
+sglang-dflash-base decode story think=True#1: ttft 0.03s decode 208.6 t/s (1024 tok)
+sglang-dflash-base decode code think=True#0: ttft 0.04s decode 273.7 t/s (1024 tok)
+sglang-dflash-base decode code think=True#1: ttft 0.03s decode 266.7 t/s (1024 tok)
+sglang-dflash-base decode math think=True#0: ttft 0.04s decode 406.2 t/s (1024 tok)
+sglang-dflash-base decode math think=True#1: ttft 0.04s decode 397.0 t/s (1024 tok)
+sglang-dflash-base depth 8K: 6141 tok, ttft 0.3s prefill 23195 t/s, decode 245.4 t/s
+sglang-dflash-base depth 32K: 25969 tok, ttft 1.2s prefill 21916 t/s, decode 213.3 t/s
+sglang-dflash-base depth 128K: 105825 tok, ttft 4.6s prefill 22945 t/s, decode 198.5 t/s
+sglang-dflash-base depth 128K (cache hit): 105825 tok, ttft 4.6s prefill 23038 t/s, decode 208.4 t/s
+sglang-dflash-base depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2261361 t/s, decode 193.1 t/s
+sglang-dflash-base depth 256K: 207469 tok, ttft 9.4s prefill 22150 t/s, decode 175.6 t/s
+sglang-dflash-base depth 512K: 485132 tok, ttft 23.8s prefill 20363 t/s, decode 196.2 t/s
+sglang-dflash-base depth 1000K: 1 tok, ttft 0.3s prefill 4 t/s, decode 0.0 t/s
+sglang-dflash-base needle @1 tok: FAIL ('')
+sglang-dflash-base conc 1: aggregate 176 t/s, per stream 177.5 t/s
+sglang-dflash-base conc 4: aggregate 444 t/s, per stream 116.6 t/s
+sglang-dflash-base conc 8: aggregate 705 t/s, per stream 95.9 t/s
+sglang-dflash-base conc 16: aggregate 953 t/s, per stream 66.0 t/s

@@ -1,0 +1,16 @@
+tokenspeed-dflash-hostmem-stock decode story think=False#0: ttft 0.05s decode 176.7 t/s (934 tok)
+tokenspeed-dflash-hostmem-stock decode code think=False#0: ttft 0.05s decode 426.3 t/s (1024 tok)
+tokenspeed-dflash-hostmem-stock decode math think=False#0: ttft 0.05s decode 414.9 t/s (884 tok)
+tokenspeed-dflash-hostmem-stock decode story think=True#0: ttft 0.05s decode 197.5 t/s (1024 tok)
+tokenspeed-dflash-hostmem-stock decode code think=True#0: ttft 0.05s decode 245.0 t/s (1024 tok)
+tokenspeed-dflash-hostmem-stock decode math think=True#0: ttft 0.05s decode 424.2 t/s (1024 tok)
+tokenspeed-dflash-hostmem-stock depth 8K: 6141 tok, ttft 0.4s prefill 17173 t/s, decode 290.3 t/s
+tokenspeed-dflash-hostmem-stock depth 128K: 105824 tok, ttft 6.6s prefill 16111 t/s, decode 202.2 t/s
+tokenspeed-dflash-hostmem-stock depth 128K (cache hit): 105824 tok, ttft 6.6s prefill 16047 t/s, decode 200.4 t/s
+tokenspeed-dflash-hostmem-stock depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 2070272 t/s, decode 202.2 t/s
+tokenspeed-dflash-hostmem-stock depth 512K: 485132 tok, ttft 36.4s prefill 13335 t/s, decode 225.1 t/s
+tokenspeed-dflash-hostmem-stock depth 1000K: 1019353 tok, ttft 93.4s prefill 10910 t/s, decode 239.0 t/s
+tokenspeed-dflash-hostmem-stock conc 1: aggregate 182 t/s, per stream 184.6 t/s
+tokenspeed-dflash-hostmem-stock conc 4: aggregate 437 t/s, per stream 111.1 t/s
+tokenspeed-dflash-hostmem-stock conc 8: aggregate 691 t/s, per stream 91.2 t/s
+tokenspeed-dflash-hostmem-stock conc 16: aggregate 1031 t/s, per stream 69.2 t/s

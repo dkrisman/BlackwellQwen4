@@ -1,0 +1,6 @@
+tokenspeed-pf-qsalogits depth 8K: 6141 tok, ttft 0.4s prefill 16972 t/s, decode 232.0 t/s
+tokenspeed-pf-qsalogits depth 128K: 105825 tok, ttft 6.4s prefill 16437 t/s, decode 192.7 t/s
+tokenspeed-pf-qsalogits depth 128K (cache hit): 105825 tok, ttft 6.4s prefill 16561 t/s, decode 196.4 t/s
+tokenspeed-pf-qsalogits depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 2078396 t/s, decode 199.6 t/s
+tokenspeed-pf-qsalogits depth 512K: 0 tok, ttft 21.1s prefill 0 t/s, decode 0.0 t/s
+tokenspeed-pf-qsalogits depth 1000K: ERROR <HTTPError 503: 'Service Unavailable'>

@@ -1,0 +1,441 @@
+# BlackwellQwen4: Qwen4-35B-A3B-FP8 on vLLM / SGLang / TokenSpeed, MTP and DFlash2, 1,048,576 context, on one
+# RTX PRO 6000 Blackwell (SM120, 96 GB). One profile at a time (each takes the whole GPU):
+#   docker compose --profile vllm up -d               # 127.0.0.1:15181  vllm/vllm-openai:qwen4          (recipe rtx_pro_6000)
+#   docker compose --profile vllm-dflash up -d        # 127.0.0.1:15186  local/vllm-openai:qwen4-dflash  (patches/vllm-dflash)
+#   docker compose --profile sglang up -d             # 127.0.0.1:15182  lmsysorg/sglang:qwen4           (cookbook rtxpro6000 fp8 mtp)
+#   docker compose --profile sglang-dflash up -d      # 127.0.0.1:15184  lmsysorg/sglang:qwen4
+#   docker compose --profile tokenspeed up -d         # 127.0.0.1:15183  local/tokenspeed:qwen4-5284403b5 (source build, 12.0a)
+#   docker compose --profile tokenspeed-dflash up -d  # 127.0.0.1:15185  local/tokenspeed:qwen4-5284403b5-dflash
+# Same checkpoint (Qwen/Qwen4-35B-A3B-FP8 @4d35041f), 1,048,576 context, qwen4 parsers, served model name qwen4.
+# Recipe flags kept as published; every deviation is marked "ours" with the reason. Paths: QWEN4_ROOT (.env).
+# Mounted files under patches/ replace files inside the images; each dir holds the full file + a .patch vs the image.
+
+x-engine: &engine
+  restart: "no"
+  runtime: nvidia
+  ipc: host
+  mem_limit: 64g                      # ours: vLLM idles at ~55 GiB host (52 GiB anon shared: pinned PLE + staging); 56g sat at the cap
+  memswap_limit: 64g                  # = mem_limit: no swap growth, OOM stays inside this cgroup
+  oom_score_adj: 800                  # if the host ever runs out anyway, the kernel kills the engine, not the desktop
+  ulimits:
+    core: 0                           # ours: no core dumps (a TokenSpeed abort made apport write a 13+ GB crash file)
+  environment: &env
+    NVIDIA_VISIBLE_DEVICES: all
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    MAX_JOBS: "4"                     # ours: JIT compile cap (container memory)
+  volumes: &vols
+    - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+
+services:
+  qwen4-vllm:
+    <<: *engine
+    profiles: ["vllm"]
+    image: vllm/vllm-openai:qwen4
+    container_name: qwen4-vllm
+    ports: ["127.0.0.1:15181:8000"]
+    environment:
+      <<: *env
+      VLLM_USE_RUST_FRONTEND: "1"
+      # ours (2026-12-05 queue36): Rust frontend limits. Stock body limit dropped a 5 min 1080p upload (65 MB base64, broken
+      # pipe); decoded-bytes 1 GiB rejected 4 x 2 min 1080p (1.5 GB decoded at 2 fps). Sized for 5 min 1080p. Leave
+      # SMG_VIDEO_MAX_DECODE_PIXELS unset: set, it counts ALL source frames (120 s 720p30 = 2.65G px) and rejects every clip.
+      VLLM_HTTP_MAX_REQUEST_BODY_SIZE: ${VLLM_BODY_MAX:-268435456}
+      SMG_VIDEO_MAX_INPUT_BYTES: ${SMG_VIDEO_MAX_INPUT:-268435456}
+      SMG_VIDEO_MAX_DECODED_BYTES: ${SMG_VIDEO_MAX_DECODED:-4294967296}
+      VLLM_CACHE_ROOT: /cache
+    volumes:
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+      - ${QWEN4_ROOT:-./data}/cache-vllm:/cache
+      # ours: PLE table in exact-size registered host memory when engram use_thp is on (vllm-hostmem/ngram_embedding.patch); no-op otherwise
+      - ./patches/vllm-hostmem/ngram_embedding.py:/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/common/ngram_embedding.py:ro
+    entrypoint: ["vllm", "serve", "/model"]
+    command:
+      - "--served-model-name"
+      - "qwen4"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--trust-remote-code"
+      - "--enable-prefix-caching"
+      - "--tensor-parallel-size"
+      - "1"
+      - "--max-model-len"
+      - "1048576"                     # ours: recipe says auto; pinned so a short fit fails loudly
+      - "${VLLM_AUTOTUNE_FLAG:---disable-flashinfer-autotune}"  # recipe; VLLM_AUTOTUNE_FLAG=--enable-prefix-caching (a no-op repeat) = autotune on
+      - "--kv-cache-dtype"
+      - "nvfp4"
+      - "--attention-config.indexer_kv_dtype"
+      - "fp8"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "qwen4"
+      - "--reasoning-parser"
+      - "qwen4"
+      - "--max-num-seqs"              # ours: 128 (auto = 1024 on a 96 GB GPU); sizes two pinned host buffers + frees GPU for KV
+      - "${VLLM_MAX_SEQS:-128}"       #   (4 + 12 MiB/slot at 1M: 1024 slots = 4 + 16 GiB pinned, 128 = 0.5 + 2; A/B 2026-12-04)
+      - "--gpu-memory-utilization"    # ours (2026-12-05 queue36/37): auto 1.0 -> one 4096^2 image OOM'd EngineCore in the ViT (the
+      - "${VLLM_GPU_UTIL:-0.95}"      #   extensible KV cache caps torch at its profiled peak, which misses the max-image ViT
+                                      #   transient). 0.98 = no-op (device-bound sizing still wins); 0.95 withholds 1.44 GiB:
+                                      #   KV 7.34M -> 7.12M tokens, 4096^2 images + videos pass
+      - "--engram-config"             # ours: default = exact-size THP PLE table (-12.9 GiB host, A/B 2026-12-04); VLLM_ENGRAM={} = stock
+      - '${VLLM_ENGRAM:-{"use_thp": true}}'
+      - "--speculative-config"
+      - '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 1800s
+
+  qwen4-vllm-dflash:
+    <<: *engine
+    profiles: ["vllm-dflash"]
+    image: local/vllm-openai:qwen4-dflash   # + ours: Qwen4 DFLASH taps (vllm-dflash/qwen4-dflash.patch)
+    container_name: qwen4-vllm-dflash
+    ports: ["127.0.0.1:15186:8000"]
+    environment:
+      <<: *env
+      VLLM_USE_RUST_FRONTEND: "1"
+      # ours (2026-12-05 queue36): Rust frontend limits. Stock body limit dropped a 5 min 1080p upload (65 MB base64, broken
+      # pipe); decoded-bytes 1 GiB rejected 4 x 2 min 1080p (1.5 GB decoded at 2 fps). Sized for 5 min 1080p. Leave
+      # SMG_VIDEO_MAX_DECODE_PIXELS unset: set, it counts ALL source frames (120 s 720p30 = 2.65G px) and rejects every clip.
+      VLLM_HTTP_MAX_REQUEST_BODY_SIZE: ${VLLM_BODY_MAX:-268435456}
+      SMG_VIDEO_MAX_INPUT_BYTES: ${SMG_VIDEO_MAX_INPUT:-268435456}
+      SMG_VIDEO_MAX_DECODED_BYTES: ${SMG_VIDEO_MAX_DECODED:-4294967296}
+      VLLM_CACHE_ROOT: /cache
+    volumes:
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+      - ${QWEN4_ROOT:-./data}/cache-vllm-dflash:/cache
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-Dflash2:/draft:ro
+      # ours: exact-size THP PLE table (vllm-hostmem/ngram_embedding.patch; the dflash overlay does not touch this file)
+      - ./patches/vllm-hostmem/ngram_embedding.py:/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/common/ngram_embedding.py:ro
+    entrypoint: ["vllm", "serve", "/model"]
+    command:
+      - "--served-model-name"
+      - "qwen4"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--trust-remote-code"
+      - "--enable-prefix-caching"
+      - "--tensor-parallel-size"
+      - "1"
+      - "--max-model-len"
+      - "1048576"                     # ours: recipe says auto; pinned so a short fit fails loudly
+      - "${VLLM_AUTOTUNE_FLAG:---disable-flashinfer-autotune}"  # recipe; VLLM_AUTOTUNE_FLAG=--enable-prefix-caching (a no-op repeat) = autotune on
+      - "--kv-cache-dtype"
+      - "nvfp4"
+      - "--attention-config.indexer_kv_dtype"
+      - "fp8"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "qwen4"
+      - "--reasoning-parser"
+      - "qwen4"
+      - "--max-num-seqs"              # ours: 128 as qwen4-vllm (auto 1024 = 4 + 16 GiB pinned 1M-wide buffers)
+      - "${VLLM_MAX_SEQS:-128}"
+      - "--engram-config"             # ours: exact-size THP PLE table as qwen4-vllm; VLLM_ENGRAM={} = stock
+      - '${VLLM_ENGRAM:-{"use_thp": true}}'
+      - "--speculative-config"
+      - '${VLLM_DFLASH_SPEC:-{"method":"dflash","model":"/draft","num_speculative_tokens":7,"kv_cache_dtype":"bfloat16","draft_sample_method":"probabilistic","rejection_sample_method":"block"}}'   # ours: block 8 = 7 drafts; BF16 draft KV + block verification as the card
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 1800s
+
+  qwen4-sglang:
+    <<: *engine
+    profiles: ["sglang"]
+    image: lmsysorg/sglang:qwen4
+    container_name: qwen4-sglang
+    ports: ["127.0.0.1:15182:8000"]
+    environment:
+      <<: *env
+      SGLANG_CACHE_DIR: /cache
+      TRITON_CACHE_DIR: /cache/triton
+      FLASHINFER_WORKSPACE_BASE: /cache
+      SGLANG_MOE_CONFIG_DIR: /moe     # ours: tuned fused-MoE configs (moe-tune.sh); a missing file = SGLang's default config
+      SGLANG_VIDEO_PREPROCESSING_DEVICE: ${SGL_VIDEO_DEVICE-cpu}  # ours: as qwen4-sglang-dflash (sglang-mmcpu patch)
+      SGLANG_VIT_MAX_PATCHES: ${SGL_VIT_MAX_PATCHES:-65536}  # ours (sglang-vitchunk): pre-merge patches per ViT forward (65536 = one 4096^2 image); 0 = stock single call
+    volumes:
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+      - ${SGL_MOE_DIR:-${QWEN4_ROOT:-./data}/moe-tune/sglang}:/moe:ro
+      - ./patches/sglang-mmcpu/multimodal_processor_mixin.py:/sgl-workspace/sglang/python/sglang/srt/multimodal/multimodal_processor_mixin.py:ro  # ours: as qwen4-sglang-dflash
+      - ./patches/sglang-vitchunk/qwen3_vl.py:/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py:ro  # ours: ViT forward split by patch budget (sglang-vitchunk/vitchunk.patch); 4 concurrent max images OOM'd at mem 0.91
+      - ${QWEN4_ROOT:-./data}/cache-sglang:/cache
+    entrypoint: ["python3", "-m", "sglang.launch_server"]
+    command:
+      - "--model-path"
+      - "/model"
+      - "--served-model-name"
+      - "qwen4"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--trust-remote-code"
+      - "--tp"
+      - "1"
+      - "--context-length"
+      - "1048576"                     # ours: native window (the cookbook leaves the default)
+      - "--chunked-prefill-size"      # ours: = SGLang's auto pick; env knob for the prefill sweep
+      - "${SGL_CHUNK:-8192}"
+      - "--max-prefill-tokens"        # ours: = SGLang's auto pick (16384); must be >= the chunk
+      - "${SGL_MAX_PREFILL:-16384}"
+      - "--qsa-indexer-dtype"
+      - "fp8_e4m3"
+      - "--linear-attn-prefill-backend"
+      - "flashinfer"
+      - "--linear-attn-decode-backend"
+      - "flashinfer"
+      - "--mamba-ssm-dtype"
+      - "bfloat16"
+      - "--speculative-algorithm"
+      - "NEXTN"
+      - "--speculative-num-steps"
+      - "3"
+      - "--speculative-eagle-topk"
+      - "1"
+      - "--speculative-num-draft-tokens"
+      - "4"
+      - "--reasoning-parser"
+      - "qwen4"
+      - "--tool-call-parser"
+      - "qwen4"
+      - "--mm-attention-backend"
+      - "${SGL_MM_ATTN:-fa4}"          # ours: as qwen4-sglang-dflash (vision encoder 2.5x vs triton_attn)
+      - "--enable-metrics"            # ours: Prometheus /metrics for the bench (accept length)
+      - "--hybrid-cache-checkpoints-level"   # ours: 3 = GDN state every prefill chunk -> prefix hit on the 1st repeat (SGLang
+      - "${SGL_HC_LEVEL:-3}"                 # default 2 hits on the 2nd); hc3 run 2026-12-04: no prefill/decode/1M cost
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 1800s
+
+  qwen4-tokenspeed:
+    <<: *engine
+    profiles: ["tokenspeed"]
+    image: local/tokenspeed:qwen4-5284403b5
+    container_name: qwen4-tokenspeed
+    ports: ["127.0.0.1:15183:8000"]
+    cap_add: [SYS_NICE]               # ours: default seccomp blocks get/set_mempolicy without it; TokenSpeed binds pinned L2 pages to the GPU NUMA node
+    environment:
+      <<: *env
+      TS_QSA_TOPK_STOCK: "${TS_QSA_TOPK_STOCK:-0}"
+      TRITON_USE_SLP_VECTORIZER: "${TS_TRITON_SLP:-0}"  # ours: recipe 1 aborts LLVM codegen with moe=triton (Cannot select v2i16)
+      HOME: /cache                    # ~/.cache/tokenspeed/flashinfer-autotune persists here
+      TRITON_CACHE_DIR: /cache/triton
+      TOKENSPEED_QWEN4_EXP_QSA_TOPK_PATH: "${TS_QSA_TOPK_PATH:-auto}"     # ours: QSA indexer top-k; SM120 gets the portable triton stream kernel (46% of a deep 1M chunk)
+      TOKENSPEED_QWEN4_EXP_QSA_MAX_LOGITS_MB: "${TS_QSA_LOGITS_MB:-256}"  #   logits path = materialized scores + top-k select; auto falls back to stream past this budget
+    volumes:
+      # ours: QSA top-k launch config tuned for SM120 (tokenspeed-qsa/qsa-topk-launch.patch); TS_QSA_TOPK_STOCK=1 = stock
+      - ./patches/tokenspeed-qsa/triton.py:/usr/local/lib/python3.12/dist-packages/tokenspeed_kernel/ops/attention/qsa/triton.py:ro
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+      - ${QWEN4_ROOT:-./data}/cache-tokenspeed:/cache
+    entrypoint: ["ts", "serve"]
+    command:
+      - "--model"
+      - "/model"
+      - "--served-model-name"
+      - "qwen4"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--trust-remote-code"
+      - "--tensor-parallel-size"
+      - "1"
+      - "--quantization"
+      - "fp8"
+      - "--moe-backend"
+      - "${TS_MOE_BACKEND:-triton}"   # ours: recipe flashinfer_trtllm has no SM120 cubins, cutlass fp8 MoE no kernel; triton only
+      - "--kv-cache-dtype"
+      - "nvfp4"
+      - "--speculative-algorithm"
+      - "MTP"
+      - "--speculative-num-steps"
+      - "3"
+      - "--max-model-len"
+      - "1048576"                     # ours: native window
+      - "--reasoning-parser"          # ours: recipe sets none and smg has no qwen4 table; Qwen4 = prompt-opened <think>
+      - "${TS_REASONING_PARSER:-qwen3_thinking}"
+      - "--tool-call-parser"          # ours: Qwen4 tool calls are <tool_call><function=..><parameter=..> (qwen_coder XML)
+      - "${TS_TOOL_PARSER:-qwen_coder}"
+      - "--retraction-snapshot-max-requests"  # ours: 16 (derived 80 = max_num_seqs); 5 x 64.9 MB pinned blocks per request: 80 -> 25.95 GB, 16 -> 5.19 GB
+      - "${TS_SNAP_REQS:-16}"         #   past 16 suspended requests a victim is aborted, not imaged (KV overload only)
+      - "--kvstore-size"              # ours: Host L2 (host prefix-cache tier) 2 GB; 0 = derive from --kvstore-ratio 2.0 (capped ~6.9 GB)
+      - "${TS_KVSTORE_GB:-2}"         #   A/B 2026-12-04: host 54.3 -> 30.4 GiB, speed unchanged
+      - "${TS_EXTRA1:---trust-remote-code}"  # ours: one-token passthrough for sweeps (e.g. --chunked-prefill-size=16384); default repeats a flag = no-op
+      - "${TS_EXTRA2:---trust-remote-code}"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 1800s
+
+  # ── DFlash2 arms: RadixArk/Qwen4-35B-A3B-Dflash2 @cb9d9b2 (5 layers, block 8 = anchor + 7, taps 19/23/27/31/35) ──
+  qwen4-sglang-dflash:
+    <<: *engine
+    profiles: ["sglang-dflash"]
+    image: lmsysorg/sglang:qwen4      # model card wants radixark/sglang-day0-qwen4 @e5465283 (not public); try published first
+    container_name: qwen4-sglang-dflash
+    ports: ["127.0.0.1:15184:8000"]
+    environment:
+      <<: *env
+      SGLANG_CACHE_DIR: /cache
+      TRITON_CACHE_DIR: /cache/triton
+      FLASHINFER_WORKSPACE_BASE: /cache
+      SGLANG_MOE_CONFIG_DIR: /moe     # ours: tuned fused-MoE configs (moe-tune.sh); a missing file = SGLang's default config
+      SGLANG_ENABLE_DFLASH_DRAFT_KV_RING: ${SGL_DRAFT_RING:-1}  # ours: draft KV in a per-request ring of window 2048 + verify block (all-sliding draft) instead of one slot per target token: 14.4 GB -> 0.18 GB; needs draft backend fa4 (trtllm_mha = SM100)
+      SGLANG_VIDEO_PREPROCESSING_DEVICE: ${SGL_VIDEO_DEVICE-cpu}  # ours (sglang-mmcpu patch): video decode + resize on CPU; GPU NVDEC path in the tokenizer process OOM-killed the scheduler at mem 0.91
+      SGLANG_VIT_MAX_PATCHES: ${SGL_VIT_MAX_PATCHES:-65536}  # ours (sglang-vitchunk): pre-merge patches per ViT forward (65536 = one 4096^2 image); 0 = stock single call
+    volumes:
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+      - ${SGL_MOE_DIR:-${QWEN4_ROOT:-./data}/moe-tune/sglang}:/moe:ro
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-Dflash2:/draft:ro
+      # ours: FP4 KV in the DFlash2 sparse prefill (_compact_kv byte view; sglang-fp4kv/compact-kv-fp4.patch); no-op for fp8/bf16 KV
+      - ./patches/sglang-fp4kv/sparse_attn.py:/sgl-workspace/sglang/python/sglang/srt/layers/attention/qsa/sparse_attn.py:ro
+      - ./patches/sglang-mmcpu/multimodal_processor_mixin.py:/sgl-workspace/sglang/python/sglang/srt/multimodal/multimodal_processor_mixin.py:ro  # ours: SGLANG_VIDEO_PREPROCESSING_DEVICE env (sglang-mmcpu/video-cpu.patch)
+      - ./patches/sglang-vitchunk/qwen3_vl.py:/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py:ro  # ours: ViT forward split by patch budget (sglang-vitchunk/vitchunk.patch); 4 concurrent max images OOM'd at mem 0.91
+      - ${QWEN4_ROOT:-./data}/cache-sglang:/cache
+    entrypoint: ["python3", "-m", "sglang.launch_server"]
+    command:                          # cookbook cell rtxpro6000 / fp8 / dflash2 + our 1M + metrics
+      - "--model-path"
+      - "/model"
+      - "--served-model-name"
+      - "qwen4"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--trust-remote-code"
+      - "--tp"
+      - "1"
+      - "--context-length"
+      - "1048576"
+      - "--qsa-indexer-dtype"
+      - "fp8_e4m3"
+      - "--linear-attn-prefill-backend"
+      - "flashinfer"
+      - "--linear-attn-decode-backend"
+      - "flashinfer"
+      - "--mamba-ssm-dtype"
+      - "bfloat16"
+      - "--mem-fraction-static"
+      - "${SGL_DFLASH_MEM:-0.91}"     # ours: 0.91 with the 2048 prefill-graph cap below (+2.5 GB); full graph: 0.88 = 1M-safe ceiling (0.90 OOMs at 1M; cookbook 0.85)
+      - "--max-running-requests"
+      - "${SGL_DFLASH_MAXREQ:-16}"    # ours: sized for 16 (auto 47 spends 7 GB more on intermediate SSM state + graphs)
+      - "--chunked-prefill-size"
+      - "${SGL_CHUNK:-8192}"            # cookbook 8192; env knob for the prefill sweep
+      - "--speculative-algorithm"
+      - "DFLASH"
+      - "--speculative-draft-model-path"
+      - "/draft"
+      - "--speculative-dflash-block-size"
+      - "8"
+      - "--speculative-draft-kv-cache-dtype"
+      - "${SGL_DFLASH_DRAFT_KV:-auto}"  # ours: auto = required with fp4_e4m3_block16 target (CLI has no fp4 draft choice); ring makes its size moot
+      - "--speculative-draft-attention-backend"
+      - "${SGL_DFLASH_DRAFT_BACKEND:-fa4}"  # ours: a ring-capable backend on SM120 (default flashinfer has no ring path)
+      - "--kv-cache-dtype"
+      - "${SGL_DFLASH_KV:-fp4_e4m3_block16}"  # ours: Qwen4 QSA FP4 + sglang-fp4kv patch + ring = 5.52M tokens @16/0.88 (6.20M with 128 Mamba slots, 6.69M + graph cap @0.91) (fp8 + fp8 draft = 2.57M); nvfp4 = wrong pool for QSA. HiCache needs fp8: SGL_DFLASH_KV=fp8_e4m3 SGL_DFLASH_DRAFT_KV=fp8_e4m3 SGL_DRAFT_RING=0 SGL_DFLASH_DRAFT_BACKEND=flashinfer
+      - "--speculative-use-block-verification"
+      - "--reasoning-parser"
+      - "qwen4"
+      - "--tool-call-parser"
+      - "qwen4"
+      - "--hybrid-cache-checkpoints-level"   # ours: as qwen4-sglang
+      - "${SGL_HC_LEVEL:-3}"
+      - "--mamba-max-states-per-path"   # ours: level 3 keeps one ~31 MiB GDN state per 8K chunk (-1 = unlimited, ~124 per 1M prompt);
+      - "${SGL_MAMBA_PATH_CAP:-4}"      # 4 keeps tail/forks + 3 deepest: 12 x 128K rotation 12/12 hits; cost = a mid-document edit recomputes all
+      - "--max-mamba-cache-size"
+      - "${SGL_MAMBA_SLOTS:-128}"       # ours: auto 254 -> 128 = KV 5.52M -> 6.20M tokens; 5 slots per running request (64 caps it at 12). Old: SGL_MAMBA_PATH_CAP=-1 SGL_MAMBA_SLOTS=254
+      - "--mm-attention-backend"
+      - "${SGL_MM_ATTN:-fa4}"          # ours: vision encoder attention; fa4 = 2.5x on 4096^2 images vs auto triton_attn (queue35)
+      - "--cuda-graph-max-bs-prefill"
+      - "${SGL_PREFILL_GRAPH_MAX:-2048}"  # ours: prefill graph 4.0 -> 1.5 GB, short-turn TTFT unchanged; old: SGL_PREFILL_GRAPH_MAX=8192 SGL_DFLASH_MEM=0.88
+      - "${SGL_EXTRA1:---trust-remote-code}"  # ours: one-token passthrough for sweeps; default repeats a flag = no-op
+      - "${SGL_EXTRA2:---trust-remote-code}"
+      - "${SGL_EXTRA3:---trust-remote-code}"
+      - "--enable-metrics"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 1800s
+
+  qwen4-tokenspeed-dflash:
+    <<: *engine
+    profiles: ["tokenspeed-dflash"]
+    image: local/tokenspeed:qwen4-5284403b5-dflash   # + ours: Qwen4 DFLASH taps (tokenspeed-dflash/qwen4-dflash.patch)
+    container_name: qwen4-tokenspeed-dflash
+    ports: ["127.0.0.1:15185:8000"]
+    cap_add: [SYS_NICE]               # ours: default seccomp blocks get/set_mempolicy without it; TokenSpeed binds pinned L2 pages to the GPU NUMA node
+    environment:
+      <<: *env
+      TS_QSA_TOPK_STOCK: "${TS_QSA_TOPK_STOCK:-0}"
+      TRITON_USE_SLP_VECTORIZER: "${TS_TRITON_SLP:-0}"   # ours: as qwen4-tokenspeed
+      HOME: /cache
+      TRITON_CACHE_DIR: /cache/triton
+    volumes:
+      # ours: QSA top-k launch config tuned for SM120 (tokenspeed-qsa/qsa-topk-launch.patch); TS_QSA_TOPK_STOCK=1 = stock
+      - ./patches/tokenspeed-qsa/triton.py:/usr/local/lib/python3.12/dist-packages/tokenspeed_kernel/ops/attention/qsa/triton.py:ro
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-Dflash2:/draft:ro
+      - ${QWEN4_ROOT:-./data}/cache-tokenspeed:/cache
+    entrypoint: ["ts", "serve"]
+    command:
+      - "--model"
+      - "/model"
+      - "--served-model-name"
+      - "qwen4"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--trust-remote-code"
+      - "--tensor-parallel-size"
+      - "1"
+      - "--quantization"
+      - "fp8"
+      - "--moe-backend"
+      - "${TS_MOE_BACKEND:-triton}"     # ours: as qwen4-tokenspeed
+      - "--kv-cache-dtype"
+      - "${TS_DFLASH_KV:-nvfp4}"      # SGLang needs BF16 here for the draft; try nvfp4 first, bfloat16 if capture fails
+      - "--speculative-algorithm"
+      - "DFLASH"
+      - "--speculative-draft-model-path"
+      - "/draft"
+      - "--speculative-num-draft-tokens"
+      - "8"                           # verify width = anchor + 7 proposals (draft block_size 8)
+      - "--speculative-num-steps"
+      - "7"
+      - "--max-model-len"
+      - "1048576"
+      - "--gpu-memory-utilization"      # ours: 0.95 OOMs in the post-probe arena rebuild, 0.85 in prefill-graph capture (probe
+      - "${TS_DFLASH_MEM:-0.75}"        # measures 5 buckets, serving captures 56); 0.75 boots and still serves 1M (2026-12-04)
+      - "--drafter-attention-backend"   # ours: default flashinfer XQA rejects Qwen4's 256-token KV pages (max 128)
+      - "${TS_DRAFTER_ATTN:-triton}"
+      - "--reasoning-parser"          # ours: recipe sets none and smg has no qwen4 table; Qwen4 = prompt-opened <think>
+      - "${TS_REASONING_PARSER:-qwen3_thinking}"
+      - "--tool-call-parser"          # ours: Qwen4 tool calls are <tool_call><function=..><parameter=..> (qwen_coder XML)
+      - "${TS_TOOL_PARSER:-qwen_coder}"
+      - "--retraction-snapshot-max-requests"  # ours: 16 as qwen4-tokenspeed (derived 80 -> 25.95 GB pinned)
+      - "${TS_SNAP_REQS:-16}"
+      - "--kvstore-size"              # ours: Host L2 2 GB as qwen4-tokenspeed; 0 = derive from --kvstore-ratio
+      - "${TS_KVSTORE_GB:-2}"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 1800s

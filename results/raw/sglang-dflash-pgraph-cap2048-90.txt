@@ -1,0 +1,13 @@
+== rotation: 12 conversations x ~128K, 3 rounds
+round 1: hits 0/12  median ttft 4.61 s  max 5.08 s  (prompt ~105826 tok)
+round 2: hits 12/12  median ttft 0.07 s  max 0.07 s  (prompt ~105898 tok)
+round 3: hits 12/12  median ttft 0.07 s  max 0.08 s  (prompt ~105970 tok)
+== edit: ~512K document, then a sentence changed at 50% depth
+edit: cold 23.79 s  edited@50% 23.84 s (100% of cold)  unchanged repeat 0.06 s  (prompt 485130 tok)
+pgraph-cap2048-90 depth 8K: 6140 tok, ttft 0.3s prefill 24542 t/s, decode 299.6 t/s
+pgraph-cap2048-90 depth 128K: 105825 tok, ttft 4.7s prefill 22518 t/s, decode 214.6 t/s
+pgraph-cap2048-90 depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2139538 t/s, decode 202.0 t/s
+pgraph-cap2048-90 depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2161702 t/s, decode 196.6 t/s
+pgraph-cap2048-90 depth 1000K: 1019352 tok, ttft 58.5s prefill 17434 t/s, decode 220.6 t/s
+pgraph-cap2048-90 needle @1019376 tok: OK ('willow-lantern-371')
+alive after 1M: true

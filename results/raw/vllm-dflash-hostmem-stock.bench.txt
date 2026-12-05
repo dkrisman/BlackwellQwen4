@@ -1,0 +1,16 @@
+vllm-dflash-hostmem-stock decode story think=False#0: ttft 0.03s decode 155.4 t/s (833 tok)
+vllm-dflash-hostmem-stock decode code think=False#0: ttft 0.03s decode 329.5 t/s (1024 tok)
+vllm-dflash-hostmem-stock decode math think=False#0: ttft 0.03s decode 365.0 t/s (767 tok)
+vllm-dflash-hostmem-stock decode story think=True#0: ttft 0.03s decode 206.3 t/s (1024 tok)
+vllm-dflash-hostmem-stock decode code think=True#0: ttft 0.02s decode 243.5 t/s (1024 tok)
+vllm-dflash-hostmem-stock decode math think=True#0: ttft 0.03s decode 334.3 t/s (1024 tok)
+vllm-dflash-hostmem-stock depth 8K: 6141 tok, ttft 0.2s prefill 27880 t/s, decode 268.8 t/s
+vllm-dflash-hostmem-stock depth 128K: 105825 tok, ttft 3.9s prefill 27264 t/s, decode 202.6 t/s
+vllm-dflash-hostmem-stock depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1314586 t/s, decode 180.8 t/s
+vllm-dflash-hostmem-stock depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1416999 t/s, decode 191.2 t/s
+vllm-dflash-hostmem-stock depth 512K: 485132 tok, ttft 20.2s prefill 23971 t/s, decode 193.4 t/s
+vllm-dflash-hostmem-stock depth 1000K: 1019353 tok, ttft 49.9s prefill 20445 t/s, decode 212.2 t/s
+vllm-dflash-hostmem-stock conc 1: aggregate 164 t/s, per stream 165.1 t/s
+vllm-dflash-hostmem-stock conc 4: aggregate 368 t/s, per stream 96.4 t/s
+vllm-dflash-hostmem-stock conc 8: aggregate 642 t/s, per stream 84.1 t/s
+vllm-dflash-hostmem-stock conc 16: aggregate 956 t/s, per stream 64.8 t/s

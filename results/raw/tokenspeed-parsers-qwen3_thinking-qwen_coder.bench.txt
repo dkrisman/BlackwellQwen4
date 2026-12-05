@@ -1,0 +1,4 @@
+tokenspeed-parsers-qwen3_thinking-qwen_coder func reasoning_split: OK
+tokenspeed-parsers-qwen3_thinking-qwen_coder func thinking_off: OK
+tokenspeed-parsers-qwen3_thinking-qwen_coder func tool_nonstream: OK
+tokenspeed-parsers-qwen3_thinking-qwen_coder func tool_stream: OK

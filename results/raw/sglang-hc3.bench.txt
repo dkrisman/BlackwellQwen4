@@ -1,0 +1,12 @@
+sglang-hc3 decode story think=False#0: ttft 0.48s decode 169.6 t/s (1024 tok)
+sglang-hc3 decode code think=False#0: ttft 0.04s decode 266.4 t/s (1024 tok)
+sglang-hc3 decode math think=False#0: ttft 0.04s decode 254.0 t/s (1024 tok)
+sglang-hc3 decode story think=True#0: ttft 0.04s decode 173.5 t/s (1024 tok)
+sglang-hc3 decode code think=True#0: ttft 0.04s decode 202.4 t/s (1024 tok)
+sglang-hc3 decode math think=True#0: ttft 0.04s decode 249.4 t/s (1024 tok)
+sglang-hc3 depth 8K: 6141 tok, ttft 0.3s prefill 22229 t/s, decode 229.5 t/s
+sglang-hc3 depth 128K: 105824 tok, ttft 4.8s prefill 22205 t/s, decode 209.4 t/s
+sglang-hc3 depth 128K (cache hit): 105824 tok, ttft 0.0s prefill 2153396 t/s, decode 206.7 t/s
+sglang-hc3 depth 128K (cache hit): 105824 tok, ttft 0.0s prefill 2270188 t/s, decode 205.0 t/s
+sglang-hc3 depth 512K: 485132 tok, ttft 24.6s prefill 19685 t/s, decode 214.1 t/s
+sglang-hc3 depth 1000K: 1019353 tok, ttft 60.9s prefill 16741 t/s, decode 207.2 t/s

@@ -1,0 +1,12 @@
+tokenspeed-dflash-conc3-slim conc 1: aggregate 187 t/s, per stream 188.5 t/s
+tokenspeed-dflash-conc3-slim conc 4: aggregate 449 t/s, per stream 113.9 t/s
+tokenspeed-dflash-conc3-slim conc 8: aggregate 666 t/s, per stream 91.6 t/s
+tokenspeed-dflash-conc3-slim conc 16: aggregate 1027 t/s, per stream 69.7 t/s
+tokenspeed-dflash-conc3-slim conc 1: aggregate 179 t/s, per stream 180.4 t/s
+tokenspeed-dflash-conc3-slim conc 4: aggregate 431 t/s, per stream 114.0 t/s
+tokenspeed-dflash-conc3-slim conc 8: aggregate 634 t/s, per stream 89.5 t/s
+tokenspeed-dflash-conc3-slim conc 16: aggregate 1012 t/s, per stream 69.0 t/s
+tokenspeed-dflash-conc3-slim conc 1: aggregate 173 t/s, per stream 174.6 t/s
+tokenspeed-dflash-conc3-slim conc 4: aggregate 434 t/s, per stream 116.1 t/s
+tokenspeed-dflash-conc3-slim conc 8: aggregate 692 t/s, per stream 91.0 t/s
+tokenspeed-dflash-conc3-slim conc 16: aggregate 1022 t/s, per stream 69.1 t/s

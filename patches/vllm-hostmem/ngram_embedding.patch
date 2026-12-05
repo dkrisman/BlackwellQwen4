@@ -1,0 +1,44 @@
+--- ngram_embedding.orig.py	2026-12-04 18:31:54.574150956 -0500
++++ ngram_embedding.py	2026-12-04 18:32:03.957968040 -0500
+@@ -64,6 +64,31 @@
+ logger = init_logger(__name__)
+ 
+ 
++def _allocate_exact_pinned_table(  # ours (2026-12-04)
++    num_embeddings: int, embedding_dim: int, dtype: torch.dtype
++) -> torch.Tensor | None:
++    """Exact-size registered host memory for the PLE table when EngramConfig.use_thp is set.
++
++    pin_memory=True goes through torch's CachingHostAllocator, which rounds each block up to a
++    power of two: the 19.1 GiB FP8 table pins a 32 GiB block. Reuses DeepSeek's helper (mmap of
++    the exact size, MADV_HUGEPAGE, prefault, cudaHostRegister); None falls back to pin_memory.
++    """
++    from vllm.config import get_current_vllm_config
++    from vllm.models.deepseek_v41.common.engram import _allocate_huge_page_storage
++
++    engram_config = get_current_vllm_config().engram_config
++    if engram_config is None or not engram_config.use_thp:
++        return None
++    num_bytes = num_embeddings * embedding_dim * dtype.itemsize
++    raw = _allocate_huge_page_storage(num_bytes)
++    if raw is None:
++        return None
++    logger.info(
++        "PLE table in exact-size registered host memory (THP): %.2f GiB", num_bytes / 2**30
++    )
++    return raw.view(dtype).view(num_embeddings, embedding_dim)
++
++
+ class Qwen4ExpPLEEmbedding(PLEVocabParallelEmbedding, ABC):
+     """ETP-sharded PLE table shared by device and pinned-host backends."""
+ 
+@@ -743,6 +768,9 @@
+             return torch.empty(
+                 num_embeddings, embedding_dim, dtype=dtype, device="meta"
+             )
++        table = _allocate_exact_pinned_table(num_embeddings, embedding_dim, dtype)  # ours
++        if table is not None:
++            return table
+         return torch.empty(
+             num_embeddings,
+             embedding_dim,

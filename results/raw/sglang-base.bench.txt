@@ -1,0 +1,29 @@
+sglang-base func reasoning_split: OK
+sglang-base func thinking_off: OK
+sglang-base func tool_nonstream: OK
+sglang-base func tool_stream: OK
+sglang-base decode story think=False#0: ttft 0.04s decode 174.1 t/s (863 tok)
+sglang-base decode story think=False#1: ttft 0.04s decode 176.1 t/s (1008 tok)
+sglang-base decode code think=False#0: ttft 0.04s decode 266.5 t/s (1024 tok)
+sglang-base decode code think=False#1: ttft 0.04s decode 266.6 t/s (1024 tok)
+sglang-base decode math think=False#0: ttft 0.05s decode 270.3 t/s (635 tok)
+sglang-base decode math think=False#1: ttft 0.04s decode 264.0 t/s (698 tok)
+sglang-base decode story think=True#0: ttft 0.04s decode 180.5 t/s (1024 tok)
+sglang-base decode story think=True#1: ttft 0.04s decode 189.4 t/s (1024 tok)
+sglang-base decode code think=True#0: ttft 0.04s decode 198.6 t/s (1024 tok)
+sglang-base decode code think=True#1: ttft 0.04s decode 201.4 t/s (1024 tok)
+sglang-base decode math think=True#0: ttft 0.04s decode 243.3 t/s (1024 tok)
+sglang-base decode math think=True#1: ttft 0.04s decode 252.3 t/s (1024 tok)
+sglang-base depth 8K: 6141 tok, ttft 0.5s prefill 12884 t/s, decode 221.7 t/s
+sglang-base depth 32K: 25969 tok, ttft 4.8s prefill 5361 t/s, decode 220.0 t/s
+sglang-base depth 128K: 105825 tok, ttft 8.4s prefill 12551 t/s, decode 219.3 t/s
+sglang-base depth 128K (cache hit): 105825 tok, ttft 4.8s prefill 22242 t/s, decode 205.1 t/s
+sglang-base depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2224884 t/s, decode 200.5 t/s
+sglang-base depth 256K: 207469 tok, ttft 13.2s prefill 15659 t/s, decode 224.3 t/s
+sglang-base depth 512K: 485132 tok, ttft 24.7s prefill 19613 t/s, decode 221.3 t/s
+sglang-base depth 1000K: 1019353 tok, ttft 61.2s prefill 16670 t/s, decode 202.8 t/s
+sglang-base needle @1019375 tok: OK ('cobalt-amber-647')
+sglang-base conc 1: aggregate 163 t/s, per stream 164.1 t/s
+sglang-base conc 4: aggregate 422 t/s, per stream 129.4 t/s
+sglang-base conc 8: aggregate 788 t/s, per stream 106.5 t/s
+sglang-base conc 16: aggregate 1168 t/s, per stream 79.9 t/s

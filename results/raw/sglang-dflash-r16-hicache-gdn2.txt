@@ -1,0 +1,9 @@
+A cold                       ttft   4.67 s  prompt 105820  cached None
+A repeat (device)            ttft   0.04 s  prompt 105820  cached None
+  [before flood] mamba_used_tokens=4  hicache_host_used_tokens=0  hicache_host_mamba_used_states=0  hicache_dropped_tokens_total=0
+flood 1/3 (~900K)            ttft  49.96 s  prompt 919128  cached None
+flood 2/3 (~900K)            ttft  50.62 s  prompt 919128  cached None
+flood 3/3 (~300K)            ttft  15.43 s  prompt 244740  cached None
+  [after flood] mamba_used_tokens=4  hicache_host_used_tokens=146816  hicache_host_mamba_used_states=19  hicache_dropped_tokens_total=0  hicache_backup_tokens_total=146835  evicted_tokens_total=7552
+A after flood (host?)        ttft   0.05 s  prompt 105820  cached None
+  [after A] mamba_used_tokens=4  hicache_host_used_tokens=155008  hicache_host_mamba_used_states=20  hicache_dropped_tokens_total=0  hicache_backup_tokens_total=155028  evicted_tokens_total=7552  load_back_tokens_total=7490

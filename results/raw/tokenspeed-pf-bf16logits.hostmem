@@ -1,0 +1,22 @@
+== qwen4-tokenspeed 2026-12-04T22:07:37-05:00
+  cgroup anon          4.63 GiB
+  cgroup file         25.76 GiB
+  cgroup shmem        25.75 GiB
+  cgroup anon_thp      0.01 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      30.57 GiB
+  pid 279 tokenspeed::schedule size   1.96 rss   1.73 thp   0.00 GiB [heap]  []
+  pid 279 tokenspeed::schedule size   1.81 rss   1.81 thp   0.00 GiB /dev/zero (deleted) []
+  pid 279 tokenspeed::schedule size   4.83 rss   4.83 thp   0.00 GiB /dev/zero (deleted) []
+  pid 279 tokenspeed::schedule size  19.07 rss  19.07 thp   0.00 GiB /dev/zero (deleted) []
+== qwen4-tokenspeed 2026-12-04T22:09:56-05:00
+  cgroup anon          4.69 GiB
+  cgroup file         25.76 GiB
+  cgroup shmem        25.75 GiB
+  cgroup anon_thp      0.02 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      30.63 GiB
+  pid 279 tokenspeed::schedule size   1.97 rss   1.74 thp   0.00 GiB [heap]  []
+  pid 279 tokenspeed::schedule size   1.81 rss   1.81 thp   0.00 GiB /dev/zero (deleted) []
+  pid 279 tokenspeed::schedule size   4.83 rss   4.83 thp   0.00 GiB /dev/zero (deleted) []
+  pid 279 tokenspeed::schedule size  19.07 rss  19.07 thp   0.00 GiB /dev/zero (deleted) []

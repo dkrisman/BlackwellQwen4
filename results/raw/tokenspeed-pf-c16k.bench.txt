@@ -1,0 +1,3 @@
+tokenspeed-pf-c16k depth 8K: 6141 tok, ttft 0.4s prefill 16937 t/s, decode 225.0 t/s
+tokenspeed-pf-c16k depth 512K: 485132 tok, ttft 36.4s prefill 13343 t/s, decode 213.3 t/s
+tokenspeed-pf-c16k depth 1000K: 1019353 tok, ttft 93.6s prefill 10889 t/s, decode 200.3 t/s

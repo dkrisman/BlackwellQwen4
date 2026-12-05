@@ -1,0 +1,29 @@
+cmp-vllm func reasoning_split: OK
+cmp-vllm func thinking_off: OK
+cmp-vllm func tool_nonstream: OK
+cmp-vllm func tool_stream: OK
+cmp-vllm decode story think=False#0: ttft 0.03s decode 159.9 t/s (788 tok)
+cmp-vllm decode story think=False#1: ttft 0.03s decode 164.8 t/s (959 tok)
+cmp-vllm decode code think=False#0: ttft 0.03s decode 258.0 t/s (1024 tok)
+cmp-vllm decode code think=False#1: ttft 0.03s decode 240.2 t/s (1024 tok)
+cmp-vllm decode math think=False#0: ttft 0.03s decode 255.8 t/s (1024 tok)
+cmp-vllm decode math think=False#1: ttft 0.02s decode 263.4 t/s (1004 tok)
+cmp-vllm decode story think=True#0: ttft 0.03s decode 172.9 t/s (1024 tok)
+cmp-vllm decode story think=True#1: ttft 0.03s decode 167.6 t/s (1024 tok)
+cmp-vllm decode code think=True#0: ttft 0.02s decode 188.5 t/s (1024 tok)
+cmp-vllm decode code think=True#1: ttft 0.02s decode 200.6 t/s (1024 tok)
+cmp-vllm decode math think=True#0: ttft 0.03s decode 240.9 t/s (1024 tok)
+cmp-vllm decode math think=True#1: ttft 0.03s decode 237.3 t/s (1024 tok)
+cmp-vllm depth 8K: 6140 tok, ttft 0.2s prefill 28330 t/s, decode 230.3 t/s
+cmp-vllm depth 32K: 25968 tok, ttft 1.0s prefill 26669 t/s, decode 209.1 t/s
+cmp-vllm depth 128K: 105824 tok, ttft 4.1s prefill 25532 t/s, decode 195.1 t/s
+cmp-vllm depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1266816 t/s, decode 190.4 t/s
+cmp-vllm depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1326795 t/s, decode 201.2 t/s
+cmp-vllm depth 256K: 207469 tok, ttft 8.5s prefill 24453 t/s, decode 184.8 t/s
+cmp-vllm depth 512K: 485130 tok, ttft 21.8s prefill 22265 t/s, decode 222.7 t/s
+cmp-vllm depth 1000K: 1019353 tok, ttft 53.3s prefill 19124 t/s, decode 203.0 t/s
+cmp-vllm needle @1019375 tok: OK ('meadow-meadow-858')
+cmp-vllm conc 1: aggregate 169 t/s, per stream 170.0 t/s
+cmp-vllm conc 4: aggregate 460 t/s, per stream 121.0 t/s
+cmp-vllm conc 8: aggregate 705 t/s, per stream 94.4 t/s
+cmp-vllm conc 16: aggregate 1136 t/s, per stream 76.3 t/s

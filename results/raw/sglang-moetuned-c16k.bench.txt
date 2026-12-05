@@ -1,0 +1,12 @@
+sglang-moetuned-c16k decode story think=False#0: ttft 0.04s decode 183.3 t/s (916 tok)
+sglang-moetuned-c16k decode code think=False#0: ttft 0.04s decode 252.0 t/s (1024 tok)
+sglang-moetuned-c16k decode math think=False#0: ttft 0.04s decode 273.2 t/s (671 tok)
+sglang-moetuned-c16k decode story think=True#0: ttft 0.04s decode 176.1 t/s (1024 tok)
+sglang-moetuned-c16k decode code think=True#0: ttft 0.04s decode 190.7 t/s (1024 tok)
+sglang-moetuned-c16k decode math think=True#0: ttft 0.04s decode 252.3 t/s (1024 tok)
+sglang-moetuned-c16k depth 8K: 6141 tok, ttft 0.3s prefill 22187 t/s, decode 224.0 t/s
+sglang-moetuned-c16k depth 128K: 105824 tok, ttft 4.8s prefill 21975 t/s, decode 208.7 t/s
+sglang-moetuned-c16k depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 2095983 t/s, decode 206.2 t/s
+sglang-moetuned-c16k depth 128K (cache hit): 105824 tok, ttft 0.0s prefill 2338902 t/s, decode 205.7 t/s
+sglang-moetuned-c16k depth 512K: 485132 tok, ttft 24.7s prefill 19659 t/s, decode 230.9 t/s
+sglang-moetuned-c16k depth 1000K: 1019353 tok, ttft 60.7s prefill 16782 t/s, decode 212.5 t/s

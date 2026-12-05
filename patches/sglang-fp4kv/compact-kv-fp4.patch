@@ -1,0 +1,12 @@
+--- /tmp/work/sparse_attn.orig.py	2026-12-04 23:32:41.020927307 -0500
++++ sparse_attn.py	2026-12-04 23:32:41.336409209 -0500
+@@ -827,6 +827,9 @@
+         assert k.is_contiguous() and v.is_contiguous()
+         assert k_scales.is_contiguous() and v_scales.is_contiguous()
+         dim *= 2
++        # ours (2026-12-04): the FP4 pool hands over float4_e2m1fn_x2 codes, which triton cannot take as a pointer
++        # (KeyError in canonicalize_dtype); the FP4 branch reads raw bytes (nibble split in dequant_compressed_kv_fp4).
++        k, v = k.view(torch.uint8), v.view(torch.uint8)
+     block_topk = 16
+     zero_fill = zero_fill_cols > 0
+     num_cols = zero_fill_cols if zero_fill else topk

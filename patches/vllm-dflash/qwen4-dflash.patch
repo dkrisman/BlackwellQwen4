@@ -1,0 +1,104 @@
+--- model.py.orig	2026-12-04 10:14:18.190219588 -0500
++++ model.py	2026-12-04 10:16:17.444507755 -0500
+@@ -374,6 +374,7 @@
+         input_ids: torch.Tensor | None,
+         query_start_loc: torch.Tensor | None,
+         ngram_context: torch.Tensor | None,
++        aux_capture: list[torch.Tensor] | None = None,
+     ) -> tuple[torch.Tensor, BlockOutput, torch.Tensor]:
+         if prev_block_output is None:
+             assert prev_injection is None
+@@ -407,6 +408,10 @@
+         if self.use_hc_sequence_parallel:
+             # Positions retain the full token axis for both text and MRoPE inputs.
+             block_input = sp_all_gather(block_input)[: positions.shape[-1]]
++        if aux_capture is not None:
++            # DFLASH tap (ours, 2026-12-04): the layer's mixed attention input, the point the SGLang and
++            # TokenSpeed Qwen4 captures read. The runner asks for target_layer_ids + 1 (layer entry).
++            aux_capture.append(block_input.clone())
+         if self.layer_type == "linear_attention":
+             attn_out = self.linear_attn(hidden_states=block_input)
+         elif self.layer_type in _QSA_LAYER_TYPES:
+@@ -497,6 +502,7 @@
+         super().__init__()
+         config: Qwen4ExpTextConfig = vllm_config.model_config.hf_text_config
+         self.config = config
++        self.aux_hidden_state_layers: tuple[int, ...] = ()  # ours: DFLASH taps
+         self.num_redundant_experts = (
+             vllm_config.parallel_config.eplb_config.num_redundant_experts
+         )
+@@ -660,6 +666,7 @@
+             hidden_states = intermediate_tensors["hidden_states"]
+ 
+         full_num_tokens = positions.shape[-1]
++        aux_hidden_states: list[torch.Tensor] = []
+         block_output = None
+         injection = None
+         last_layer = None
+@@ -689,6 +696,9 @@
+                 input_ids=input_ids,
+                 query_start_loc=query_start_loc,
+                 ngram_context=ngram_context,
++                aux_capture=aux_hidden_states
++                if layer_idx in self.aux_hidden_state_layers
++                else None,
+             )
+             if deepstack_input_embeds is not None and layer_idx < len(
+                 deepstack_input_embeds
+@@ -756,6 +766,8 @@
+             # this tensor is needed by the final mixer regardless).
+             num_tokens = multi_hidden.shape[0]
+             self._mtp_hidden_buffer[:num_tokens].copy_(multi_hidden)
++        if self.aux_hidden_state_layers:
++            return sample_hidden_states, aux_hidden_states
+         return sample_hidden_states
+ 
+     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:
+@@ -1214,6 +1226,20 @@
+     def get_mtp_target_hidden_states(self) -> torch.Tensor | None:
+         return self.language_model.get_mtp_target_hidden_states()
+ 
++    # ours: SupportsEagle3 is satisfied structurally (runtime_checkable); inheriting the Protocol breaks the MRO.
++    supports_eagle3 = True
++
++    def set_aux_hidden_state_layers(self, layers: tuple[int, ...]) -> None:
++        # ours: DFLASH taps (no EagleModelMixin here; single PP stage only)
++        model = self.language_model.model
++        if model.use_hc_sequence_parallel:
++            raise NotImplementedError("Qwen4 DFLASH taps are not captured with HC sequence parallel")
++        model.aux_hidden_state_layers = tuple(layers)
++
++    def get_eagle3_default_aux_hidden_state_layers(self) -> tuple[int, ...]:
++        n = len(self.language_model.model.layers)
++        return (2, n // 2, n - 3)
++
+     def forward(
+         self,
+         input_ids: torch.Tensor | None,
+--- config.py.orig	2026-12-04 10:17:24.231409044 -0500
++++ config.py	2026-12-04 10:17:24.580099080 -0500
+@@ -1633,6 +1633,7 @@
+             "mtp",
+             "ngram",
+             "ngram_gpu",
++            "dflash",  # ours (2026-12-04): Qwen4 DFLASH taps in models/qwen4_exp/nvidia/model.py
+         }:
+             raise NotImplementedError(
+                 "Qwen4Exp speculative decoding supports only its native MTP "
+--- qsa_indexer.py.orig	2026-12-04 10:19:20.235505151 -0500
++++ qsa_indexer.py	2026-12-04 10:19:20.547704817 -0500
+@@ -902,6 +902,14 @@
+         # overwrite a committed key the next step needs to close the group.
+         span = self.compress_ratio + vllm_config.num_speculative_tokens
+         capacity = round_up(span, self.compress_ratio)
++        # ours (2026-12-04): DFLASH's 7 drafts give span 11 -> 12, which does not divide the 2240 block size.
++        # A wider ring is safe (only a narrower one lets a rejected row overwrite a committed key): take the
++        # smallest whole-group capacity >= span that divides the block size (16 here).
++        while (
++            self.cache_config.block_size % capacity
++            and capacity < self.cache_config.block_size
++        ):
++            capacity += self.compress_ratio
+         assert self.cache_config.block_size % capacity == 0, (
+             f"QSA ring capacity {capacity} must divide the attention block "
+             f"size {self.cache_config.block_size}"

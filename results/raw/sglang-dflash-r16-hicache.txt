@@ -1,0 +1,7 @@
+A cold                       ttft   4.74 s  prompt 105820  cached None
+A repeat (device)            ttft   0.04 s  prompt 105820  cached None
+flood 1/4 (~900K)            ttft  50.47 s  prompt 919129  cached None
+flood 2/4 (~900K)            ttft  50.67 s  prompt 919129  cached None
+flood 3/4 (~900K)            ttft  51.12 s  prompt 919128  cached None
+flood 4/4 (~900K)            ttft  51.63 s  prompt 919128  cached None
+A after flood (host?)        ttft   4.74 s  prompt 105820  cached None

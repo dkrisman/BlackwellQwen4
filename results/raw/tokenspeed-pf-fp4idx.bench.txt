@@ -1,0 +1,3 @@
+tokenspeed-pf-fp4idx depth 8K: 6141 tok, ttft 0.4s prefill 16923 t/s, decode 229.4 t/s
+tokenspeed-pf-fp4idx depth 512K: 485132 tok, ttft 36.4s prefill 13310 t/s, decode 208.0 t/s
+tokenspeed-pf-fp4idx depth 1000K: 1019352 tok, ttft 93.6s prefill 10888 t/s, decode 234.4 t/s

@@ -1,0 +1,12 @@
+vllm-hostmem-stock decode story think=False#0: ttft 0.03s decode 167.6 t/s (874 tok)
+vllm-hostmem-stock decode code think=False#0: ttft 0.03s decode 264.4 t/s (1024 tok)
+vllm-hostmem-stock decode math think=False#0: ttft 0.03s decode 258.3 t/s (720 tok)
+vllm-hostmem-stock decode story think=True#0: ttft 0.03s decode 177.6 t/s (1024 tok)
+vllm-hostmem-stock decode code think=True#0: ttft 0.02s decode 200.8 t/s (1024 tok)
+vllm-hostmem-stock decode math think=True#0: ttft 0.02s decode 238.7 t/s (1024 tok)
+vllm-hostmem-stock depth 8K: 6141 tok, ttft 0.3s prefill 22415 t/s, decode 222.2 t/s
+vllm-hostmem-stock depth 128K: 105824 tok, ttft 4.1s prefill 26042 t/s, decode 195.6 t/s
+vllm-hostmem-stock depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1229922 t/s, decode 195.5 t/s
+vllm-hostmem-stock depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1283710 t/s, decode 188.9 t/s
+vllm-hostmem-stock depth 512K: 485132 tok, ttft 21.4s prefill 22652 t/s, decode 213.4 t/s
+vllm-hostmem-stock depth 1000K: 1019353 tok, ttft 55.7s prefill 18314 t/s, decode 212.8 t/s

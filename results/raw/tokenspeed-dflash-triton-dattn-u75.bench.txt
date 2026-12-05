@@ -1,0 +1,29 @@
+tokenspeed-dflash-triton-dattn-u75 func reasoning_split: OK
+tokenspeed-dflash-triton-dattn-u75 func thinking_off: OK
+tokenspeed-dflash-triton-dattn-u75 func tool_nonstream: OK
+tokenspeed-dflash-triton-dattn-u75 func tool_stream: OK
+tokenspeed-dflash-triton-dattn-u75 decode story think=False#0: ttft 0.05s decode 181.4 t/s (1012 tok)
+tokenspeed-dflash-triton-dattn-u75 decode story think=False#1: ttft 0.05s decode 195.6 t/s (941 tok)
+tokenspeed-dflash-triton-dattn-u75 decode code think=False#0: ttft 0.05s decode 428.5 t/s (1024 tok)
+tokenspeed-dflash-triton-dattn-u75 decode code think=False#1: ttft 0.05s decode 452.0 t/s (1024 tok)
+tokenspeed-dflash-triton-dattn-u75 decode math think=False#0: ttft 0.05s decode 412.5 t/s (811 tok)
+tokenspeed-dflash-triton-dattn-u75 decode math think=False#1: ttft 0.05s decode 428.7 t/s (543 tok)
+tokenspeed-dflash-triton-dattn-u75 decode story think=True#0: ttft 0.05s decode 193.5 t/s (1024 tok)
+tokenspeed-dflash-triton-dattn-u75 decode story think=True#1: ttft 0.06s decode 197.4 t/s (1024 tok)
+tokenspeed-dflash-triton-dattn-u75 decode code think=True#0: ttft 0.05s decode 253.5 t/s (1024 tok)
+tokenspeed-dflash-triton-dattn-u75 decode code think=True#1: ttft 0.05s decode 253.8 t/s (1024 tok)
+tokenspeed-dflash-triton-dattn-u75 decode math think=True#0: ttft 0.05s decode 398.0 t/s (1024 tok)
+tokenspeed-dflash-triton-dattn-u75 decode math think=True#1: ttft 0.05s decode 421.0 t/s (1024 tok)
+tokenspeed-dflash-triton-dattn-u75 depth 8K: 6141 tok, ttft 0.4s prefill 16789 t/s, decode 271.7 t/s
+tokenspeed-dflash-triton-dattn-u75 depth 32K: 25969 tok, ttft 1.6s prefill 16683 t/s, decode 251.7 t/s
+tokenspeed-dflash-triton-dattn-u75 depth 128K: 105825 tok, ttft 6.7s prefill 15848 t/s, decode 200.1 t/s
+tokenspeed-dflash-triton-dattn-u75 depth 128K (cache hit): 105825 tok, ttft 6.6s prefill 15935 t/s, decode 206.8 t/s
+tokenspeed-dflash-triton-dattn-u75 depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1936369 t/s, decode 201.6 t/s
+tokenspeed-dflash-triton-dattn-u75 depth 256K: 207469 tok, ttft 13.8s prefill 15002 t/s, decode 236.6 t/s
+tokenspeed-dflash-triton-dattn-u75 depth 512K: 485131 tok, ttft 36.7s prefill 13220 t/s, decode 209.4 t/s
+tokenspeed-dflash-triton-dattn-u75 depth 1000K: 1019351 tok, ttft 93.6s prefill 10886 t/s, decode 249.6 t/s
+tokenspeed-dflash-triton-dattn-u75 needle @1019375 tok: OK ('meadow-willow-688')
+tokenspeed-dflash-triton-dattn-u75 conc 1: aggregate 179 t/s, per stream 181.2 t/s
+tokenspeed-dflash-triton-dattn-u75 conc 4: aggregate 406 t/s, per stream 109.8 t/s
+tokenspeed-dflash-triton-dattn-u75 conc 8: aggregate 665 t/s, per stream 89.9 t/s
+tokenspeed-dflash-triton-dattn-u75 conc 16: aggregate 1037 t/s, per stream 69.3 t/s

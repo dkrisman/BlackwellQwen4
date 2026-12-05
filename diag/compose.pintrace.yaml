@@ -1,0 +1,10 @@
+# Diagnostic overlay (ours, 2026-12-04): docker compose -f compose.yaml -f diag/compose.pintrace.yaml --profile vllm up -d qwen4-vllm
+services:
+  qwen4-vllm:
+    environment:
+      PIN_TRACE: "1"
+      PYTHONPATH: /diag
+      LD_PRELOAD: /diag/pinshim.so
+    volumes:
+      - ./diag:/diag:ro
+      - ${QWEN4_ROOT:-./data}/pintrace:/pintrace

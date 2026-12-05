@@ -1,0 +1,46 @@
+== base [] ready=yes gpu=94986 MiB
+Mamba Cache is allocated. max_mamba_cache_size: 237, conv_state size: 0.33GB, ssm_state size: 6.97GB intermediate_ssm_state_cache size: 11.25GB intermediate_conv_window_cache size: 0.22GB 
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 1763904, K size: 8.41 GB, V size: 8.41 GB
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 1763904, K size: 2.10 GB, V size: 2.10 GB
+Capture target prefill CUDA graph end. elapsed=50.33 s, mem usage=4.53 GB, avail mem=9.01 GB.
+Capture target verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 40, 44, 47], elapsed=4.57 s, mem usage=2.06 GB, avail mem=6.95 GB.
+Capture draft verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 40, 44, 47], elapsed=5.73 s, mem usage=3.34 GB, avail mem=3.61 GB.
+max_total_num_tokens=1763904, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=47, context_len=1048576, available_gpu_mem=2.21 GB
+== req16 [SGL_DFLASH_MAXREQ=16] ready=yes gpu=90884 MiB
+Mamba Cache is allocated. max_mamba_cache_size: 237, conv_state size: 0.33GB, ssm_state size: 6.97GB intermediate_ssm_state_cache size: 3.98GB intermediate_conv_window_cache size: 0.08GB 
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 2385216, K size: 11.37 GB, V size: 11.37 GB
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 2385216, K size: 2.84 GB, V size: 2.84 GB
+Capture target prefill CUDA graph end. elapsed=51.57 s, mem usage=4.28 GB, avail mem=9.21 GB.
+Capture target verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], elapsed=2.74 s, mem usage=0.59 GB, avail mem=8.62 GB.
+Capture draft verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], elapsed=6.51 s, mem usage=1.14 GB, avail mem=7.48 GB.
+max_total_num_tokens=2385216, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=7.00 GB
+== req16-m90 [SGL_DFLASH_MAXREQ=16 SGL_DFLASH_MEM=0.90] ready=yes gpu=95670 MiB
+Mamba Cache is allocated. max_mamba_cache_size: 265, conv_state size: 0.37GB, ssm_state size: 7.79GB intermediate_ssm_state_cache size: 3.98GB intermediate_conv_window_cache size: 0.08GB 
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 2694976, K size: 12.85 GB, V size: 12.85 GB
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 2694976, K size: 3.21 GB, V size: 3.21 GB
+Capture target prefill CUDA graph end. elapsed=50.09 s, mem usage=4.30 GB, avail mem=4.54 GB.
+Capture target verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], elapsed=3.42 s, mem usage=0.59 GB, avail mem=3.95 GB.
+Capture draft verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], elapsed=5.61 s, mem usage=1.14 GB, avail mem=2.81 GB.
+max_total_num_tokens=2694976, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=2.33 GB
+== req16-m92 [SGL_DFLASH_MAXREQ=16 SGL_DFLASH_MEM=0.92] ready=no gpu=1591 MiB
+Mamba Cache is allocated. max_mamba_cache_size: 276, conv_state size: 0.38GB, ssm_state size: 8.12GB intermediate_ssm_state_cache size: 3.98GB intermediate_conv_window_cache size: 0.08GB 
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 2819392, K size: 13.44 GB, V size: 13.44 GB
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 2819392, K size: 3.36 GB, V size: 3.36 GB
+Capture target prefill CUDA graph end. elapsed=50.36 s, mem usage=4.30 GB, avail mem=2.67 GB.
+Capture target verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], elapsed=3.38 s, mem usage=0.59 GB, avail mem=2.08 GB.
+Capture draft verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16], elapsed=5.63 s, mem usage=1.14 GB, avail mem=0.94 GB.
+max_total_num_tokens=2819392, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=0.46 GB
+Error in request: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+INFO:     127.0.0.1:47488 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+AssertionError: {"object":"error","message":"Internal server error: CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+asyncio.exceptions.CancelledError
+== req8-m92-nopfg [SGL_DFLASH_MAXREQ=8 SGL_DFLASH_MEM=0.92 SGL_EXTRA1=--disable-prefill-cuda-graph] ready=yes gpu=92666 MiB
+Mamba Cache is allocated. max_mamba_cache_size: 276, conv_state size: 0.38GB, ssm_state size: 8.12GB intermediate_ssm_state_cache size: 2.11GB intermediate_conv_window_cache size: 0.04GB 
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 2980032, K size: 14.21 GB, V size: 14.21 GB
+KV Cache is allocated. dtype: torch.float8_e4m3fn, #tokens: 2980032, K size: 3.55 GB, V size: 3.55 GB
+Capture target verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8], elapsed=38.65 s, mem usage=0.70 GB, avail mem=6.24 GB.
+Capture draft verify CUDA graph end. bs=[1, 2, 3, 4, 5, 6, 7, 8], elapsed=5.99 s, mem usage=0.73 GB, avail mem=5.51 GB.
+max_total_num_tokens=2980032, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=8, context_len=1048576, available_gpu_mem=5.26 GB

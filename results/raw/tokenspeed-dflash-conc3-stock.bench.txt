@@ -1,0 +1,12 @@
+tokenspeed-dflash-conc3-stock conc 1: aggregate 184 t/s, per stream 185.1 t/s
+tokenspeed-dflash-conc3-stock conc 4: aggregate 423 t/s, per stream 111.5 t/s
+tokenspeed-dflash-conc3-stock conc 8: aggregate 673 t/s, per stream 93.7 t/s
+tokenspeed-dflash-conc3-stock conc 16: aggregate 1017 t/s, per stream 70.2 t/s
+tokenspeed-dflash-conc3-stock conc 1: aggregate 195 t/s, per stream 196.9 t/s
+tokenspeed-dflash-conc3-stock conc 4: aggregate 436 t/s, per stream 113.6 t/s
+tokenspeed-dflash-conc3-stock conc 8: aggregate 662 t/s, per stream 89.0 t/s
+tokenspeed-dflash-conc3-stock conc 16: aggregate 1031 t/s, per stream 69.9 t/s
+tokenspeed-dflash-conc3-stock conc 1: aggregate 166 t/s, per stream 166.9 t/s
+tokenspeed-dflash-conc3-stock conc 4: aggregate 428 t/s, per stream 113.4 t/s
+tokenspeed-dflash-conc3-stock conc 8: aggregate 641 t/s, per stream 88.6 t/s
+tokenspeed-dflash-conc3-stock conc 16: aggregate 1017 t/s, per stream 69.8 t/s

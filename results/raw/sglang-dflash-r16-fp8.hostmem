@@ -1,0 +1,13 @@
+== qwen4-sglang-dflash 2026-12-04T23:46:17-05:00
+  cgroup anon          6.10 GiB
+  cgroup file         19.59 GiB
+  cgroup shmem        19.36 GiB
+  cgroup anon_thp      0.00 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      25.96 GiB
+  pid 148 sglang::scheduler    size   2.61 rss   2.35 thp   0.00 GiB [heap]  []
+  pid 148 sglang::scheduler    size  19.07 rss  19.07 thp   0.00 GiB /dev/zero (deleted) []
+== qwen4-sglang-dflash 2026-12-04T23:48:49-05:00
+awk: cannot open "/sys/fs/cgroup/system.slice/docker-e8b0893b4c571078b379c4c2417148d1c73d674c9a92f76806f2d9c969e57ac5.scope/memory.stat" (No such file or directory)
+awk: cannot open "/sys/fs/cgroup/system.slice/docker-e8b0893b4c571078b379c4c2417148d1c73d674c9a92f76806f2d9c969e57ac5.scope/memory.current" (No such file or directory)
+Error response from daemon: container e8b0893b4c571078b379c4c2417148d1c73d674c9a92f76806f2d9c969e57ac5 is not running

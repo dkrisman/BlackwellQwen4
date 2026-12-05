@@ -1,0 +1,6 @@
+== rotation: 12 conversations x ~128K, 3 rounds
+round 1: hits 0/12  median ttft 4.63 s  max 8.95 s  (prompt ~105826 tok)
+round 2: hits 12/12  median ttft 0.07 s  max 0.08 s  (prompt ~105896 tok)
+round 3: hits 12/12  median ttft 0.07 s  max 0.08 s  (prompt ~105968 tok)
+== edit: ~512K document, then a sentence changed at 50% depth
+edit: cold 23.82 s  edited@50% 23.84 s (100% of cold)  unchanged repeat 0.06 s  (prompt 485129 tok)

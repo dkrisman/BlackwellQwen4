@@ -1,0 +1,16 @@
+vllm-seqs128 decode story think=False#0: ttft 0.03s decode 167.6 t/s (874 tok)
+vllm-seqs128 decode code think=False#0: ttft 0.03s decode 264.0 t/s (1024 tok)
+vllm-seqs128 decode math think=False#0: ttft 0.03s decode 257.8 t/s (720 tok)
+vllm-seqs128 decode story think=True#0: ttft 0.03s decode 177.4 t/s (1024 tok)
+vllm-seqs128 decode code think=True#0: ttft 0.02s decode 200.1 t/s (1024 tok)
+vllm-seqs128 decode math think=True#0: ttft 0.02s decode 238.2 t/s (1024 tok)
+vllm-seqs128 depth 8K: 6141 tok, ttft 0.3s prefill 22747 t/s, decode 221.7 t/s
+vllm-seqs128 depth 128K: 105825 tok, ttft 4.0s prefill 26224 t/s, decode 193.7 t/s
+vllm-seqs128 depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1294236 t/s, decode 197.5 t/s
+vllm-seqs128 depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1322105 t/s, decode 200.5 t/s
+vllm-seqs128 depth 512K: 485132 tok, ttft 21.3s prefill 22785 t/s, decode 228.8 t/s
+vllm-seqs128 depth 1000K: 1019353 tok, ttft 52.5s prefill 19414 t/s, decode 205.8 t/s
+vllm-seqs128 conc 1: aggregate 159 t/s, per stream 159.8 t/s
+vllm-seqs128 conc 4: aggregate 462 t/s, per stream 120.5 t/s
+vllm-seqs128 conc 8: aggregate 719 t/s, per stream 96.2 t/s
+vllm-seqs128 conc 16: aggregate 1115 t/s, per stream 76.5 t/s

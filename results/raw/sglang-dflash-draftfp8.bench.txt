@@ -1,0 +1,19 @@
+sglang-dflash-draftfp8 decode story think=False#0: ttft 0.04s decode 160.8 t/s (921 tok)
+sglang-dflash-draftfp8 decode story think=False#1: ttft 0.04s decode 165.3 t/s (1024 tok)
+sglang-dflash-draftfp8 decode code think=False#0: ttft 0.04s decode 350.4 t/s (1024 tok)
+sglang-dflash-draftfp8 decode code think=False#1: ttft 0.04s decode 379.0 t/s (1024 tok)
+sglang-dflash-draftfp8 decode math think=False#0: ttft 0.04s decode 386.4 t/s (728 tok)
+sglang-dflash-draftfp8 decode math think=False#1: ttft 0.04s decode 424.1 t/s (557 tok)
+sglang-dflash-draftfp8 decode story think=True#0: ttft 0.04s decode 208.3 t/s (1024 tok)
+sglang-dflash-draftfp8 decode story think=True#1: ttft 0.03s decode 194.6 t/s (1024 tok)
+sglang-dflash-draftfp8 decode code think=True#0: ttft 0.03s decode 316.1 t/s (1024 tok)
+sglang-dflash-draftfp8 decode code think=True#1: ttft 0.03s decode 261.6 t/s (1024 tok)
+sglang-dflash-draftfp8 decode math think=True#0: ttft 0.04s decode 414.0 t/s (1024 tok)
+sglang-dflash-draftfp8 decode math think=True#1: ttft 0.03s decode 390.5 t/s (1024 tok)
+sglang-dflash-draftfp8 depth 8K: 6140 tok, ttft 0.3s prefill 22304 t/s, decode 262.4 t/s
+sglang-dflash-draftfp8 depth 128K: 105824 tok, ttft 4.6s prefill 22994 t/s, decode 194.4 t/s
+sglang-dflash-draftfp8 depth 128K (cache hit): 105824 tok, ttft 4.6s prefill 23178 t/s, decode 187.3 t/s
+sglang-dflash-draftfp8 depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 2108639 t/s, decode 193.8 t/s
+sglang-dflash-draftfp8 depth 512K: 485132 tok, ttft 23.7s prefill 20508 t/s, decode 226.2 t/s
+sglang-dflash-draftfp8 depth 1000K: 1 tok, ttft 0.3s prefill 3 t/s, decode 0.0 t/s
+sglang-dflash-draftfp8 needle @1 tok: FAIL ('')

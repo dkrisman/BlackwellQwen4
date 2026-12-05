@@ -1,0 +1,18 @@
+== qwen4-sglang-dflash 2026-12-04T23:56:31-05:00
+  cgroup anon          6.11 GiB
+  cgroup file         19.59 GiB
+  cgroup shmem        19.36 GiB
+  cgroup anon_thp      0.00 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      25.96 GiB
+  pid 148 sglang::scheduler    size   2.61 rss   2.35 thp   0.00 GiB [heap]  []
+  pid 148 sglang::scheduler    size  19.07 rss  19.07 thp   0.00 GiB /dev/zero (deleted) []
+== qwen4-sglang-dflash 2026-12-05T00:00:59-05:00
+  cgroup anon          6.45 GiB
+  cgroup file         19.59 GiB
+  cgroup shmem        19.36 GiB
+  cgroup anon_thp      0.00 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      26.31 GiB
+  pid 148 sglang::scheduler    size   2.78 rss   2.50 thp   0.00 GiB [heap]  []
+  pid 148 sglang::scheduler    size  19.07 rss  19.07 thp   0.00 GiB /dev/zero (deleted) []

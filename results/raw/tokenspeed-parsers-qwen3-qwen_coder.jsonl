@@ -1,0 +1,6 @@
+{"label": "tokenspeed-parsers-qwen3-qwen_coder", "time": "2026-12-04T09:45:19", "phase": "spec", "when": "before", "lines": ["metrics error: <HTTPError 404: 'Not Found'>"]}
+{"label": "tokenspeed-parsers-qwen3-qwen_coder", "time": "2026-12-04T09:45:19", "phase": "func", "test": "reasoning_split", "ok": true, "reasoning_chars": 14, "content": "391", "finish": "stop"}
+{"label": "tokenspeed-parsers-qwen3-qwen_coder", "time": "2026-12-04T09:45:19", "phase": "func", "test": "thinking_off", "ok": true, "reasoning_chars": 0, "content": "391", "finish": "stop"}
+{"label": "tokenspeed-parsers-qwen3-qwen_coder", "time": "2026-12-04T09:45:19", "phase": "func", "test": "tool_nonstream", "ok": true, "calls": [{"name": "get_weather", "arguments": "{\"city\": \"Boston\", \"unit\": \"fahrenheit\"}"}], "finish": "tool_calls"}
+{"label": "tokenspeed-parsers-qwen3-qwen_coder", "time": "2026-12-04T09:45:20", "phase": "func", "test": "tool_stream", "ok": true, "calls": [{"name": "get_weather", "arguments": "{\"city\": \"Boston\", \"unit\": \"fahrenheit\"}"}], "finish": "tool_calls"}
+{"label": "tokenspeed-parsers-qwen3-qwen_coder", "time": "2026-12-04T09:45:20", "phase": "spec", "when": "after", "lines": ["metrics error: <HTTPError 404: 'Not Found'>"]}

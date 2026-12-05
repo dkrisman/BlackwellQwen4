@@ -1,0 +1,29 @@
+sglang-dflash-default-fp4ring func reasoning_split: OK
+sglang-dflash-default-fp4ring func thinking_off: OK
+sglang-dflash-default-fp4ring func tool_nonstream: OK
+sglang-dflash-default-fp4ring func tool_stream: OK
+sglang-dflash-default-fp4ring decode story think=False#0: ttft 0.05s decode 179.5 t/s (981 tok)
+sglang-dflash-default-fp4ring decode story think=False#1: ttft 0.04s decode 175.6 t/s (1002 tok)
+sglang-dflash-default-fp4ring decode code think=False#0: ttft 0.05s decode 439.0 t/s (1024 tok)
+sglang-dflash-default-fp4ring decode code think=False#1: ttft 0.05s decode 455.5 t/s (1024 tok)
+sglang-dflash-default-fp4ring decode math think=False#0: ttft 0.05s decode 399.2 t/s (907 tok)
+sglang-dflash-default-fp4ring decode math think=False#1: ttft 0.05s decode 420.7 t/s (665 tok)
+sglang-dflash-default-fp4ring decode story think=True#0: ttft 0.04s decode 209.6 t/s (1024 tok)
+sglang-dflash-default-fp4ring decode story think=True#1: ttft 0.04s decode 209.2 t/s (1024 tok)
+sglang-dflash-default-fp4ring decode code think=True#0: ttft 0.04s decode 271.1 t/s (1024 tok)
+sglang-dflash-default-fp4ring decode code think=True#1: ttft 0.05s decode 264.8 t/s (1024 tok)
+sglang-dflash-default-fp4ring decode math think=True#0: ttft 0.04s decode 408.8 t/s (1024 tok)
+sglang-dflash-default-fp4ring decode math think=True#1: ttft 0.05s decode 421.5 t/s (1024 tok)
+sglang-dflash-default-fp4ring depth 8K: 6141 tok, ttft 0.3s prefill 22162 t/s, decode 277.1 t/s
+sglang-dflash-default-fp4ring depth 32K: 25969 tok, ttft 1.2s prefill 22561 t/s, decode 221.7 t/s
+sglang-dflash-default-fp4ring depth 128K: 105825 tok, ttft 4.7s prefill 22590 t/s, decode 205.5 t/s
+sglang-dflash-default-fp4ring depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2187408 t/s, decode 199.8 t/s
+sglang-dflash-default-fp4ring depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2218978 t/s, decode 198.3 t/s
+sglang-dflash-default-fp4ring depth 256K: 207469 tok, ttft 9.5s prefill 21822 t/s, decode 258.7 t/s
+sglang-dflash-default-fp4ring depth 512K: 485132 tok, ttft 23.8s prefill 20356 t/s, decode 229.9 t/s
+sglang-dflash-default-fp4ring depth 1000K: 1019352 tok, ttft 58.4s prefill 17442 t/s, decode 186.7 t/s
+sglang-dflash-default-fp4ring needle @1019375 tok: OK ('harbor-lantern-867')
+sglang-dflash-default-fp4ring conc 1: aggregate 177 t/s, per stream 178.5 t/s
+sglang-dflash-default-fp4ring conc 4: aggregate 468 t/s, per stream 124.5 t/s
+sglang-dflash-default-fp4ring conc 8: aggregate 701 t/s, per stream 95.9 t/s
+sglang-dflash-default-fp4ring conc 16: aggregate 1018 t/s, per stream 67.3 t/s

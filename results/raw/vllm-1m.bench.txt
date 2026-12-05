@@ -1,0 +1,2 @@
+vllm-1m depth 1000K: 1019353 tok, ttft 51.1s prefill 19957 t/s, decode 200.9 t/s
+vllm-1m needle @1019374 tok: OK ('amber-meadow-429')

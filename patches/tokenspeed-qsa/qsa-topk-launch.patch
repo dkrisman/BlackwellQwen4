@@ -1,0 +1,31 @@
+--- /tmp/work/qsa/triton.orig.py	2026-12-04 22:32:43.647424780 -0500
++++ triton.py	2026-12-04 22:32:54.680812080 -0500
+@@ -24,6 +24,7 @@
+ 
+ import functools
+ import math
++import os
+ 
+ import torch
+ from tokenspeed_kernel._triton import tl, triton
+@@ -1744,10 +1745,16 @@
+             (rows, block_topk), -1, dtype=torch.int32, device=query.device
+         )
+     selected = torch.empty((rows, block_topk), dtype=torch.int32, device=query.device)
+-    # Four-row groups reuse K while keeping selection registers bounded.
+-    query_group = math.gcd(queries_per_request or 1, 4)
+-    block_n = min(512, block_topk)
+-    num_warps = 4 if query_group == 1 else 8
++    # ours (2026-12-04, SM120 microbench, identical selections): 8-row groups, 256-wide tiles, 4 warps are 17-28%
++    # faster than 4 / 512 / 8 from 4K to 250K blocks (200K blocks = ~800K tokens: 39.8 -> 33.6 ms per call).
++    if os.environ.get("TS_QSA_TOPK_STOCK") == "1":  # ours: stock launch config for A/B
++        query_group = math.gcd(queries_per_request or 1, 4)
++        block_n = min(512, block_topk)
++        num_warps = 4 if query_group == 1 else 8
++    else:
++        query_group = math.gcd(queries_per_request or 1, 8)
++        block_n = min(256, block_topk)
++        num_warps = 4
+     # PDL overlaps successor setup with scoring; each consumer waits before
+     # accessing the preceding kernel's results.
+     use_pdl = _is_nvidia and enable_pdl

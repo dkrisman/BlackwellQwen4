@@ -1,0 +1,400 @@
+total time:                 0:03:08                                             
+openai-api/qwen4/qwen4      465,193 tokens [I: 96,475, O: 368,718, R: 0]        
+math_sympy_safe         expression_exact_match                                  
+accuracy         0.926  accuracy                0.880                           
+stderr           0.012  stderr                  0.015                           
+Log:                                                                            
+../../../../../srv/qwen4/quality/runs/qwen4-engines/vllm-dflash-nothink/…
+---------------------------------------------------------                       
+                                                                                
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------                       
+gpqa_diamond (198 x 4 samples): openai-api/qwen4/qwen4                          
+max_connections: 16, max_tokens: 4096, top_p: 0.8, temperature: 0.7, seed: 1,   
+extra_body: {...}, epochs: 4, fail_on_error: 0.05, dataset: Canary String       
+---------------------------------------------------------                       
+                                                                                
+multiple_... | Steps:   7/792   0% | Samples:   7/792 | accuracy: 1.00 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  17/792   2% | Samples:  17/792 | accuracy: 0.88 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  30/792   3% | Samples:  30/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  41/792   5% | Samples:  41/792 | accuracy: 0.78 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  52/792   6% | Samples:  52/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  62/792   7% | Samples:  62/792 | accuracy: 0.77 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  74/792   9% | Samples:  74/792 | accuracy: 0.78 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  80/792  10% | Samples:  80/792 | accuracy: 0.78 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  88/792  11% | Samples:  88/792 | accuracy: 0.77 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps:  95/792  11% | Samples:  95/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 101/792  12% | Samples: 101/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 112/792  14% | Samples: 112/792 | accuracy: 0.71 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 123/792  15% | Samples: 123/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 132/792  16% | Samples: 132/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 140/792  17% | Samples: 140/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 151/792  19% | Samples: 151/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 161/792  20% | Samples: 161/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 170/792  21% | Samples: 170/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 180/792  22% | Samples: 180/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 194/792  24% | Samples: 194/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 201/792  25% | Samples: 201/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 212/792  26% | Samples: 212/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 223/792  28% | Samples: 223/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 233/792  29% | Samples: 233/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 242/792  30% | Samples: 242/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 248/792  31% | Samples: 248/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 259/792  32% | Samples: 259/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 269/792  33% | Samples: 269/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 280/792  35% | Samples: 280/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 287/792  36% | Samples: 287/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 295/792  37% | Samples: 295/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 306/792  38% | Samples: 306/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 316/792  39% | Samples: 316/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 324/792  40% | Samples: 324/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 334/792  42% | Samples: 334/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 340/792  42% | Samples: 340/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 355/792  44% | Samples: 355/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 365/792  46% | Samples: 365/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 372/792  46% | Samples: 372/792 | accuracy: 0.74 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 384/792  48% | Samples: 384/792 | accuracy: 0.73 | openai-api: 15/16 | HTTP retries: 0
+multiple_... | Steps: 395/792  49% | Samples: 395/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 403/792  50% | Samples: 403/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 415/792  52% | Samples: 415/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 427/792  53% | Samples: 427/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 436/792  55% | Samples: 436/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 447/792  56% | Samples: 447/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 454/792  57% | Samples: 454/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 466/792  58% | Samples: 466/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 478/792  60% | Samples: 478/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 483/792  60% | Samples: 483/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 491/792  61% | Samples: 491/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 503/792  63% | Samples: 503/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 513/792  64% | Samples: 513/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 521/792  65% | Samples: 521/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 529/792  66% | Samples: 529/792 | accuracy: 0.71 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 536/792  67% | Samples: 536/792 | accuracy: 0.71 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 547/792  69% | Samples: 547/792 | accuracy: 0.71 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 552/792  69% | Samples: 552/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 563/792  71% | Samples: 563/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 572/792  72% | Samples: 572/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 584/792  73% | Samples: 584/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 592/792  74% | Samples: 592/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 603/792  76% | Samples: 603/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 615/792  77% | Samples: 615/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 624/792  78% | Samples: 624/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 632/792  79% | Samples: 632/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 645/792  81% | Samples: 645/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 653/792  82% | Samples: 653/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 661/792  83% | Samples: 661/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 670/792  84% | Samples: 670/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 676/792  85% | Samples: 676/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 682/792  86% | Samples: 682/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 690/792  87% | Samples: 690/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 698/792  88% | Samples: 698/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 707/792  89% | Samples: 707/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 715/792  90% | Samples: 715/792 | accuracy: 0.73 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 722/792  91% | Samples: 722/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 733/792  92% | Samples: 733/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 743/792  93% | Samples: 743/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 751/792  94% | Samples: 751/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 762/792  96% | Samples: 762/792 | accuracy: 0.72 | openai-api: 16/16 | HTTP retries: 0
+multiple_... | Steps: 770/792  97% | Samples: 769/792 | accuracy: 0.72 | openai-api: 14/16 | HTTP retries: 0
+multiple_... | Steps: 777/792  98% | Samples: 777/792 | accuracy: 0.72 | openai-api: 15/16 | HTTP retries: 0
+multiple_... | Steps: 786/792  99% | Samples: 786/792 | accuracy: 0.72 | openai-api:  6/16 | HTTP retries: 0
+multiple_... | Steps: 789/792  99% | Samples: 789/792 | accuracy: 0.72 | openai-api:  3/16 | HTTP retries: 0
+multiple_... | Steps: 790/792  99% | Samples: 790/792 | accuracy: 0.72 | openai-api:  2/16 | HTTP retries: 0
+multiple_... | Steps: 792/792 100% | Samples: 792/792 | accuracy: 0.72 | openai-api:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------                       
+gpqa_diamond (198 x 4 samples): openai-api/qwen4/qwen4                          
+max_connections: 16, max_tokens: 4096, top_p: 0.8, temperature: 0.7, seed: 1,   
+extra_body: {...}, epochs: 4, fail_on_error: 0.05, dataset: Canary String       
+                                                                                
+total time:                 0:07:14                                             
+openai-api/qwen4/qwen4      876,671 tokens [I: 227,384, O: 649,287, R: 0]       
+choice                                                                          
+accuracy  0.716                                                                 
+stderr    0.025                                                                 
+Log:                                                                            
+../../../../../srv/qwen4/quality/runs/qwen4-engines/vllm-dflash-nothink/…
+---------------------------------------------------------                       
+                                                                                
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------                       
+ifbench (300 x 2 samples): openai-api/qwen4/qwen4                               
+max_connections: 16, max_tokens: 4096, top_p: 0.8, temperature: 0.7, seed: 1,   
+extra_body: {...}, epochs: 2, fail_on_error: 0.05, dataset: ifbench             
+---------------------------------------------------------                       
+                                                                                
+/srv/qwen4/quality/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/srv/qwen4/quality/venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+[12/05/26 10:26:34] WARNING  Metric inspect_evals/if_metric raised logger.py:279
+                             on an empty sample set; reporting NaN              
+                             instead. (ZeroDivisionError)                       
+generate     | Steps:   8/600   1% | Samples:   8/600 | prompt_strict_acc: 0.12 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  18/600   3% | Samples:  18/600 | prompt_strict_acc: 0.27 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  25/600   4% | Samples:  25/600 | prompt_strict_acc: 0.33 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  27/600   4% | Samples:  27/600 | prompt_strict_acc: 0.38 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  33/600   5% | Samples:  33/600 | prompt_strict_acc: 0.42 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  43/600   7% | Samples:  43/600 | prompt_strict_acc: 0.38 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  53/600   8% | Samples:  53/600 | prompt_strict_acc: 0.39 | openai-api: 15/16 | HTTP retries: 0
+generate     | Steps:  60/600  10% | Samples:  60/600 | prompt_strict_acc: 0.42 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  70/600  11% | Samples:  70/600 | prompt_strict_acc: 0.45 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  76/600  12% | Samples:  76/600 | prompt_strict_acc: 0.42 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  85/600  14% | Samples:  85/600 | prompt_strict_acc: 0.39 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps:  97/600  16% | Samples:  97/600 | prompt_strict_acc: 0.40 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 104/600  17% | Samples: 104/600 | prompt_strict_acc: 0.38 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 114/600  19% | Samples: 114/600 | prompt_strict_acc: 0.37 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 122/600  20% | Samples: 122/600 | prompt_strict_acc: 0.36 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 126/600  21% | Samples: 126/600 | prompt_strict_acc: 0.35 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 130/600  21% | Samples: 129/600 | prompt_strict_acc: 0.35 | openai-api: 15/16 | HTTP retries: 0
+generate     | Steps: 139/600  23% | Samples: 139/600 | prompt_strict_acc: 0.34 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 142/600  23% | Samples: 142/600 | prompt_strict_acc: 0.34 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 151/600  25% | Samples: 151/600 | prompt_strict_acc: 0.33 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 161/600  26% | Samples: 161/600 | prompt_strict_acc: 0.32 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 169/600  28% | Samples: 169/600 | prompt_strict_acc: 0.31 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 184/600  30% | Samples: 184/600 | prompt_strict_acc: 0.30 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 191/600  31% | Samples: 191/600 | prompt_strict_acc: 0.30 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 195/600  32% | Samples: 195/600 | prompt_strict_acc: 0.30 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 203/600  33% | Samples: 203/600 | prompt_strict_acc: 0.29 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 207/600  34% | Samples: 207/600 | prompt_strict_acc: 0.28 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 216/600  36% | Samples: 216/600 | prompt_strict_acc: 0.28 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 223/600  37% | Samples: 223/600 | prompt_strict_acc: 0.26 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 225/600  37% | Samples: 225/600 | prompt_strict_acc: 0.26 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 233/600  38% | Samples: 233/600 | prompt_strict_acc: 0.27 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 244/600  40% | Samples: 244/600 | prompt_strict_acc: 0.26 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 252/600  42% | Samples: 252/600 | prompt_strict_acc: 0.26 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 264/600  44% | Samples: 264/600 | prompt_strict_acc: 0.26 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 275/600  45% | Samples: 275/600 | prompt_strict_acc: 0.25 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 281/600  46% | Samples: 281/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 290/600  48% | Samples: 290/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 294/600  49% | Samples: 294/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 299/600  49% | Samples: 299/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 311/600  51% | Samples: 311/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 319/600  53% | Samples: 319/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 326/600  54% | Samples: 326/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 331/600  55% | Samples: 331/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 340/600  56% | Samples: 340/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 349/600  58% | Samples: 349/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 359/600  59% | Samples: 359/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 363/600  60% | Samples: 363/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 369/600  61% | Samples: 369/600 | prompt_strict_acc: 0.24 | openai-api: 14/16 | HTTP retries: 0
+generate     | Steps: 373/600  62% | Samples: 373/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 382/600  63% | Samples: 382/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 385/600  64% | Samples: 385/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 400/600  66% | Samples: 400/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 407/600  67% | Samples: 407/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 416/600  69% | Samples: 416/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 424/600  70% | Samples: 424/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 429/600  71% | Samples: 429/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 434/600  72% | Samples: 434/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 443/600  73% | Samples: 443/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 450/600  75% | Samples: 450/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 462/600  77% | Samples: 462/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 473/600  78% | Samples: 473/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 481/600  80% | Samples: 481/600 | prompt_strict_acc: 0.24 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 490/600  81% | Samples: 489/600 | prompt_strict_acc: 0.24 | openai-api: 15/16 | HTTP retries: 0
+generate     | Steps: 498/600  83% | Samples: 498/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 506/600  84% | Samples: 506/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 513/600  85% | Samples: 513/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 516/600  86% | Samples: 516/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 524/600  87% | Samples: 524/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 530/600  88% | Samples: 529/600 | prompt_strict_acc: 0.23 | openai-api: 15/16 | HTTP retries: 0
+generate     | Steps: 537/600  89% | Samples: 537/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 550/600  91% | Samples: 550/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 555/600  92% | Samples: 555/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 573/600  95% | Samples: 573/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 579/600  96% | Samples: 579/600 | prompt_strict_acc: 0.23 | openai-api: 16/16 | HTTP retries: 0
+generate     | Steps: 590/600  98% | Samples: 590/600 | prompt_strict_acc: 0.23 | openai-api: 10/16 | HTTP retries: 0
+generate     | Steps: 592/600  98% | Samples: 592/600 | prompt_strict_acc: 0.23 | openai-api:  8/16 | HTTP retries: 0
+generate     | Steps: 595/600  99% | Samples: 595/600 | prompt_strict_acc: 0.23 | openai-api:  5/16 | HTTP retries: 0
+generate     | Steps: 596/600  99% | Samples: 596/600 | prompt_strict_acc: 0.23 | openai-api:  4/16 | HTTP retries: 0
+generate     | Steps: 597/600  99% | Samples: 597/600 | prompt_strict_acc: 0.23 | openai-api:  3/16 | HTTP retries: 0
+generate     | Steps: 598/600  99% | Samples: 598/600 | prompt_strict_acc: 0.23 | openai-api:  2/16 | HTTP retries: 0
+generate     | Steps: 599/600  99% | Samples: 599/600 | prompt_strict_acc: 0.23 | openai-api:  1/16 | HTTP retries: 0
+generate     | Steps: 600/600 100% | Samples: 600/600 | prompt_strict_acc: 0.23 | openai-api:  0/16 | HTTP retries: 0
+
+---------------------------------------------------------                       
+ifbench (300 x 2 samples): openai-api/qwen4/qwen4                               
+max_connections: 16, max_tokens: 4096, top_p: 0.8, temperature: 0.7, seed: 1,   
+extra_body: {...}, epochs: 2, fail_on_error: 0.05, dataset: ifbench             
+                                                                                
+total time:                 0:06:49                                             
+openai-api/qwen4/qwen4      438,477 tokens [I: 57,868, O: 380,609, R: 0]        
+ifbench_following                                                               
+prompt_strict_acc     0.233                                                     
+prompt_strict_stderr  0.023                                                     
+prompt_loose_acc      0.305                                                     
+prompt_loose_stderr   0.025                                                     
+inst_strict_acc       0.266                                                     
+inst_strict_stderr    0.023                                                     
+inst_loose_acc        0.339                                                     
+inst_loose_stderr     0.025                                                     
+final_acc             0.286                                                     
+final_stderr          0.023                                                     
+Log:                                                                            
+../../../../../srv/qwen4/quality/runs/qwen4-engines/vllm-dflash-nothink/…
+---------------------------------------------------------                       
+                                                                                
+quality nothink done 2065s
+Monitor from another shell: inspect ctl task list   (inspect ctl --help)
+Running 1 tasks...
+---------------------------------------------------------                       
+gpqa_diamond (198 samples): openai-api/qwen4/qwen4                              
+max_connections: 8, max_tokens: 32768, top_p: 0.95, temperature: 1.0, seed: 1,  
+extra_body: {...}, fail_on_error: 0.05, dataset: Canary String                  
+---------------------------------------------------------                       
+                                                                                
+multiple_... | Steps:   7/198   3% | Samples:   7/198 | accuracy: 1.00 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  12/198   6% | Samples:  12/198 | accuracy: 1.00 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  14/198   7% | Samples:  14/198 | accuracy: 1.00 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  17/198   8% | Samples:  17/198 | accuracy: 0.94 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  18/198   9% | Samples:  17/198 | accuracy: 0.94 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  20/198  10% | Samples:  20/198 | accuracy: 0.90 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  21/198  10% | Samples:  21/198 | accuracy: 0.90 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  22/198  11% | Samples:  21/198 | accuracy: 0.90 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  23/198  11% | Samples:  22/198 | accuracy: 0.91 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  24/198  12% | Samples:  24/198 | accuracy: 0.92 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  25/198  12% | Samples:  24/198 | accuracy: 0.92 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  26/198  13% | Samples:  25/198 | accuracy: 0.92 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  27/198  13% | Samples:  26/198 | accuracy: 0.88 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  28/198  14% | Samples:  28/198 | accuracy: 0.86 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  29/198  14% | Samples:  28/198 | accuracy: 0.86 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  30/198  15% | Samples:  29/198 | accuracy: 0.86 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  32/198  16% | Samples:  32/198 | accuracy: 0.88 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  33/198  16% | Samples:  33/198 | accuracy: 0.88 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  35/198  17% | Samples:  35/198 | accuracy: 0.89 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  36/198  18% | Samples:  36/198 | accuracy: 0.89 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  37/198  18% | Samples:  37/198 | accuracy: 0.89 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  38/198  19% | Samples:  38/198 | accuracy: 0.89 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  39/198  19% | Samples:  38/198 | accuracy: 0.89 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  41/198  20% | Samples:  41/198 | accuracy: 0.90 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  42/198  21% | Samples:  41/198 | accuracy: 0.90 | openai-api:  6/ 8 | HTTP retries: 0
+multiple_... | Steps:  44/198  22% | Samples:  44/198 | accuracy: 0.90 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  47/198  23% | Samples:  47/198 | accuracy: 0.91 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  48/198  24% | Samples:  48/198 | accuracy: 0.92 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  50/198  25% | Samples:  50/198 | accuracy: 0.92 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  52/198  26% | Samples:  52/198 | accuracy: 0.92 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  55/198  27% | Samples:  55/198 | accuracy: 0.93 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  56/198  28% | Samples:  56/198 | accuracy: 0.93 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  57/198  28% | Samples:  56/198 | accuracy: 0.93 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  58/198  29% | Samples:  58/198 | accuracy: 0.93 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  60/198  30% | Samples:  60/198 | accuracy: 0.93 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  62/198  31% | Samples:  62/198 | accuracy: 0.93 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  64/198  32% | Samples:  64/198 | accuracy: 0.92 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  66/198  33% | Samples:  66/198 | accuracy: 0.92 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  67/198  33% | Samples:  67/198 | accuracy: 0.93 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  68/198  34% | Samples:  67/198 | accuracy: 0.93 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  69/198  34% | Samples:  69/198 | accuracy: 0.91 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  70/198  35% | Samples:  69/198 | accuracy: 0.91 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  71/198  35% | Samples:  71/198 | accuracy: 0.90 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  72/198  36% | Samples:  72/198 | accuracy: 0.90 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  73/198  36% | Samples:  72/198 | accuracy: 0.90 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  74/198  37% | Samples:  74/198 | accuracy: 0.91 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  75/198  37% | Samples:  74/198 | accuracy: 0.91 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  78/198  39% | Samples:  78/198 | accuracy: 0.91 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  79/198  39% | Samples:  78/198 | accuracy: 0.91 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  80/198  40% | Samples:  80/198 | accuracy: 0.90 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  82/198  41% | Samples:  82/198 | accuracy: 0.89 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  83/198  41% | Samples:  82/198 | accuracy: 0.89 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  84/198  42% | Samples:  83/198 | accuracy: 0.88 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  85/198  42% | Samples:  85/198 | accuracy: 0.87 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  86/198  43% | Samples:  85/198 | accuracy: 0.87 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  87/198  43% | Samples:  86/198 | accuracy: 0.86 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  89/198  44% | Samples:  89/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  90/198  45% | Samples:  90/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  91/198  45% | Samples:  91/198 | accuracy: 0.84 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  92/198  46% | Samples:  91/198 | accuracy: 0.84 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  93/198  46% | Samples:  93/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  94/198  47% | Samples:  93/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  95/198  47% | Samples:  94/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  96/198  48% | Samples:  95/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps:  98/198  49% | Samples:  98/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps:  99/198  50% | Samples:  99/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 100/198  50% | Samples: 100/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 103/198  52% | Samples: 103/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 104/198  52% | Samples: 103/198 | accuracy: 0.82 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 105/198  53% | Samples: 105/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 107/198  54% | Samples: 107/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 109/198  55% | Samples: 109/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 110/198  55% | Samples: 110/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 112/198  56% | Samples: 112/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 114/198  57% | Samples: 114/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 115/198  58% | Samples: 114/198 | accuracy: 0.82 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 116/198  58% | Samples: 116/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 118/198  59% | Samples: 118/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 119/198  60% | Samples: 119/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 121/198  61% | Samples: 121/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 122/198  61% | Samples: 122/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 123/198  62% | Samples: 123/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 124/198  62% | Samples: 123/198 | accuracy: 0.82 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 125/198  63% | Samples: 124/198 | accuracy: 0.82 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 127/198  64% | Samples: 127/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 129/198  65% | Samples: 129/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 131/198  66% | Samples: 131/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 132/198  66% | Samples: 132/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 133/198  67% | Samples: 132/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 134/198  67% | Samples: 134/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 138/198  69% | Samples: 138/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 139/198  70% | Samples: 139/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 141/198  71% | Samples: 141/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 142/198  71% | Samples: 142/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 143/198  72% | Samples: 142/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 144/198  72% | Samples: 144/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 145/198  73% | Samples: 145/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 146/198  73% | Samples: 146/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 148/198  74% | Samples: 148/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 150/198  75% | Samples: 150/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 151/198  76% | Samples: 150/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 152/198  76% | Samples: 152/198 | accuracy: 0.84 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 153/198  77% | Samples: 153/198 | accuracy: 0.84 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 154/198  77% | Samples: 154/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 157/198  79% | Samples: 157/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 158/198  79% | Samples: 157/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 159/198  80% | Samples: 159/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 161/198  81% | Samples: 161/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 162/198  81% | Samples: 162/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 163/198  82% | Samples: 163/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 164/198  82% | Samples: 163/198 | accuracy: 0.82 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 165/198  83% | Samples: 165/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 167/198  84% | Samples: 167/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 169/198  85% | Samples: 169/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 170/198  85% | Samples: 170/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 173/198  87% | Samples: 173/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 174/198  87% | Samples: 174/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 175/198  88% | Samples: 175/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 176/198  88% | Samples: 175/198 | accuracy: 0.82 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 178/198  89% | Samples: 178/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 179/198  90% | Samples: 178/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 180/198  90% | Samples: 180/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 181/198  91% | Samples: 181/198 | accuracy: 0.82 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 183/198  92% | Samples: 183/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 184/198  92% | Samples: 184/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 185/198  93% | Samples: 185/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 187/198  94% | Samples: 187/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 188/198  94% | Samples: 187/198 | accuracy: 0.83 | openai-api:  7/ 8 | HTTP retries: 0
+multiple_... | Steps: 190/198  95% | Samples: 190/198 | accuracy: 0.83 | openai-api:  8/ 8 | HTTP retries: 0
+multiple_... | Steps: 192/198  96% | Samples: 192/198 | accuracy: 0.83 | openai-api:  6/ 8 | HTTP retries: 0
+multiple_... | Steps: 193/198  97% | Samples: 192/198 | accuracy: 0.83 | openai-api:  5/ 8 | HTTP retries: 0
+multiple_... | Steps: 194/198  97% | Samples: 193/198 | accuracy: 0.83 | openai-api:  4/ 8 | HTTP retries: 0
+multiple_... | Steps: 195/198  98% | Samples: 194/198 | accuracy: 0.82 | openai-api:  3/ 8 | HTTP retries: 0
+multiple_... | Steps: 196/198  98% | Samples: 196/198 | accuracy: 0.82 | openai-api:  2/ 8 | HTTP retries: 0
+multiple_... | Steps: 197/198  99% | Samples: 196/198 | accuracy: 0.82 | openai-api:  1/ 8 | HTTP retries: 0
+multiple_... | Steps: 198/198 100% | Samples: 197/198 | accuracy: 0.82 | openai-api:  0/ 8 | HTTP retries: 0
+
+---------------------------------------------------------                       
+gpqa_diamond (198 samples): openai-api/qwen4/qwen4                              
+max_connections: 8, max_tokens: 32768, top_p: 0.95, temperature: 1.0, seed: 1,  
+extra_body: {...}, fail_on_error: 0.05, dataset: Canary String                  
+                                                                                
+total time:             0:21:27                                                 
+openai-api/qwen4/qwen4  1,252,949 tokens [I: 56,648, O: 1,196,301, R: 1,118,782]
+choice                                                                          
+accuracy  0.813                                                                 
+stderr    0.028                                                                 
+Log:                                                                            
+../../../../../srv/qwen4/quality/runs/qwen4-engines/vllm-dflash-think/20…
+---------------------------------------------------------                       
+                                                                                
+quality done 3356s

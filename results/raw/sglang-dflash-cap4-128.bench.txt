@@ -1,0 +1,29 @@
+sglang-dflash-cap4-128 func reasoning_split: OK
+sglang-dflash-cap4-128 func thinking_off: OK
+sglang-dflash-cap4-128 func tool_nonstream: OK
+sglang-dflash-cap4-128 func tool_stream: OK
+sglang-dflash-cap4-128 decode story think=False#0: ttft 0.04s decode 177.7 t/s (865 tok)
+sglang-dflash-cap4-128 decode story think=False#1: ttft 0.04s decode 180.0 t/s (893 tok)
+sglang-dflash-cap4-128 decode code think=False#0: ttft 0.04s decode 444.1 t/s (1024 tok)
+sglang-dflash-cap4-128 decode code think=False#1: ttft 0.04s decode 432.4 t/s (1024 tok)
+sglang-dflash-cap4-128 decode math think=False#0: ttft 0.04s decode 415.0 t/s (771 tok)
+sglang-dflash-cap4-128 decode math think=False#1: ttft 0.04s decode 431.3 t/s (797 tok)
+sglang-dflash-cap4-128 decode story think=True#0: ttft 0.04s decode 209.3 t/s (1024 tok)
+sglang-dflash-cap4-128 decode story think=True#1: ttft 0.04s decode 225.8 t/s (1024 tok)
+sglang-dflash-cap4-128 decode code think=True#0: ttft 0.04s decode 237.7 t/s (1024 tok)
+sglang-dflash-cap4-128 decode code think=True#1: ttft 0.04s decode 284.7 t/s (1024 tok)
+sglang-dflash-cap4-128 decode math think=True#0: ttft 0.04s decode 390.3 t/s (1024 tok)
+sglang-dflash-cap4-128 decode math think=True#1: ttft 0.04s decode 438.7 t/s (1024 tok)
+sglang-dflash-cap4-128 depth 8K: 6140 tok, ttft 0.3s prefill 22613 t/s, decode 263.7 t/s
+sglang-dflash-cap4-128 depth 32K: 25969 tok, ttft 1.1s prefill 22857 t/s, decode 226.6 t/s
+sglang-dflash-cap4-128 depth 128K: 105825 tok, ttft 4.6s prefill 22837 t/s, decode 205.1 t/s
+sglang-dflash-cap4-128 depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2271441 t/s, decode 208.6 t/s
+sglang-dflash-cap4-128 depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2327639 t/s, decode 197.1 t/s
+sglang-dflash-cap4-128 depth 256K: 207469 tok, ttft 9.4s prefill 22093 t/s, decode 253.8 t/s
+sglang-dflash-cap4-128 depth 512K: 485132 tok, ttft 23.9s prefill 20316 t/s, decode 218.6 t/s
+sglang-dflash-cap4-128 depth 1000K: 1019352 tok, ttft 58.4s prefill 17448 t/s, decode 280.0 t/s
+sglang-dflash-cap4-128 needle @1019374 tok: OK ('quartz-quartz-348')
+sglang-dflash-cap4-128 conc 1: aggregate 179 t/s, per stream 180.0 t/s
+sglang-dflash-cap4-128 conc 4: aggregate 470 t/s, per stream 120.9 t/s
+sglang-dflash-cap4-128 conc 8: aggregate 710 t/s, per stream 97.9 t/s
+sglang-dflash-cap4-128 conc 16: aggregate 994 t/s, per stream 67.4 t/s

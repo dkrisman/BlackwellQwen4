@@ -1,0 +1,13 @@
+== rotation: 12 conversations x ~128K, 3 rounds
+round 1: hits 0/12  median ttft 4.59 s  max 5.08 s  (prompt ~105825 tok)
+round 2: hits 12/12  median ttft 0.11 s  max 0.12 s  (prompt ~105897 tok)
+round 3: hits 12/12  median ttft 0.11 s  max 0.12 s  (prompt ~105969 tok)
+== edit: ~512K document, then a sentence changed at 50% depth
+edit: cold 23.72 s  edited@50% 23.78 s (100% of cold)  unchanged repeat 0.11 s  (prompt 485129 tok)
+pgraph-off-91 depth 8K: 6140 tok, ttft 0.2s prefill 24572 t/s, decode 301.3 t/s
+pgraph-off-91 depth 128K: 105824 tok, ttft 4.7s prefill 22535 t/s, decode 205.3 t/s
+pgraph-off-91 depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1178987 t/s, decode 202.0 t/s
+pgraph-off-91 depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1157436 t/s, decode 192.0 t/s
+pgraph-off-91 depth 1000K: 1019353 tok, ttft 58.3s prefill 17480 t/s, decode 194.5 t/s
+pgraph-off-91 needle @1019374 tok: OK ('lantern-amber-152')
+alive after 1M: true

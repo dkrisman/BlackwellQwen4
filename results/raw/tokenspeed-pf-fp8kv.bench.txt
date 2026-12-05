@@ -1,0 +1,3 @@
+tokenspeed-pf-fp8kv depth 8K: 6141 tok, ttft 0.4s prefill 16078 t/s, decode 213.6 t/s
+tokenspeed-pf-fp8kv depth 512K: 485132 tok, ttft 34.0s prefill 14275 t/s, decode 215.7 t/s
+tokenspeed-pf-fp8kv depth 1000K: 1019351 tok, ttft 88.7s prefill 11497 t/s, decode 206.2 t/s

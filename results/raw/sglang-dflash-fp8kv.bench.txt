@@ -1,0 +1,29 @@
+sglang-dflash-fp8kv func reasoning_split: OK
+sglang-dflash-fp8kv func thinking_off: OK
+sglang-dflash-fp8kv func tool_nonstream: OK
+sglang-dflash-fp8kv func tool_stream: OK
+sglang-dflash-fp8kv decode story think=False#0: ttft 0.04s decode 166.2 t/s (910 tok)
+sglang-dflash-fp8kv decode story think=False#1: ttft 0.04s decode 171.8 t/s (894 tok)
+sglang-dflash-fp8kv decode code think=False#0: ttft 0.04s decode 394.7 t/s (1024 tok)
+sglang-dflash-fp8kv decode code think=False#1: ttft 0.03s decode 417.2 t/s (1024 tok)
+sglang-dflash-fp8kv decode math think=False#0: ttft 0.04s decode 399.1 t/s (1024 tok)
+sglang-dflash-fp8kv decode math think=False#1: ttft 0.04s decode 377.1 t/s (681 tok)
+sglang-dflash-fp8kv decode story think=True#0: ttft 0.04s decode 196.1 t/s (1024 tok)
+sglang-dflash-fp8kv decode story think=True#1: ttft 0.03s decode 200.5 t/s (1024 tok)
+sglang-dflash-fp8kv decode code think=True#0: ttft 0.04s decode 252.1 t/s (1024 tok)
+sglang-dflash-fp8kv decode code think=True#1: ttft 0.04s decode 274.4 t/s (1024 tok)
+sglang-dflash-fp8kv decode math think=True#0: ttft 0.04s decode 383.1 t/s (1024 tok)
+sglang-dflash-fp8kv decode math think=True#1: ttft 0.04s decode 360.7 t/s (1024 tok)
+sglang-dflash-fp8kv depth 8K: 6140 tok, ttft 0.3s prefill 22758 t/s, decode 245.5 t/s
+sglang-dflash-fp8kv depth 32K: 25968 tok, ttft 1.1s prefill 22981 t/s, decode 213.4 t/s
+sglang-dflash-fp8kv depth 128K: 105825 tok, ttft 4.6s prefill 23014 t/s, decode 189.2 t/s
+sglang-dflash-fp8kv depth 128K (cache hit): 105825 tok, ttft 4.6s prefill 23099 t/s, decode 183.3 t/s
+sglang-dflash-fp8kv depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2207292 t/s, decode 211.8 t/s
+sglang-dflash-fp8kv depth 256K: 207469 tok, ttft 9.4s prefill 22165 t/s, decode 231.4 t/s
+sglang-dflash-fp8kv depth 512K: 485132 tok, ttft 23.8s prefill 20349 t/s, decode 185.4 t/s
+sglang-dflash-fp8kv depth 1000K: 1019353 tok, ttft 58.5s prefill 17421 t/s, decode 195.8 t/s
+sglang-dflash-fp8kv needle @1019375 tok: OK ('willow-harbor-458')
+sglang-dflash-fp8kv conc 1: aggregate 167 t/s, per stream 168.2 t/s
+sglang-dflash-fp8kv conc 4: aggregate 436 t/s, per stream 117.0 t/s
+sglang-dflash-fp8kv conc 8: aggregate 697 t/s, per stream 93.8 t/s
+sglang-dflash-fp8kv conc 16: aggregate 969 t/s, per stream 64.8 t/s

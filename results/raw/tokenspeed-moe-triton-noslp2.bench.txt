@@ -1,0 +1,29 @@
+tokenspeed-moe-triton-noslp2 func reasoning_split: FAIL
+tokenspeed-moe-triton-noslp2 func thinking_off: OK
+tokenspeed-moe-triton-noslp2 func tool_nonstream: FAIL
+tokenspeed-moe-triton-noslp2 func tool_stream: FAIL
+tokenspeed-moe-triton-noslp2 decode story think=False#0: ttft 0.05s decode 160.6 t/s (940 tok)
+tokenspeed-moe-triton-noslp2 decode story think=False#1: ttft 0.05s decode 174.1 t/s (930 tok)
+tokenspeed-moe-triton-noslp2 decode code think=False#0: ttft 0.05s decode 212.2 t/s (1024 tok)
+tokenspeed-moe-triton-noslp2 decode code think=False#1: ttft 0.05s decode 240.8 t/s (1024 tok)
+tokenspeed-moe-triton-noslp2 decode math think=False#0: ttft 0.05s decode 241.7 t/s (703 tok)
+tokenspeed-moe-triton-noslp2 decode math think=False#1: ttft 0.05s decode 253.4 t/s (606 tok)
+tokenspeed-moe-triton-noslp2 decode story think=True#0: ttft 0.05s decode 174.9 t/s (1024 tok)
+tokenspeed-moe-triton-noslp2 decode story think=True#1: ttft 0.05s decode 170.3 t/s (1024 tok)
+tokenspeed-moe-triton-noslp2 decode code think=True#0: ttft 0.05s decode 179.4 t/s (1024 tok)
+tokenspeed-moe-triton-noslp2 decode code think=True#1: ttft 0.05s decode 179.9 t/s (1024 tok)
+tokenspeed-moe-triton-noslp2 decode math think=True#0: ttft 0.05s decode 243.9 t/s (1024 tok)
+tokenspeed-moe-triton-noslp2 decode math think=True#1: ttft 0.05s decode 233.5 t/s (1024 tok)
+tokenspeed-moe-triton-noslp2 depth 8K: 6140 tok, ttft 0.4s prefill 16665 t/s, decode 226.8 t/s
+tokenspeed-moe-triton-noslp2 depth 32K: 25968 tok, ttft 1.6s prefill 16677 t/s, decode 201.3 t/s
+tokenspeed-moe-triton-noslp2 depth 128K: 105825 tok, ttft 7.1s prefill 14919 t/s, decode 193.6 t/s
+tokenspeed-moe-triton-noslp2 depth 128K (cache hit): 105825 tok, ttft 6.7s prefill 15872 t/s, decode 199.5 t/s
+tokenspeed-moe-triton-noslp2 depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1971634 t/s, decode 206.1 t/s
+tokenspeed-moe-triton-noslp2 depth 256K: 207469 tok, ttft 13.9s prefill 14966 t/s, decode 215.8 t/s
+tokenspeed-moe-triton-noslp2 depth 512K: 485132 tok, ttft 36.7s prefill 13225 t/s, decode 207.7 t/s
+tokenspeed-moe-triton-noslp2 depth 1000K: 1019352 tok, ttft 93.2s prefill 10941 t/s, decode 206.1 t/s
+tokenspeed-moe-triton-noslp2 needle @1019374 tok: OK ('meadow-amber-622')
+tokenspeed-moe-triton-noslp2 conc 1: aggregate 163 t/s, per stream 164.3 t/s
+tokenspeed-moe-triton-noslp2 conc 4: aggregate 492 t/s, per stream 135.0 t/s
+tokenspeed-moe-triton-noslp2 conc 8: aggregate 689 t/s, per stream 95.8 t/s
+tokenspeed-moe-triton-noslp2 conc 16: aggregate 1108 t/s, per stream 76.3 t/s

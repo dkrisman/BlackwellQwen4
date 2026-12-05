@@ -1,0 +1,29 @@
+sglang-dflash-r16-fp4b16 func reasoning_split: OK
+sglang-dflash-r16-fp4b16 func thinking_off: OK
+sglang-dflash-r16-fp4b16 func tool_nonstream: OK
+sglang-dflash-r16-fp4b16 func tool_stream: OK
+sglang-dflash-r16-fp4b16 decode story think=False#0: ttft 0.04s decode 165.4 t/s (921 tok)
+sglang-dflash-r16-fp4b16 decode story think=False#1: ttft 0.04s decode 171.3 t/s (903 tok)
+sglang-dflash-r16-fp4b16 decode code think=False#0: ttft 0.04s decode 384.8 t/s (1024 tok)
+sglang-dflash-r16-fp4b16 decode code think=False#1: ttft 0.04s decode 430.8 t/s (1024 tok)
+sglang-dflash-r16-fp4b16 decode math think=False#0: ttft 0.04s decode 391.3 t/s (737 tok)
+sglang-dflash-r16-fp4b16 decode math think=False#1: ttft 0.04s decode 386.1 t/s (634 tok)
+sglang-dflash-r16-fp4b16 decode story think=True#0: ttft 0.04s decode 191.8 t/s (1024 tok)
+sglang-dflash-r16-fp4b16 decode story think=True#1: ttft 0.04s decode 210.3 t/s (1024 tok)
+sglang-dflash-r16-fp4b16 decode code think=True#0: ttft 0.04s decode 279.5 t/s (1024 tok)
+sglang-dflash-r16-fp4b16 decode code think=True#1: ttft 0.04s decode 229.3 t/s (1024 tok)
+sglang-dflash-r16-fp4b16 decode math think=True#0: ttft 0.04s decode 428.1 t/s (1024 tok)
+sglang-dflash-r16-fp4b16 decode math think=True#1: ttft 0.04s decode 418.4 t/s (1024 tok)
+sglang-dflash-r16-fp4b16 depth 8K: 6140 tok, ttft 0.3s prefill 22570 t/s, decode 258.3 t/s
+sglang-dflash-r16-fp4b16 depth 32K: 25968 tok, ttft 1.1s prefill 22783 t/s, decode 217.9 t/s
+sglang-dflash-r16-fp4b16 depth 128K: 105824 tok, ttft 4.7s prefill 22642 t/s, decode 192.0 t/s
+sglang-dflash-r16-fp4b16 depth 128K (cache hit): 105824 tok, ttft 0.0s prefill 2375529 t/s, decode 183.0 t/s
+sglang-dflash-r16-fp4b16 depth 128K (cache hit): 105824 tok, ttft 0.0s prefill 2425825 t/s, decode 194.3 t/s
+sglang-dflash-r16-fp4b16 depth 256K: 207468 tok, ttft 9.5s prefill 21945 t/s, decode 198.9 t/s
+sglang-dflash-r16-fp4b16 depth 512K: 485132 tok, ttft 23.9s prefill 20293 t/s, decode 190.2 t/s
+sglang-dflash-r16-fp4b16 depth 1000K: 1019353 tok, ttft 58.5s prefill 17413 t/s, decode 202.7 t/s
+sglang-dflash-r16-fp4b16 needle @1019376 tok: OK ('willow-lantern-938')
+sglang-dflash-r16-fp4b16 conc 1: aggregate 156 t/s, per stream 157.6 t/s
+sglang-dflash-r16-fp4b16 conc 4: aggregate 454 t/s, per stream 118.5 t/s
+sglang-dflash-r16-fp4b16 conc 8: aggregate 708 t/s, per stream 94.1 t/s
+sglang-dflash-r16-fp4b16 conc 16: aggregate 1001 t/s, per stream 67.2 t/s

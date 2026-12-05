@@ -1,0 +1,29 @@
+cmp-sglang func reasoning_split: OK
+cmp-sglang func thinking_off: OK
+cmp-sglang func tool_nonstream: OK
+cmp-sglang func tool_stream: OK
+cmp-sglang decode story think=False#0: ttft 0.05s decode 176.6 t/s (936 tok)
+cmp-sglang decode story think=False#1: ttft 0.05s decode 180.0 t/s (952 tok)
+cmp-sglang decode code think=False#0: ttft 0.05s decode 260.5 t/s (1024 tok)
+cmp-sglang decode code think=False#1: ttft 0.05s decode 270.9 t/s (1024 tok)
+cmp-sglang decode math think=False#0: ttft 0.04s decode 268.5 t/s (516 tok)
+cmp-sglang decode math think=False#1: ttft 0.05s decode 266.9 t/s (889 tok)
+cmp-sglang decode story think=True#0: ttft 0.04s decode 191.6 t/s (1024 tok)
+cmp-sglang decode story think=True#1: ttft 0.04s decode 189.2 t/s (1024 tok)
+cmp-sglang decode code think=True#0: ttft 0.04s decode 214.9 t/s (1024 tok)
+cmp-sglang decode code think=True#1: ttft 0.04s decode 189.5 t/s (1024 tok)
+cmp-sglang decode math think=True#0: ttft 0.04s decode 257.6 t/s (1024 tok)
+cmp-sglang decode math think=True#1: ttft 0.04s decode 253.3 t/s (1024 tok)
+cmp-sglang depth 8K: 6139 tok, ttft 0.3s prefill 23724 t/s, decode 232.9 t/s
+cmp-sglang depth 32K: 25969 tok, ttft 1.2s prefill 22206 t/s, decode 215.4 t/s
+cmp-sglang depth 128K: 105825 tok, ttft 4.9s prefill 21683 t/s, decode 200.0 t/s
+cmp-sglang depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2216297 t/s, decode 208.7 t/s
+cmp-sglang depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2264857 t/s, decode 211.1 t/s
+cmp-sglang depth 256K: 207469 tok, ttft 9.9s prefill 21005 t/s, decode 247.1 t/s
+cmp-sglang depth 512K: 485131 tok, ttft 25.2s prefill 19280 t/s, decode 197.4 t/s
+cmp-sglang depth 1000K: 1019353 tok, ttft 61.6s prefill 16549 t/s, decode 215.2 t/s
+cmp-sglang needle @1019375 tok: OK ('summit-harbor-522')
+cmp-sglang conc 1: aggregate 175 t/s, per stream 176.1 t/s
+cmp-sglang conc 4: aggregate 507 t/s, per stream 135.7 t/s
+cmp-sglang conc 8: aggregate 770 t/s, per stream 106.5 t/s
+cmp-sglang conc 16: aggregate 1251 t/s, per stream 83.6 t/s

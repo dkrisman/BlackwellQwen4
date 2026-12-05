@@ -1,0 +1,12 @@
+sglang-moetuned decode story think=False#0: ttft 0.04s decode 179.1 t/s (940 tok)
+sglang-moetuned decode code think=False#0: ttft 0.04s decode 259.3 t/s (1024 tok)
+sglang-moetuned decode math think=False#0: ttft 0.04s decode 272.7 t/s (1024 tok)
+sglang-moetuned decode story think=True#0: ttft 0.04s decode 208.0 t/s (1024 tok)
+sglang-moetuned decode code think=True#0: ttft 0.04s decode 205.4 t/s (1024 tok)
+sglang-moetuned decode math think=True#0: ttft 0.04s decode 251.0 t/s (1024 tok)
+sglang-moetuned depth 8K: 6140 tok, ttft 0.3s prefill 19109 t/s, decode 211.0 t/s
+sglang-moetuned depth 128K: 105823 tok, ttft 4.8s prefill 22019 t/s, decode 208.2 t/s
+sglang-moetuned depth 128K (cache hit): 105823 tok, ttft 0.0s prefill 2263914 t/s, decode 206.9 t/s
+sglang-moetuned depth 128K (cache hit): 105823 tok, ttft 0.0s prefill 2245985 t/s, decode 209.8 t/s
+sglang-moetuned depth 512K: 485131 tok, ttft 24.8s prefill 19576 t/s, decode 211.2 t/s
+sglang-moetuned depth 1000K: 1019353 tok, ttft 61.2s prefill 16658 t/s, decode 189.9 t/s

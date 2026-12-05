@@ -1,0 +1,12 @@
+tokenspeed-qsa-stock decode story think=False#0: ttft 0.05s decode 161.4 t/s (981 tok)
+tokenspeed-qsa-stock decode code think=False#0: ttft 0.05s decode 245.8 t/s (1024 tok)
+tokenspeed-qsa-stock decode math think=False#0: ttft 0.05s decode 251.5 t/s (932 tok)
+tokenspeed-qsa-stock decode story think=True#0: ttft 0.05s decode 173.9 t/s (1024 tok)
+tokenspeed-qsa-stock decode code think=True#0: ttft 0.05s decode 193.2 t/s (1024 tok)
+tokenspeed-qsa-stock decode math think=True#0: ttft 0.05s decode 235.4 t/s (1024 tok)
+tokenspeed-qsa-stock depth 8K: 6141 tok, ttft 0.4s prefill 16759 t/s, decode 225.1 t/s
+tokenspeed-qsa-stock depth 128K: 105824 tok, ttft 6.6s prefill 15953 t/s, decode 202.6 t/s
+tokenspeed-qsa-stock depth 128K (cache hit): 105824 tok, ttft 6.7s prefill 15885 t/s, decode 206.8 t/s
+tokenspeed-qsa-stock depth 128K (cache hit): 105824 tok, ttft 0.0s prefill 2154546 t/s, decode 202.9 t/s
+tokenspeed-qsa-stock depth 512K: 485132 tok, ttft 36.7s prefill 13233 t/s, decode 212.6 t/s
+tokenspeed-qsa-stock depth 1000K: 1019353 tok, ttft 94.0s prefill 10841 t/s, decode 205.0 t/s

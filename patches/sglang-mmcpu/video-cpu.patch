@@ -1,0 +1,6 @@
+45c45,47
+<     video_preprocessing_device = None
+---
+>     # ours (qwen4-bench, 2026-12-05): env override; "cpu" keeps video decode + preprocessing off the GPU, whose
+>     # tokenizer-process allocations (4 GB for a 120 s 720p clip) starved the scheduler into OOM at mem 0.91
+>     video_preprocessing_device = __import__("os").environ.get("SGLANG_VIDEO_PREPROCESSING_DEVICE") or None

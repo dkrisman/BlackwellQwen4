@@ -1,0 +1,16 @@
+tokenspeed-hostmem-slim decode story think=False#0: ttft 0.05s decode 165.2 t/s (794 tok)
+tokenspeed-hostmem-slim decode code think=False#0: ttft 0.05s decode 254.1 t/s (1024 tok)
+tokenspeed-hostmem-slim decode math think=False#0: ttft 0.05s decode 246.5 t/s (714 tok)
+tokenspeed-hostmem-slim decode story think=True#0: ttft 0.05s decode 170.2 t/s (1024 tok)
+tokenspeed-hostmem-slim decode code think=True#0: ttft 0.05s decode 179.6 t/s (1024 tok)
+tokenspeed-hostmem-slim decode math think=True#0: ttft 0.05s decode 233.5 t/s (1024 tok)
+tokenspeed-hostmem-slim depth 8K: 6140 tok, ttft 0.4s prefill 16798 t/s, decode 226.1 t/s
+tokenspeed-hostmem-slim depth 128K: 105824 tok, ttft 6.6s prefill 15944 t/s, decode 197.6 t/s
+tokenspeed-hostmem-slim depth 128K (cache hit): 105824 tok, ttft 6.7s prefill 15878 t/s, decode 198.4 t/s
+tokenspeed-hostmem-slim depth 128K (cache hit): 105824 tok, ttft 0.0s prefill 2143869 t/s, decode 198.1 t/s
+tokenspeed-hostmem-slim depth 512K: 485132 tok, ttft 36.7s prefill 13209 t/s, decode 209.1 t/s
+tokenspeed-hostmem-slim depth 1000K: 1019352 tok, ttft 93.7s prefill 10883 t/s, decode 211.7 t/s
+tokenspeed-hostmem-slim conc 1: aggregate 165 t/s, per stream 167.4 t/s
+tokenspeed-hostmem-slim conc 4: aggregate 505 t/s, per stream 132.0 t/s
+tokenspeed-hostmem-slim conc 8: aggregate 719 t/s, per stream 94.7 t/s
+tokenspeed-hostmem-slim conc 16: aggregate 1119 t/s, per stream 76.7 t/s

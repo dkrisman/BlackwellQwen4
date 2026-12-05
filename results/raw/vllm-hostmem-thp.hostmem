@@ -1,0 +1,24 @@
+== qwen4-vllm 2026-12-04T18:49:23-05:00
+  cgroup anon         24.04 GiB
+  cgroup file         37.13 GiB
+  cgroup shmem        20.02 GiB
+  cgroup anon_thp     19.18 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      61.37 GiB
+  pid 142 VLLM::EngineCore     size   1.34 rss   1.20 thp   0.00 GiB [heap]  []
+  pid 142 VLLM::EngineCore     size   1.46 rss   1.41 thp   0.00 GiB [heap]  []
+  pid 142 VLLM::EngineCore     size  16.00 rss  16.00 thp   0.00 GiB /dev/zero (deleted) []
+  pid 142 VLLM::EngineCore     size  19.07 rss  19.07 thp  19.07 GiB   []
+  pid 142 VLLM::EngineCore     size   4.00 rss   4.00 thp   0.00 GiB /dev/zero (deleted) []
+== qwen4-vllm 2026-12-04T18:51:24-05:00
+  cgroup anon         24.14 GiB
+  cgroup file         37.17 GiB
+  cgroup shmem        20.06 GiB
+  cgroup anon_thp     19.24 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      61.51 GiB
+  pid 142 VLLM::EngineCore     size   1.34 rss   1.20 thp   0.00 GiB [heap]  []
+  pid 142 VLLM::EngineCore     size   1.48 rss   1.42 thp   0.00 GiB [heap]  []
+  pid 142 VLLM::EngineCore     size  16.00 rss  16.00 thp   0.00 GiB /dev/zero (deleted) []
+  pid 142 VLLM::EngineCore     size  19.07 rss  19.07 thp  19.07 GiB   []
+  pid 142 VLLM::EngineCore     size   4.00 rss   4.00 thp   0.00 GiB /dev/zero (deleted) []
