@@ -106,7 +106,7 @@ Includes the KV formats (SGLang `fp4_e4m3_block16`, vLLM `nvfp4`). With thinking
 | change | why |
 |---|---|
 | `--hybrid-cache-checkpoints-level 3` | Qwen4's linear-attention layers need a state snapshot at the cache cut point; level 2 hits on the 2nd repeat, level 3 on the 1st (128K repeat 4.7 s -> 0.04 s), no cost |
-| DFlash2: `--kv-cache-dtype fp4_e4m3_block16` + [patches/sglang-fp4kv](patches/sglang-fp4kv) | the cookbook's BF16 KV gives 893K tokens (< 1M); FP4 crashes on SM120 in the sparse-prefill compaction kernel; patch = byte view, bit-exact unit test. (`nvfp4` is a different pool and crashes) |
+| DFlash2: `--kv-cache-dtype fp4_e4m3_block16` | the cookbook's BF16 KV gives 893K tokens (< 1M). FP4 works on the stock image; `nvfp4` is a different pool and crashes with an unhelpful `KeyError` |
 | DFlash2: `SGLANG_ENABLE_DFLASH_DRAFT_KV_RING=1` + fa4 draft attention | the all-sliding-window drafter otherwise gets a KV slot per target token (14 GB) |
 | DFlash2: 16 requests, `--mamba-max-states-per-path 4`, `--max-mamba-cache-size 128`, `--cuda-graph-max-bs-prefill 2048`, mem 0.91 | sizes the state pool and prefill graph for 1M: KV 893K -> 6.69M tokens at equal speed |
 | [patches/sglang-mmcpu](patches/sglang-mmcpu), video on CPU | stock decodes and resizes video on the GPU in the tokenizer process, outside the memory fraction; a 120 s clip crashed the server |

@@ -1,0 +1,20 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.7 - capped headroom 25.9 = 89.8 GiB -> OK
+[2026-12-05 18:10:45 PID149] max_total_num_tokens=6694144, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=4.87 GB
+text ~1000K tok: ttft 56.602028608322144 prompt 1011661: The user is asking me to summarize "the first paragraph" in one sentence. But there's a lot of content here — this appears to be a
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 93016 MiB
+round1 single big.png: (3.9778709411621094, 'ZEBRA 42', 16414)
+round1 parallel #0: ttft 14.182949542999268 prompt 16414: APPLE 11
+round1 parallel #1: ttft 7.510005235671997 prompt 16414: RIVER 12
+round1 parallel #2: ttft 10.845989227294922 prompt 16414: TIGER 13
+round1 parallel #3: ttft 14.368964433670044 prompt 16414: The large text is: **CLOUD 14**
+round1 wall 14.4s
+round2 single big.png: (3.28849458694458, 'ZEBRA 42', 16414)
+round2 parallel #0: ttft 11.588522911071777 prompt 16414: APPLE 11
+round2 parallel #1: ttft 11.591623544692993 prompt 16414: The large text is 'RIVER 12'.
+round2 parallel #2: ttft 11.592039346694946 prompt 16414: 'TIGER 13'
+round2 parallel #3: ttft 11.591200590133667 prompt 16414: CLOUD 14
+round2 wall 11.6s
+alive after: true

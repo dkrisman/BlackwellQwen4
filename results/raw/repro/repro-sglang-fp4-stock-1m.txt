@@ -1,0 +1,13 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.5 - capped headroom 25.8 = 89.7 GiB -> OK
+repro-fp4-stock func reasoning_split: OK
+repro-fp4-stock func thinking_off: OK
+repro-fp4-stock func tool_nonstream: OK
+repro-fp4-stock func tool_stream: OK
+repro-fp4-stock depth 8K: 6141 tok, ttft 0.3s prefill 24446 t/s, decode 260.6 t/s
+repro-fp4-stock depth 128K: 105824 tok, ttft 4.5s prefill 23360 t/s, decode 205.4 t/s
+repro-fp4-stock depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1782040 t/s, decode 201.5 t/s
+repro-fp4-stock depth 128K (cache hit): 105824 tok, ttft 0.0s prefill 2398208 t/s, decode 188.3 t/s
+repro-fp4-stock depth 512K: 485132 tok, ttft 23.3s prefill 20843 t/s, decode 242.9 t/s
+repro-fp4-stock depth 1000K: 1019353 tok, ttft 57.4s prefill 17757 t/s, decode 184.7 t/s
+repro-fp4-stock needle @1019375 tok: OK ('ember-meadow-126')
+alive after: true

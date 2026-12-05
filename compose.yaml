@@ -301,8 +301,6 @@ services:
       - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
       - ${SGL_MOE_DIR:-${QWEN4_ROOT:-./data}/moe-tune/sglang}:/moe:ro
       - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-Dflash2:/draft:ro
-      # ours: FP4 KV in the DFlash2 sparse prefill (_compact_kv byte view; sglang-fp4kv/compact-kv-fp4.patch); no-op for fp8/bf16 KV
-      - ./patches/sglang-fp4kv/sparse_attn.py:/sgl-workspace/sglang/python/sglang/srt/layers/attention/qsa/sparse_attn.py:ro
       - ./patches/sglang-mmcpu/multimodal_processor_mixin.py:/sgl-workspace/sglang/python/sglang/srt/multimodal/multimodal_processor_mixin.py:ro  # ours: SGLANG_VIDEO_PREPROCESSING_DEVICE env (sglang-mmcpu/video-cpu.patch)
       - ./patches/sglang-vitchunk/qwen3_vl.py:/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py:ro  # ours: ViT forward split by patch budget (sglang-vitchunk/vitchunk.patch); 4 concurrent max images OOM'd at mem 0.91
       - ${QWEN4_ROOT:-./data}/cache-sglang:/cache
@@ -346,7 +344,7 @@ services:
       - "--speculative-draft-attention-backend"
       - "${SGL_DFLASH_DRAFT_BACKEND:-fa4}"  # ours: a ring-capable backend on SM120 (default flashinfer has no ring path)
       - "--kv-cache-dtype"
-      - "${SGL_DFLASH_KV:-fp4_e4m3_block16}"  # ours: Qwen4 QSA FP4 + sglang-fp4kv patch + ring = 5.52M tokens @16/0.88 (6.20M with 128 Mamba slots, 6.69M + graph cap @0.91) (fp8 + fp8 draft = 2.57M); nvfp4 = wrong pool for QSA. HiCache needs fp8: SGL_DFLASH_KV=fp8_e4m3 SGL_DFLASH_DRAFT_KV=fp8_e4m3 SGL_DRAFT_RING=0 SGL_DFLASH_DRAFT_BACKEND=flashinfer
+      - "${SGL_DFLASH_KV:-fp4_e4m3_block16}"  # ours: Qwen4 QSA FP4 (works stock) + ring = 5.52M tokens @16/0.88 (6.20M with 128 Mamba slots, 6.69M + graph cap @0.91) (fp8 + fp8 draft = 2.57M); nvfp4 = wrong pool for QSA. HiCache needs fp8: SGL_DFLASH_KV=fp8_e4m3 SGL_DFLASH_DRAFT_KV=fp8_e4m3 SGL_DRAFT_RING=0 SGL_DFLASH_DRAFT_BACKEND=flashinfer
       - "--speculative-use-block-verification"
       - "--reasoning-parser"
       - "qwen4"

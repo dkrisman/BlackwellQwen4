@@ -1,0 +1,11 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+boot ok=1 182s gpu 90266 MiB
+(MainProcess pid=1) INFO 12-05 18:15:41 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwe
+(EngineCore pid=147) INFO 12-05 18:18:37 [kv_cache_utils.py:1218] GPU KV cache size: 3,737,232 tokens, Maximum concurrency for 1,048,576 tokens per request: 3.56x
+single big.png: (3.572474956512451, 'ZEBRA 42', 16414)
+parallel #0: ttft 14.443580389022827 prompt 16414: APPLE 11
+parallel #1: ttft 21.47761845588684 prompt 16414: RIVER 12
+parallel #2: ttft 20.892829656600952 prompt 16414: TIGER 13
+parallel #3: ttft 17.651225090026855 prompt 16414: cloud 14
+wall 21.5s
+alive after: yes

@@ -309,9 +309,10 @@ KV pool sweep (boot only, `kvsweep.sh`, fp8 target + fp8 draft, level 3):
 FP4 KV. `--kv-cache-dtype nvfp4` is the generic trtllm NVFP4 pool; QSA's `_fp4_kv` only recognizes
 `FP4E4M3Block16KVCacheMethod`, returns None, and the raw float4 pointer reaches `_compact_kv` (KeyError). Qwen4's own
 format is `fp4_e4m3_block16` (Blackwell incl. SM120). Rules: draft KV must be `auto` (CLI refuses fp4 for the draft,
-the Qwen4 override refuses any other explicit draft dtype); no HiCache / LMCache / PD with it. On SM120 the sparse
-prefill goes through the non-native compact path, which needs our patch: `patches/sglang-fp4kv/` (byte view of the packed
-codes before the triton launch; unit test `test_compact_fp4.py` bit-exact vs `dequantize_compressed_kv_fp4`).
+the Qwen4 override refuses any other explicit draft dtype); no HiCache / LMCache / PD with it. Corrected 2026-12-05
+(upstream repro pass): stock SGLang runs `fp4_e4m3_block16` fine to 1M + needle. `get_raw_kv_buffer` hands the compact
+kernel raw uint8 codes, so the byte-view patch we first wrote here was a no-op (its unit test fed float4 views, which no
+real pool passes); it is gone. Only `nvfp4` crashes (generic pool, no scales -> float4 pointer -> KeyError).
 
 Draft KV ring. The DFlash2 draft is 5 layers, all `sliding_attention`, window 2048, but SGLang gives it one KV slot
 per target token: bf16 = 7.18 GB K + 7.18 GB V at 3.0M tokens, half the KV budget. `SGLANG_ENABLE_DFLASH_DRAFT_KV_RING=1`
@@ -537,7 +538,7 @@ fixes for multimodal under load.
 - 2026-12-04: TokenSpeed 1M prefill: QSA top-k kernel = whole depth falloff on SM120 (portable triton); tuned launch config 94.0 -> 86.3 s, exact same selections.
 - 2026-12-04: SGLang DFlash2 level 3 verified (1st-repeat hits); default KV now fp8 target + fp8 draft (1.76M tokens; BF16 auto = 893K < 1M); nvfp4 target crashes in _compact_kv.
 - 2026-12-05: SGLang DFlash2 at 16 requests: mem 0.88 is the 1M-safe ceiling (0.90 OOMs at 1M). FP4 KV works as
-  `fp4_e4m3_block16` (+ draft auto) with the sglang-fp4kv patch; draft KV ring (fa4) frees 14 GB -> 5.52M tokens.
+  `fp4_e4m3_block16` (+ draft auto); draft KV ring (fa4) frees 14 GB -> 5.52M tokens.
   HiCache restores GDN state from host (load-back verified by metrics) but misses under a 4 x 919K flood (host
   pools smaller than device). Defaults now maxreq 16 + mem 0.88.
 - 2026-12-05: SGLang DFlash2 default = fp4_e4m3_block16 target KV + draft auto + draft KV ring (fa4 draft backend),

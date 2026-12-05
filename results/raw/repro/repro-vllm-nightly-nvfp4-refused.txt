@@ -1,0 +1,9 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.8 GiB -> OK
+boot ok=0 56s gpu 1571 MiB
+(MainProcess pid=1) INFO 12-05 18:13:30 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwe
+42:(EngineCore pid=317) ERROR 12-05 18:14:07 [core.py:1827] Traceback (most recent call last):
+161:(EngineCore pid=317) ERROR 12-05 18:14:07 [core.py:1827] NotImplementedError: QSA NVFP4 is not supported on DeviceCapability(major=12, minor=0)
+162:Traceback (most recent call last):
+289:NotImplementedError: QSA NVFP4 is not supported on DeviceCapability(major=12, minor=0)
+290:Traceback (most recent call last):
+324:RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

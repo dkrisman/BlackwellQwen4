@@ -1,0 +1,73 @@
+# Repro (2026-12-05): qwen4-vllm on the vLLM nightly with every 'ours' fix removed (no hostmem patch, auto max_num_seqs,
+# auto gpu util, stock frontend limits); only --max-model-len 1048576 kept. Run with --project-directory ../.. (repo root)/..
+# qwen4-bench (2026-12-04): Qwen4-35B-A3B-FP8 on the three recipe stacks, one at a time. Runbook: runbook-qwen4-bench.md.
+#   docker compose --profile vllm up -d        # 127.0.0.1:15181  vllm/vllm-openai:qwen4      (recipe rtx_pro_6000)
+#   docker compose --profile sglang up -d      # 127.0.0.1:15182  lmsysorg/sglang:qwen4       (cookbook rtxpro6000 fp8 mtp)
+#   docker compose --profile tokenspeed up -d  # 127.0.0.1:15183  local/tokenspeed:qwen4-...  (source build, arch 12.0a)
+# Same checkpoint (Qwen/Qwen4-35B-A3B-FP8 @4d35041f), MTP 3 drafts, 1,048,576 context, qwen4 parsers, model name qwen4.
+# Recipe flags kept as published; deviations are marked "ours".
+
+x-engine: &engine
+  restart: "no"
+  runtime: nvidia
+  ipc: host
+  mem_limit: 64g                      # ours: vLLM idles at ~55 GiB host (52 GiB anon shared: pinned PLE + staging); 56g sat at the cap
+  memswap_limit: 64g                  # = mem_limit: no swap growth, OOM stays inside this cgroup
+  oom_score_adj: 800                  # if the host ever runs out anyway, the kernel kills the engine, not the desktop
+  ulimits:
+    core: 0                           # ours: no core dumps (a TokenSpeed abort made apport write a 13+ GB crash file)
+  environment: &env
+    NVIDIA_VISIBLE_DEVICES: all
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    MAX_JOBS: "4"                     # ours: JIT compile cap (container memory)
+  volumes: &vols
+    - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+
+services:
+  qwen4-vllm-repro:
+    <<: *engine
+    profiles: ["vllm-repro"]
+    image: ${VLLM_REPRO_IMAGE:-vllm/vllm-openai:nightly}
+    container_name: qwen4-vllm-repro
+    ports: ["127.0.0.1:15181:8000"]
+    environment:
+      <<: *env
+      VLLM_USE_RUST_FRONTEND: "1"
+      VLLM_CACHE_ROOT: /cache
+    volumes:
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+      - ${QWEN4_ROOT:-./data}/cache-vllm-repro:/cache
+    entrypoint: ["vllm", "serve", "/model"]
+    command:
+      - "--served-model-name"
+      - "qwen4"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--trust-remote-code"
+      - "--enable-prefix-caching"
+      - "--tensor-parallel-size"
+      - "1"
+      - "--max-model-len"
+      - "1048576"                     # ours: recipe says auto; pinned so a short fit fails loudly
+      - "${VLLM_AUTOTUNE_FLAG:---disable-flashinfer-autotune}"  # recipe; VLLM_AUTOTUNE_FLAG=--enable-prefix-caching (a no-op repeat) = autotune on
+      - "--kv-cache-dtype"
+      - "nvfp4"
+      - "--attention-config.indexer_kv_dtype"
+      - "fp8"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "qwen4"
+      - "--reasoning-parser"
+      - "qwen4"
+      - "${VLLM_REPRO_EXTRA1:---enable-prefix-caching}"   # extra flag slot (default = harmless repeat)
+      - "${VLLM_REPRO_EXTRA2:---enable-prefix-caching}"
+      - "--speculative-config"
+      - '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 1800s

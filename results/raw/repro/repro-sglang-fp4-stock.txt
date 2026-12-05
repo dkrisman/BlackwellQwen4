@@ -1,0 +1,9 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.0 - capped headroom 25.8 = 89.1 GiB -> OK
+boot ok=1 148s gpu 92230 MiB
+[2026-12-05 17:50:28] server_args={'model_path': '/model', 'tokenizer_path': '/model', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'auto', 'model_loader_extra_config': '{}', 'trust_
+[2026-12-05 17:50:38 PID148] Using fa4 as multimodal attention backend.
+[2026-12-05 17:52:33 PID148] max_total_num_tokens=6692096, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=4.90 GB
+text ~8K tok: ttft 5.2110559940338135 prompt 6092: This paper establishes a benchmark to evaluate the robustness of instruction-following large language models against prompt injection attacks—where attackers em
+text ~32K tok: ttft 1.1008098125457764 prompt 25721: The first paragraph of the HackAPrompt paper's abstract states that Large Language Models are widely deployed in interactive contexts such as chatbots and writi
+text ~128K tok: ttft 4.511647939682007 prompt 105303: The first paragraph of the paper "Prompt Injection Attacks in Defended Systems" by Khomsky, Maloyan, and Nutfullin states
+alive after: yes

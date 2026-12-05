@@ -1,0 +1,10 @@
+== qwen4-sglang-dflash 2026-12-05T12:57:57-05:00
+  cgroup anon          5.93 GiB
+  cgroup file         29.63 GiB
+  cgroup shmem        19.11 GiB
+  cgroup anon_thp      0.00 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      35.83 GiB
+  pid 148 sglang::scheduler    size   2.36 rss   2.10 thp   0.00 GiB [heap]  []
+  pid 148 sglang::scheduler    size  19.07 rss  19.07 thp   0.00 GiB /dev/zero (deleted) []
+tr: read error: No such process

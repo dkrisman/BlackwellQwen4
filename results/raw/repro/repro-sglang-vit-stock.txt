@@ -1,0 +1,12 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.5 - capped headroom 25.8 = 89.6 GiB -> OK
+boot ok=1 150s gpu 92737 MiB
+[2026-12-05 17:55:46] server_args={'model_path': '/model', 'tokenizer_path': '/model', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'auto', 'model_loader_extra_config': '{}', 'trust_
+[2026-12-05 17:55:55 PID148] Using fa4 as multimodal attention backend.
+[2026-12-05 17:57:50 PID148] max_total_num_tokens=3853440, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=5.06 GB
+single big.png: (4.090429306030273, 'ZEBRA 42', 16414)
+parallel #0: ttft 7.192065238952637 prompt 16414: APPLE 11
+parallel #1: ttft 10.46076226234436 prompt 16414: 'River 12'
+parallel #2: ttft 13.734074115753174 prompt 16414: 'TIGER 13'
+parallel #3: ttft 13.915125608444214 prompt 16414: 'CLOUD 14'
+wall 13.9s
+alive after: yes

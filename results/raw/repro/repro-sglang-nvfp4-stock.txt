@@ -1,0 +1,6 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.4 - capped headroom 25.8 = 89.5 GiB -> OK
+boot ok=0 146s gpu 1575 MiB
+[2026-12-05 17:53:20] server_args={'model_path': '/model', 'tokenizer_path': '/model', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_worker_num': 1, 'skip_tokenizer_init': False, 'load_format': 'auto', 'model_loader_extra_config': '{}', 'trust_
+[2026-12-05 17:53:29 PID148] Using fa4 as multimodal attention backend.
+82:[2026-12-05 17:55:16 PID148] Scheduler hit an exception: Traceback (most recent call last):
+205:KeyError: 'float4_e2m1fn_x2'

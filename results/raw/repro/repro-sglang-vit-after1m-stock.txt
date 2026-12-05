@@ -1,0 +1,24 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.7 - capped headroom 25.8 = 89.8 GiB -> OK
+[2026-12-05 18:06:47 PID148] max_total_num_tokens=6694144, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=4.87 GB
+text ~1000K tok: ttft 56.521079301834106 prompt 1011661: The user is asking me to summarize "the first paragraph" in one sentence. But which document? The context contains many documents. The last document in
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 93016 MiB
+round1 single big.png: (3.9848194122314453, 'ZEBRA 42', 16414)
+round1 parallel #0: ttft 14.140570878982544 prompt 16414: APPLE 11
+round1 parallel #1: ttft 7.4671502113342285 prompt 16414: RIVER 12
+round1 parallel #2: ttft 10.803159236907959 prompt 16414: TIGER 13
+round1 parallel #3: ttft 14.31804609298706 prompt 16414: The large text is: **CLOUD 14**
+round1 wall 14.4s
+round2 single big.png: (3.292992115020752, 'The large text is: **ZEBRA 42**', 16414)
+round2 parallel #0: ttft None prompt None: HTTP 500: Internal Server Error
+round2 parallel #1: ttft None prompt None: HTTP 500: Internal Server Error
+round2 parallel #2: ttft None prompt None: HTTP 500: Internal Server Error
+round2 parallel #3: ttft None prompt None: HTTP 500: Internal Server Error
+round2 wall 8.8s
+alive after: true
+312:[2026-12-05 18:08:16 PID148] Scheduler hit an exception: Traceback (most recent call last):
+430:torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 0 has a total capacity of 94.96 GiB of which 228.00 MiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 92.51 GiB memory i
+437:Traceback (most recent call last):
+447:Traceback (most recent call last):

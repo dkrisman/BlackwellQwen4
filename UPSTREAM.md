@@ -21,13 +21,14 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 
 | ours | target | upstream state | action |
 |---|---|---|---|
-| `sglang-fp4kv` (FP4 KV compaction crash on SM120) | SGLang `qwen4` | not fixed, no issue; patch applies; precedent #55622 (same byte view for FP8) | **issue + small PR** |
-| `nvfp4` KV crashes instead of pointing to `fp4_e4m3_block16` | SGLang `qwen4` | no issue | fold into the PR above |
-| `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | not fixed, no issue; applies to main | **issue + PR**, knob as `EnvInt` in `environ.py` (precedent `SGLANG_MINIMAX_VIT_TOKEN_BLOCK`) |
+| `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | **reproduced on stock**: 1M prompt, then two bursts of 4 distinct 4096x4096 images -> 2nd burst OOM, all 4 HTTP 500; patched survives (11.6 s). Fresh-boot bursts pass, so it needs the post-1M allocator state. No issue; applies to main | **issue + PR**, knob as `EnvInt` in `environ.py` (precedent `SGLANG_MINIMAX_VIT_TOKEN_BLOCK`) |
+| vLLM `max_num_seqs` auto 1024 x 1M | vLLM main | **reproduced on nightly f8d3513** (fp8 KV): pinned host 16 + 4 GiB -> 2 GiB at 128 (shmem 52.0 -> 34.5 GiB), KV 3.74M -> 4.31M tokens (+15%). No issue | **issue with data**; no PR until a maintainer picks an approach (core default) |
+| `nvfp4` KV on SGLang crashes with `KeyError: 'float4_e2m1fn_x2'` instead of pointing to `fp4_e4m3_block16` | SGLang `qwen4` | reproduced on stock (first request) | small issue (error message only) |
 | SGLang cookbook RTX PRO 6000 DFlash2 cell (892K pool < 1M, stale warning) | sgl cookbook | not fixed | **cookbook PR** via the verified-cell template: fp8+fp8 now, FP4 + draft ring after the FP4 fix lands |
-| vLLM `max_num_seqs` auto 1024 x 1M (4 + 16 GiB pinned host, 4.3 GiB KV, 14 GiB with DFlash) | vLLM main | unchanged on main, no issue | **issue with data**; no PR until a maintainer picks an approach (core default) |
+| ~~`sglang-fp4kv`~~ (FP4 compaction byte view) | - | **not a bug**: stock `fp4_e4m3_block16` passes to 1M + needle; the kernel gets raw uint8, so the patch was a no-op | dropped |
 | TokenSpeed Qwen4 recipe names no parsers | TokenSpeed docs | not fixed | **docs PR** (works on any GPU; host-pool knobs can ride along) |
-| vLLM one max image OOMs the engine (extensible KV cap) | vLLM main | no issue; main says never set util < 1.0 | bug issue after a repro on a nightly (log hints at fragmentation) |
+| vLLM one max image OOMs the engine (extensible KV cap) | vLLM main | **not reproduced on nightly** (fp8 KV, auto util: 1 and 4 max images pass); NVFP4 cannot run on SM120 on main yet | recheck after #72026 lands |
+| vLLM main refuses NVFP4 KV on SM120 (`QSA NVFP4 is not supported on DeviceCapability(major=12, minor=0)`): the recipe's rtx_pro_6000 config only boots on the `:qwen4` image (it ships extra SM12x kernels) | vLLM main | **open PR #72026** "Support Qwen4's NVFP4 KV cache on SM120" | none; also blocks the recipe-verification PR until it lands |
 | vLLM recipe: mark rtx_pro_6000 verified | vllm `recipes/models/Qwen/Qwen4-35B-A3B.yaml` | listed "supported" | recipe PR after a run of the exact generated command (our runs added flags) |
 | SGLang fa4 vision attention on SM120 (2.5x) | SGLang main | SM120 excluded from FA4 on purpose (#21595) | issue first; needs checks on other vision models |
 | SGLang drops `input_audio` silently | SGLang main | no issue; another model already rejects it | issue + small PR (locate the drop point first) |
@@ -36,7 +37,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 | `tokenspeed-qsa` (top-k launch tune, 1M 94 -> 86 s) | TokenSpeed | Hopper uses the same triton kernel | PR only after an H100/H200 measurement |
 | `vllm-dflash` ring fix | vLLM | **merged** (#71242, same value) | drop when we move to a newer image |
 | `vllm-dflash` aux taps + `dflash` gate | vLLM | **open PR #66787** (+ issue #56088) | optional data comment; no new PR |
-| `vllm-hostmem` (exact-size PLE pinning) | vLLM | **open PR #59848** (same fix, default on, tested on RTX PRO 6000) | optional data comment; no new PR |
+| `vllm-hostmem` (exact-size PLE pinning) | vLLM | **open PR #59848** (same fix, default on, tested on RTX PRO 6000); nightly f8d3513 still pins a 32 GiB block | optional data comment; no new PR |
 | `sglang-mmcpu` (video on CPU) | SGLang | **open PR #54679** (`--mm-preprocessing-device cpu`) | optional data comment; drop our env patch when it lands |
 | SGLang level-3 checkpoints for 1st-repeat hits | SGLang | covered (#51901/#52720, fixes #55555/#52724) | none |
 | Rust frontend `SMG_*` video knobs | smg-project/smg | defaults and pixel counting are documented behavior | none (body-limit reset without an error: only if it reproduces on main) |
@@ -52,14 +53,27 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 | TokenSpeed | allowed, but sign off as the human and no AI `Co-authored-by:` (CI rejects it) | DCO; selective intake (bug fixes, small features, perf, docs; RFC for bigger); stale bot 14 + 3 days |
 | smg | no AI attribution anywhere (pre-commit hook) | |
 
-## Suggested order
+## Repro pass (2026-12-05)
 
-1. Repro pass on current upstream builds, unpatched: SGLang `qwen4` branch (FP4 crash traceback, ViT OOM), vLLM
-   nightly (single-image OOM, `max_num_seqs` buffers). Cheap, and it decides which items survive.
-2. Issues first (vLLM `max_num_seqs`; SGLang FP4 crash; SGLang ViT OOM), each with our measured numbers.
-3. Small PRs once an issue is acknowledged: SGLang FP4 byte view (+ clear `nvfp4` error), SGLang ViT patch budget.
-4. Docs: TokenSpeed parsers, SGLang cookbook DFlash2 cell, vLLM recipe verification.
-5. Data comments on the PRs that already cover our fixes (vLLM #66787, #59848; SGLang #54679).
+Stock upstream builds, none of our patches: SGLang `:qwen4` (= branch `qwen4` @b69214f3, unchanged), vLLM nightly
+f8d3513 (2026-12-05). Scripts in the home bench (`repro-upstream/`); outputs `results/raw/repro/`.
+
+| arm | result |
+|---|---|
+| SGLang `fp4_e4m3_block16`, 8K-1M + needle + func | all pass -> FP4 patch dropped |
+| SGLang `nvfp4` | `KeyError: 'float4_e2m1fn_x2'` on the first request |
+| SGLang fp8 KV, fresh boot, 1 + 4 max images | pass (13.9 s) |
+| SGLang default, 1M prompt, then 2 x (1 + 4 max images) | stock: 2nd burst OOM (1.27 GiB alloc, 228 MiB free), HTTP 500 x4; patched: pass |
+| vLLM nightly, recipe flags (nvfp4) | refuses to boot on SM120 (PR #72026 pending) |
+| vLLM nightly, fp8 KV, auto max_num_seqs vs 128 | pinned 16 + 32 + 4 vs 2 + 32 GiB; KV 3.74M vs 4.31M; 1 + 4 max images pass |
+
+## Suggested order (after the repro pass)
+
+1. Issues: SGLang ViT OOM (with the repro sequence), vLLM `max_num_seqs` at 1M (with the numbers above).
+2. Small PR once the SGLang issue is acknowledged: ViT patch budget as an `environ.py` `EnvInt`.
+3. Small issue: SGLang `nvfp4` error message.
+4. Docs: TokenSpeed parsers, SGLang cookbook DFlash2 cell. vLLM recipe verification waits for #72026.
+5. Data comments on the PRs that already cover our fixes (vLLM #66787, #59848, #72026; SGLang #54679).
 
 The submitter opens and defends every issue and PR personally. We prepare the repro data, branches and tests.
 No private repo names (this one included) in anything posted upstream.

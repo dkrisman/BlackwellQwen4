@@ -1,0 +1,6 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.7 - capped headroom 25.9 = 89.9 GiB -> OK
+boot ok=1 157s gpu 94976 MiB
+(MainProcess pid=1) INFO 12-05 18:19:26 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwe
+(MainProcess pid=1) INFO 12-05 18:19:27 [utils.py:480] Launching Rust frontend: /usr/local/lib/python3.14/dist-packages/vllm/vllm-rs frontend --listen-fd 16 --input-listener-fd 20 --output-listener-fd 21 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {"attention_config": 
+(EngineCore pid=147) INFO 12-05 18:21:54 [kv_cache_utils.py:1218] GPU KV cache size: 4,314,259 tokens, Maximum concurrency for 1,048,576 tokens per request: 4.11x
+alive after: yes
