@@ -1,0 +1,21 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.8 - capped headroom 25.9 = 89.9 GiB -> OK
+boot ok=1 145s gpu 84013 MiB
+[2026-12-05 19:17:38 PID154] max_total_num_tokens=3066496, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=48, context_len=1048576, available_gpu_mem=13.63 GB
+text ~1000K tok: ttft 69.3766701221466 prompt 1011661: The user's message contains a large amount of financial documents (Digital Realty and Equinix earnings releases) followed by a request to "Summarize
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 88712 MiB
+round1 single big.png: (3.9741642475128174, 'The large text is "ZEBRA 42".', 16414)
+round1 parallel #0: ttft 14.149309396743774 prompt 16414: APple 11
+round1 parallel #1: ttft 10.804689884185791 prompt 16414: RIVER 12
+round1 parallel #2: ttft 14.257120370864868 prompt 16414: TIGER 13
+round1 parallel #3: ttft 7.460493087768555 prompt 16414: Cloud 14
+round1 wall 14.3s
+round2 single big.png: (3.286165714263916, 'The large text is: **ZEBRA 42**', 16414)
+round2 parallel #0: ttft 11.56759238243103 prompt 16414: APPE 11
+round2 parallel #1: ttft 11.569671154022217 prompt 16414: RIVER 12
+round2 parallel #2: ttft 11.563400506973267 prompt 16414: TIGER 13
+round2 parallel #3: ttft 11.567911624908447 prompt 16414: CLOUD 14
+round2 wall 11.6s
+alive after: yes

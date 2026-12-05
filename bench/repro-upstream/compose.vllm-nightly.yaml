@@ -50,7 +50,7 @@ services:
       - "--tensor-parallel-size"
       - "1"
       - "--max-model-len"
-      - "1048576"                     # ours: recipe says auto; pinned so a short fit fails loudly
+      - "${VLLM_REPRO_MAXLEN:-1048576}"  # ours: recipe says auto; pinned so a short fit fails loudly; gap arms vary it
       - "${VLLM_AUTOTUNE_FLAG:---disable-flashinfer-autotune}"  # recipe; VLLM_AUTOTUNE_FLAG=--enable-prefix-caching (a no-op repeat) = autotune on
       - "--kv-cache-dtype"
       - "nvfp4"

@@ -1,0 +1,21 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.7 - capped headroom 25.9 = 89.9 GiB -> OK
+boot ok=1 150s gpu 83498 MiB
+[2026-12-05 18:44:07 PID135] max_total_num_tokens=3240640, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=57, context_len=1048576, available_gpu_mem=14.39 GB
+text ~1000K tok: ttft 72.95000863075256 prompt 1011661: The user's message contains a large amount of financial documents (Digital Realty and Equinix earnings releases), but the actual instruction at the very end is
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 87092 MiB
+round1 single big.png: (10.091825485229492, 'The large text is: **ZEBRA 42**', 16414)
+round1 parallel #0: ttft 29.278593063354492 prompt 16414: APPLE 11
+round1 parallel #1: ttft 19.778108835220337 prompt 16414: RIVER 12
+round1 parallel #2: ttft 39.02442407608032 prompt 16414: TIGER 13
+round1 parallel #3: ttft 38.79434370994568 prompt 16414: cloud 14
+round1 wall 39.1s
+round2 single big.png: (9.459025144577026, 'ZEBRA 42', 16414)
+round2 parallel #0: ttft 36.61194944381714 prompt 16414: APPLE 11
+round2 parallel #1: ttft 36.61132311820984 prompt 16414: RIVER 12
+round2 parallel #2: ttft 36.609416484832764 prompt 16414: The large text is: **TIGER 13**
+round2 parallel #3: ttft 36.61125826835632 prompt 16414: Cloud 14
+round2 wall 36.7s
+alive after: yes

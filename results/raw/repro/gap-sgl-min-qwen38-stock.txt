@@ -1,0 +1,21 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.8 - capped headroom 25.9 = 89.9 GiB -> OK
+boot ok=1 160s gpu 81659 MiB
+[2026-12-05 19:28:20 PID130] max_total_num_tokens=388751, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=29, context_len=262144, available_gpu_mem=16.08 GB
+text ~245K tok: ttft 61.283793687820435 prompt 199715: The first paragraph of the provided text states that the paper studies how investments in design affect the market value of firms by using European Registered C
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 80448 MiB
+round1 single big.png: (29.35363507270813, 'ZEBRA 42', 16403)
+round1 parallel #0: ttft 48.85061526298523 prompt 16403: APPLE 11
+round1 parallel #1: ttft 77.8188145160675 prompt 16403: RIVER 12
+round1 parallel #2: ttft 106.82526540756226 prompt 16403: TIGER 13
+round1 parallel #3: ttft 116.72041702270508 prompt 16403: CLOUD 14
+round1 wall 117.0s
+round2 single big.png: (9.445515155792236, 'ZEBRA 42', 16403)
+round2 parallel #0: ttft 27.65849280357361 prompt 16403: APPLE 11
+round2 parallel #1: ttft 27.670942544937134 prompt 16403: RIVER 12
+round2 parallel #2: ttft 27.670329332351685 prompt 16403: TIGER 13
+round2 parallel #3: ttft 27.669888734817505 prompt 16403: CLOUD 14
+round2 wall 28.0s
+alive after: yes

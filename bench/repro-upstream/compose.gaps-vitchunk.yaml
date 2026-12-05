@@ -1,0 +1,7 @@
+# Overlay (2026-12-05): our sglang-vitchunk qwen3_vl.py on the generic SGLang service (patched counterpart arms).
+services:
+  repro-sglang-min:
+    environment:
+      SGLANG_VIT_MAX_PATCHES: "65536"
+    volumes:
+      - ./patches/sglang-vitchunk/qwen3_vl.py:/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py:ro

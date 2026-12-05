@@ -1,0 +1,54 @@
+# Repro gaps (2026-12-05): generic stock engines for the facts packets. Model dir (host path) via REPRO_MODEL, extra args via
+# SGL_ARGS / VLLM_ARGS (word-split by bash; JSON without spaces passes literally). No file mounts: stock images.
+# Run from the repo root with --project-directory . ; HF_HUB = your Hugging Face hub cache.
+x-engine: &engine
+  restart: "no"
+  runtime: nvidia
+  ipc: host
+  mem_limit: 64g
+  memswap_limit: 64g
+  oom_score_adj: 800
+  ulimits:
+    core: 0
+  environment: &env
+    NVIDIA_VISIBLE_DEVICES: all
+    NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    MAX_JOBS: "4"
+
+services:
+  repro-sglang-min:
+    <<: *engine
+    profiles: ["sglang-min"]
+    image: lmsysorg/sglang:qwen4
+    container_name: repro-sglang-min
+    ports: ["127.0.0.1:15187:8000"]
+    environment:
+      <<: *env
+      SGLANG_CACHE_DIR: /cache
+      TRITON_CACHE_DIR: /cache/triton
+      FLASHINFER_WORKSPACE_BASE: /cache
+      SGL_ARGS: ${SGL_ARGS:-}
+      REPRO_MODEL: ${REPRO_MODEL:?set REPRO_MODEL}
+    volumes:
+      - ${QWEN4_ROOT:-./data}:${QWEN4_ROOT:-./data}:ro   # model dirs at their host paths: HF snapshots are
+      - ${HF_HUB:?set HF_HUB}:${HF_HUB:?set HF_HUB}:ro   # relative symlinks into ../../blobs
+      - ${QWEN4_ROOT:-./data}/cache-sglang-min:/cache
+    entrypoint: ["bash", "-c", "exec python3 -m sglang.launch_server --model-path $$REPRO_MODEL --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code $$SGL_ARGS"]
+
+  repro-vllm-gen:
+    <<: *engine
+    profiles: ["vllm-gen"]
+    image: ${VLLM_REPRO_IMAGE:-vllm/vllm-openai:nightly}
+    container_name: repro-vllm-gen
+    ports: ["127.0.0.1:15188:8000"]
+    environment:
+      <<: *env
+      VLLM_USE_RUST_FRONTEND: "1"
+      VLLM_CACHE_ROOT: /cache
+      VLLM_ARGS: ${VLLM_ARGS:-}
+      REPRO_MODEL: ${REPRO_MODEL:?set REPRO_MODEL}
+    volumes:
+      - ${QWEN4_ROOT:-./data}:${QWEN4_ROOT:-./data}:ro
+      - ${HF_HUB:?set HF_HUB}:${HF_HUB:?set HF_HUB}:ro
+      - ${QWEN4_ROOT:-./data}/cache-vllm-gen:/cache
+    entrypoint: ["bash", "-c", "exec vllm serve $$REPRO_MODEL --served-model-name qwen4 --host 0.0.0.0 --port 8000 --trust-remote-code $$VLLM_ARGS"]

@@ -1,0 +1,11 @@
+== repro-vllm-gen 2026-12-05T14:01:21-05:00
+  cgroup anon          4.76 GiB
+  cgroup file         48.31 GiB
+  cgroup shmem        48.02 GiB
+  cgroup anon_thp      0.10 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      53.32 GiB
+  pid 218 VLLM::EngineCore     size   1.29 rss   1.15 thp   0.00 GiB [heap]  []
+  pid 218 VLLM::EngineCore     size   1.30 rss   1.25 thp   0.00 GiB [heap]  []
+  pid 218 VLLM::EngineCore     size  16.00 rss  16.00 thp   0.00 GiB /dev/zero (deleted) []
+  pid 218 VLLM::EngineCore     size  32.00 rss  32.00 thp   0.00 GiB /dev/zero (deleted) []

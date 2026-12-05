@@ -1,0 +1,12 @@
+== qwen4-vllm-repro 2026-12-05T13:50:13-05:00
+  cgroup anon          4.93 GiB
+  cgroup file         37.23 GiB
+  cgroup shmem        37.02 GiB
+  cgroup anon_thp      0.10 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      42.39 GiB
+  pid 147 VLLM::EngineCore     size   1.29 rss   1.15 thp   0.00 GiB [heap]  []
+  pid 147 VLLM::EngineCore     size   1.44 rss   1.38 thp   0.00 GiB [heap]  []
+  pid 147 VLLM::EngineCore     size   4.00 rss   4.00 thp   0.00 GiB /dev/zero (deleted) []
+  pid 147 VLLM::EngineCore     size  32.00 rss  32.00 thp   0.00 GiB /dev/zero (deleted) []
+  pid 147 VLLM::EngineCore     size   1.00 rss   1.00 thp   0.00 GiB /dev/zero (deleted) []

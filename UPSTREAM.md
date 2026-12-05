@@ -21,8 +21,8 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 
 | ours | target | upstream state | action |
 |---|---|---|---|
-| `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | **reproduced on stock**: 1M prompt, then two bursts of 4 distinct 4096x4096 images -> 2nd burst OOM, all 4 HTTP 500; patched survives (11.6 s). Fresh-boot bursts pass, so it needs the post-1M allocator state. No issue; applies to main | **issue + PR**, knob as `EnvInt` in `environ.py` (precedent `SGLANG_MINIMAX_VIT_TOKEN_BLOCK`) |
-| vLLM `max_num_seqs` auto 1024 x 1M | vLLM main | **reproduced on nightly f8d3513** (fp8 KV): pinned host 16 + 4 GiB -> 2 GiB at 128 (shmem 52.0 -> 34.5 GiB), KV 3.74M -> 4.31M tokens (+15%). No issue | **issue with data**; no PR until a maintainer picks an approach (core default) |
+| `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | **reproduced on stock, 2 models**: Qwen3.8-27B-FP8 with only `--context-length 262144 --mem-fraction-static 0.91`, ~200K prompt, then 4 distinct 4096x4096 images at once -> OOM, server down; patched passes. Also Qwen4 DFlash config. Default mem fraction (13-16 GB free) passes. No issue; applies to main; main image not yet tried | **issue + PR**, knob as `EnvInt` in `environ.py` (precedent `SGLANG_MINIMAX_VIT_TOKEN_BLOCK`) |
+| vLLM `max_num_seqs` auto 1024 x 1M | vLLM main | **reproduced on nightly f8d3513** (fp8 KV): pinned host 16 + 4 GiB -> 2 GiB at 128, KV +15%; scales with max_model_len (+11.6% at 256K); Gemma 4 (no M-RoPE) +8.7%; `ngram_gpu` puts the 4 GiB on the GPU (KV +23%); throughput unchanged at conc <= 16. No issue | **issue with data**; no PR until a maintainer picks an approach (core default) |
 | `nvfp4` KV on SGLang crashes with `KeyError: 'float4_e2m1fn_x2'` instead of pointing to `fp4_e4m3_block16` | SGLang `qwen4` | reproduced on stock (first request) | small issue (error message only) |
 | SGLang cookbook RTX PRO 6000 DFlash2 cell (892K pool < 1M, stale warning) | sgl cookbook | not fixed | **cookbook PR** via the verified-cell template: fp8+fp8 now, FP4 + draft ring after the FP4 fix lands |
 | ~~`sglang-fp4kv`~~ (FP4 compaction byte view) | - | **not a bug**: stock `fp4_e4m3_block16` passes to 1M + needle; the kernel gets raw uint8, so the patch was a no-op | dropped |
@@ -56,7 +56,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 ## Repro pass (2026-12-05)
 
 Stock upstream builds, none of our patches: SGLang `:qwen4` (= branch `qwen4` @b69214f3, unchanged), vLLM nightly
-f8d3513 (2026-12-05). Scripts in the home bench (`repro-upstream/`); outputs `results/raw/repro/`.
+f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closing arms); outputs `results/raw/repro/`.
 
 | arm | result |
 |---|---|
@@ -66,6 +66,11 @@ f8d3513 (2026-12-05). Scripts in the home bench (`repro-upstream/`); outputs `re
 | SGLang default, 1M prompt, then 2 x (1 + 4 max images) | stock: 2nd burst OOM (1.27 GiB alloc, 228 MiB free), HTTP 500 x4; patched: pass |
 | vLLM nightly, recipe flags (nvfp4) | refuses to boot on SM120 (PR #72026 pending) |
 | vLLM nightly, fp8 KV, auto max_num_seqs vs 128 | pinned 16 + 32 + 4 vs 2 + 32 GiB; KV 3.74M vs 4.31M; 1 + 4 max images pass |
+| SGLang Qwen3.8-27B-FP8, `--mem-fraction-static 0.91` only, 200K prompt, then 1 + 4 max images | stock: 4-image step OOM (1.05 GiB alloc, 1.03 GiB free), server down; patched: pass. Default mem: pass |
+| SGLang Qwen4 MTP cookbook / minimal defaults, same sequence at 1M | pass (13.6 / 14.4 GB free after boot) |
+| SGLang Qwen4 minimal + mem 0.91 | single image OOM after 1M, patched too (3.3 GB free: plain over-allocation) |
+| vLLM nightly bench auto vs 128 | decode, prefill, 1M TTFT, conc 1-16 equal within single-rep spread |
+| vLLM nightly 256K / 512K, Gemma 4 256K, ngram_gpu 1M | KV +11.6% / +11.7% / +8.7% / +23.2% at 128 |
 
 ## Suggested order (after the repro pass)
 

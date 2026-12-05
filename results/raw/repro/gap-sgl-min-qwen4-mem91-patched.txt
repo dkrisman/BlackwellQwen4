@@ -1,0 +1,28 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.7 - capped headroom 25.9 = 89.9 GiB -> OK
+boot ok=1 108s gpu 94727 MiB
+[2026-12-05 19:24:27 PID130] max_total_num_tokens=4200640, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=74, context_len=1048576, available_gpu_mem=3.30 GB
+text ~1000K tok: ttft 60.99610090255737 prompt 1011661: The user wants me to summarize the first paragraph in one sentence. But which document? The conversation contains many documents. The last document presented is
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 94514 MiB
+round1 single big.png: (None, 'HTTP 500: Internal Server Error', None)
+round1 parallel #0: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round1 parallel #1: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round1 parallel #2: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round1 parallel #3: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+round1 wall 0.0s
+round2 single big.png: (None, "ERR ConnectionResetError(104, 'Connection reset by peer')", None)
+round2 parallel #0: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round2 parallel #1: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round2 parallel #2: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round2 parallel #3: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+round2 wall 0.0s
+alive after: NO
+293:[2026-12-05 19:25:40 PID130] Scheduler hit an exception: Traceback (most recent call last):
+411:torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 144.00 MiB. GPU 0 has a total capacity of 94.96 GiB of which 92.25 MiB is free. Process 1 has 900.00 MiB memory in use. Including non-PyTorch memory, this process has 92.42 GiB memory in use. Of the allocated memory 89.70 GiB is alloc
+417:[2026-12-05 19:25:45] ERROR:    Traceback (most recent call last):
+439:Traceback (most recent call last):
+453:Traceback (most recent call last):
+463:Traceback (most recent call last):
+475:Traceback (most recent call last):

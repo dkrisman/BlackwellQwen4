@@ -1,0 +1,9 @@
+== repro-sglang-min 2026-12-05T14:24:37-05:00
+  cgroup anon          5.74 GiB
+  cgroup file         19.34 GiB
+  cgroup shmem        19.11 GiB
+  cgroup anon_thp      0.00 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      25.34 GiB
+  pid 130 sglang::scheduler    size   2.10 rss   1.83 thp   0.00 GiB [heap]  []
+  pid 130 sglang::scheduler    size  19.07 rss  19.07 thp   0.00 GiB /dev/zero (deleted) []

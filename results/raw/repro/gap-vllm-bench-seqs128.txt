@@ -1,0 +1,26 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.8 - capped headroom 25.9 = 90.0 GiB -> OK
+boot ok=1 152s gpu 94967 MiB
+max_cudagraph_capture_size': 512
+(EngineCore pid=148) INFO 12-05 19:10:29 [model_runner.py:467] Model loading took 37.5 GiB memory and 37.362952 seconds
+(EngineCore pid=148) INFO 12-05 19:11:16 [gpu_worker.py:889] Available KV cache memory: 55.03 GiB
+(EngineCore pid=148) INFO 12-05 19:12:04 [model_runner.py:1253] Graph capturing finished in 13 secs, took 2.17 GiB
+(EngineCore pid=148) INFO 12-05 19:12:04 [gpu_worker.py:1260] Free memory on device (92.73/94.96 GiB) on startup. Desired GPU memory utilization is (1.0, 94.96 GiB). Actual usage is 38.72 GiB for consumed memory (weights + non-torch), 1.21 GiB for peak activation, and 2.17 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=56597196800` (52.71 GiB) to fit into requested memory, or 
+(EngineCore pid=148) INFO 12-05 19:12:05 [extensible_kv_cache.py:690] Memory after warmup: 51.78 GiB free, 0.05 GiB committed to the KV cache, 1.71 GiB kept for transient activations (1.21 GiB allocated at peak, 1.71 GiB of torch reservation growth); 2086 KV cache blocks (49.11 GiB) fit within the requested 94.96 GiB. Torch may reserve up to 42.18 GiB.
+(EngineCore pid=148) INFO 12-05 19:12:05 [kv_cache_utils.py:1218] GPU KV cache size: 4,314,259 tokens, Maximum concurrency for 1,048,576 tokens per request: 4.11x
+gap-vllm-bench-seqs128 decode story think=False#0: ttft 0.03s decode 175.5 t/s (905 tok)
+gap-vllm-bench-seqs128 decode code think=False#0: ttft 0.03s decode 255.8 t/s (1024 tok)
+gap-vllm-bench-seqs128 decode math think=False#0: ttft 0.03s decode 256.1 t/s (929 tok)
+gap-vllm-bench-seqs128 decode story think=True#0: ttft 0.03s decode 187.7 t/s (1024 tok)
+gap-vllm-bench-seqs128 decode code think=True#0: ttft 0.03s decode 196.2 t/s (1024 tok)
+gap-vllm-bench-seqs128 decode math think=True#0: ttft 0.02s decode 259.8 t/s (1024 tok)
+gap-vllm-bench-seqs128 depth 8K: 6141 tok, ttft 0.3s prefill 18804 t/s, decode 220.0 t/s
+gap-vllm-bench-seqs128 depth 128K: 105825 tok, ttft 4.1s prefill 25792 t/s, decode 196.8 t/s
+gap-vllm-bench-seqs128 depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1245758 t/s, decode 188.6 t/s
+gap-vllm-bench-seqs128 depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1255416 t/s, decode 195.3 t/s
+gap-vllm-bench-seqs128 depth 512K: 485132 tok, ttft 21.6s prefill 22462 t/s, decode 219.9 t/s
+gap-vllm-bench-seqs128 depth 1000K: 1019351 tok, ttft 52.9s prefill 19263 t/s, decode 233.7 t/s
+gap-vllm-bench-seqs128 conc 1: aggregate 162 t/s, per stream 162.6 t/s
+gap-vllm-bench-seqs128 conc 4: aggregate 466 t/s, per stream 121.6 t/s
+gap-vllm-bench-seqs128 conc 8: aggregate 722 t/s, per stream 97.6 t/s
+gap-vllm-bench-seqs128 conc 16: aggregate 1100 t/s, per stream 76.5 t/s
+alive after: yes

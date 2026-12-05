@@ -1,7 +1,8 @@
 # Facts packet: vLLM auto `max_num_seqs=1024` at `max_model_len=1048576` (2026-12-05)
 
 Facts only, for the submitter. Not issue text. Measured on the public nightly image with none of our patches or
-file mounts (`bench/repro-upstream/compose.vllm-nightly.yaml`, summaries `results/raw/repro/repro-vllm-nightly-*`).
+file mounts (`bench/repro-upstream/compose.vllm-nightly.yaml`, `compose.gaps.yaml`; scripts `run4.sh`, `gaps.sh`;
+summaries `results/raw/repro/{repro-vllm-nightly,gap-vllm}-*`).
 
 ## Target and policy
 
@@ -85,32 +86,101 @@ During weight load in the stock arm vLLM logged `Available RAM: 0.60 GiB` (seqs1
 - `vllm/v1/worker/gpu/mm/rope.py:46`: `self.prefill_positions = StagedWriteTensor(...)` (M-RoPE, 3 position rows):
   1024 x 3 x 1,048,576 x 4 B = 12 GiB, seen as a **16 GiB** mapping (rounded up). At 128: 1.5 GiB -> the 2 GiB mapping.
 - The remaining 32 GiB mapping is the PLE pinned table (unchanged between arms; #59848).
+- `vllm/v1/worker/gpu/mm/rope.py:150`: `RopeState` (and `prefill_positions`) exists only if
+  `model_config.uses_mrope`.
+- `vllm/v1/worker/gpu/model_runner.py:306-309`: `use_dense_all_token_ids` is true when the speculator config sets
+  `prefer_dense_token_history`, which `spec_decode/ngram/config.py:16` (`ngram_gpu`) and `spec_decode/suffix/config.py:19`
+  do. Then `all_token_ids` is a GPU tensor of the same size (comment at `states.py:32-36`: "can be extremely large
+  (e.g., several GBs)").
+- Device tiers in the same function (`arg_utils.py:3057-3092`): >= 160 GiB -> 1024; >= 70 GiB and not A100 and not
+  GB10 -> 1024; else 256. So 80 GB H100, 96 GB RTX PRO 6000, 141 GB H200 and 180+ GB B200/B300 all get 1024.
 
 Attribution method (earlier, on the `:qwen4` image, same code paths): an `LD_PRELOAD` shim that logged every
 `cudaHostAlloc` / `cudaHostRegister` size with a Python stack; the 4 GiB and 16 GiB allocations traced to the two
 `StagedWriteTensor` constructors above. Not repeated on nightly; the nightly mapping sizes match exactly.
 
-## Throughput impact of 128 (earlier data, `:qwen4` image, NVFP4 KV, same model)
+## Throughput on nightly (fp8 KV, single variable)
 
-Caveat: the 128 arm here also had our THP PLE change (host-memory only, #59848-equivalent), so it is not a single
-variable. Decode and prefill are GPU-side and unaffected by the PLE change.
+`bench/qwen4bench.py --phases decode,depth,conc --depths 8,128,512,1000 --reps 1`, same image and args, back to back
+(`gap-vllm-bench-{auto,seqs128}.{txt,jsonl}`). Boot numbers identical to the table above.
+
+| | auto (1024) | 128 |
+|---|---|---|
+| decode tok/s story / code / math, thinking off | 175.1 / 256.0 / 255.7 | 175.5 / 255.8 / 256.1 |
+| decode tok/s story / code / math, thinking on | 187.1 / 196.5 / 261.1 | 187.7 / 196.2 / 259.8 |
+| prefill tok/s 8K / 128K / 512K / 1M | 19,495 / 26,094 / 22,753 / 19,383 | 18,804 / 25,792 / 22,462 / 19,263 |
+| 1M prompt TTFT (1,019,353 tokens) | 52.6 s | 52.9 s |
+| 128K cache hit TTFT | 0.1 s | 0.1 s |
+| conc 1 / 4 / 8 / 16 aggregate tok/s | 161 / 441 / 706 / 1134 | 162 / 466 / 722 / 1100 |
+
+Single reps, no repeats on nightly, so noise is not quantified. Differences run both ways (largest: conc 4 +5.7%
+and conc 16 -3.0% for 128); no arm wins consistently.
+
+## max_model_len scaling (Qwen4, fp8 KV, boot only)
+
+| max_model_len | arm | pinned mappings >= 1 GiB (besides the 32 GiB PLE) | peak activation | KV tokens |
+|---|---|---|---|---|
+| 262,144 | auto | 4 + 1 GiB | 3.41 GiB | 3,407,872 |
+| 262,144 | 128 | none | 1.21 GiB | 3,802,883 (+11.6%) |
+| 524,288 | auto | 8 + 2 GiB | 3.41 GiB | 3,719,291 |
+| 524,288 | 128 | 1 GiB | 1.21 GiB | 4,154,883 (+11.7%) |
+| 1,048,576 | auto | 16 + 4 GiB | 4.18 GiB | 3,737,232 |
+| 1,048,576 | 128 | 2 GiB | 1.21 GiB | 4,314,259 (+15.4%) |
+
+cgroup shmem auto -> 128: 37.0 -> 32.7 GiB (256K), 42.0 -> 33.3 GiB (512K), 52.0 -> 34.5 GiB (1M). The host
+buffers follow `slots x max_model_len` exactly (`prefill_positions` 3 x 4 B, rounded up to a power of two; `all_token_ids`
+4 B). The ~2.2 GiB peak-activation difference is there at every length. `hostmem.sh` lists only mappings >= 1 GiB,
+so the smaller 128-slot buffers do not show.
+
+## Non-M-RoPE model (nvidia/Gemma-4-31B-IT-NVFP4 @4135a98a, 262,144, boot only)
+
+Args: `--max-model-len 262144 --enable-prefix-caching --disable-flashinfer-autotune` (+ `--max-num-seqs 128`).
+
+| | auto (1024) | 128 |
+|---|---|---|
+| `max_cudagraph_capture_size` | 512 | 256 |
+| consumed (weights + non-torch) | 32.67 GiB | 31.73 GiB |
+| peak activation | 3.68 GiB | 1.57 GiB |
+| CUDA graph memory | 0.83 GiB | 0.52 GiB |
+| "Available KV cache memory" | 58.61 GiB | 61.65 GiB |
+| GPU KV cache size | 826,448 tokens (3.15x of 256K) | 898,647 tokens (3.43x) (+8.7%) |
+| pinned mappings >= 1 GiB | 1 GiB (`all_token_ids`, 1024 x 262,144 x 4 B) | none |
+| cgroup shmem | 1.02 GiB | 0.15 GiB |
+
+No `prefill_positions` mapping (no M-RoPE) and no PLE table on this model, so the host cost is only `all_token_ids`;
+the GPU-side activation and graph savings remain.
+
+## Dense `all_token_ids` (Qwen4 + `ngram_gpu`, 1M, fp8 KV, boot only)
+
+Args: `--max-model-len 1048576 --kv-cache-dtype fp8 --enable-prefix-caching --disable-flashinfer-autotune
+--speculative-config {"method":"ngram_gpu","num_speculative_tokens":3,"prompt_lookup_max":4,"prompt_lookup_min":2}`.
+
+| | auto (1024) | 128 |
+|---|---|---|
+| consumed (weights + non-torch) | 43.0 GiB | 38.07 GiB (-4.93) |
+| peak activation | 4.18 GiB | 1.24 GiB |
+| "Available KV cache memory" | 47.78 GiB | 55.65 GiB (+7.87) |
+| GPU KV cache size | 3,840,642 tokens | 4,732,035 tokens (+23.2%) |
+| pinned mappings >= 1 GiB (besides PLE) | 16 GiB (no 4 GiB block) | 2 GiB |
+
+The 4 GiB `all_token_ids` block leaves host memory and shows up as GPU memory instead (non-torch consumed +4.93 GiB vs
+the 128 arm; with MTP the gap was 1.35 GiB). With this speculator the 1024 default costs 7.87 GiB of KV budget at 1M.
+
+## Earlier data (`:qwen4` image, NVFP4 KV, 128 arm also had our THP PLE change)
 
 | | stock (1024 slots) | 128 slots + THP PLE |
 |---|---|---|
 | GPU KV pool | 50.74 GiB, 6.32M tok | 55.07 GiB, 7.33M tok (+16%) |
 | decode tok/s code / math / story | 264 / 258 / 168 | 264 / 258 / 168 |
 | 1M prompt (TTFT) | 55.7 s | 52.5 s |
-| conc 1 / 4 / 8 / 16 aggregate tok/s | 170 / 468 / 696 / 1131 | 159 / 462 / 719 / 1115 (within noise) |
-| non-reclaimable host (anon + shmem) | 57.0 GiB | 26.5 GiB |
+| conc 1 / 4 / 8 / 16 aggregate tok/s | 170 / 468 / 696 / 1131 | 159 / 462 / 719 / 1115 |
 
-- At 1M per request the KV pool holds ~4-7 concurrent full-length requests, so 1024 slots are not usable at this
-  `max_model_len` on this GPU; on that image decode CUDA graphs stopped at 128 requests (nightly captures up to 1024
-  in the auto arm, 512 at 128).
-- With DFlash speculative decoding on the same image (same two changes, plus our DFlash patch, so context only):
-  KV pool 39.71 GiB / 4.42M -> 53.8 GiB / 7.26M tokens, decode 330/365/155 -> 330/364/155, 1M prompt 49.9 -> 50.0 s.
+At 1M per request the KV pool holds ~4-7 concurrent full-length requests, so 1024 slots are not usable at this
+`max_model_len` on this GPU. With DFlash on the same image (plus our DFlash patch, context only): KV pool 4.42M ->
+7.26M tokens, decode and 1M TTFT unchanged.
 
 ## Not measured
 
-- Other GPU sizes (the 160 GiB branch), non-MRoPE models (no `prefill_positions`), `max_model_len` values between
-  128K and 1M, and TTFT/throughput on nightly for the two arms (only boot, KV size and a 1 + 4 image burst).
-- Whether `use_dense_all_token_ids` can be turned on without side effects (it moves `all_token_ids` to GPU).
+- GPUs other than the 96 GB RTX PRO 6000 (tiers are from code above).
+- Suffix decoding (same dense path as `ngram_gpu` per code).
+- Throughput with more than 16 concurrent streams (where 1024 slots could matter at short contexts).
