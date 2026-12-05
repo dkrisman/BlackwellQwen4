@@ -1,0 +1,31 @@
+--- a/python/sglang/srt/models/qwen3_vl.py
++++ b/python/sglang/srt/models/qwen3_vl.py
+@@ -1438,7 +1438,28 @@
+     def _get_visual_feature(
+         self, items: List[MultimodalDataItem], grid_thw: torch.Tensor
+     ) -> torch.Tensor:
++        # ours (qwen4-bench 2026-12-05, sglang-vitchunk): stock runs ONE ViT forward over every uncached item in the
++        # batch; 4 concurrent 4096^2 images (4 x 65K patches) OOM the scheduler at mem 0.91 (~4.9 GB headroom) while
++        # one fits. Split into groups of <= SGLANG_VIT_MAX_PATCHES pre-merge patches (default 65536 = one max image);
++        # an item above the budget still runs alone. Output rows are per item in order, so dim-0 concat is exact.
+         assert grid_thw.dim() == 2, grid_thw.dim()
++        budget = int(__import__("os").environ.get("SGLANG_VIT_MAX_PATCHES", "65536") or 0)
++        if budget > 0 and not self.use_data_parallel and len(items) > 1 and grid_thw.shape[0] == len(items):
++            patches = grid_thw.prod(dim=1).tolist()
++            if sum(patches) > budget:
++                groups, cur, n = [], [], 0
++                for i, p in enumerate(patches):
++                    if cur and n + p > budget:
++                        groups.append(cur); cur, n = [], 0
++                    cur.append(i); n += p
++                groups.append(cur)
++                return torch.cat([self._get_visual_feature_group([items[i] for i in g], grid_thw[g])
++                                  for g in groups], dim=0)
++        return self._get_visual_feature_group(items, grid_thw)
++
++    def _get_visual_feature_group(
++        self, items: List[MultimodalDataItem], grid_thw: torch.Tensor
++    ) -> torch.Tensor:
+         if self.use_data_parallel:
+             return run_dp_sharded_mrope_vision_model(
+                 self.visual,

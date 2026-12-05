@@ -1,0 +1,13 @@
+round 1 img 0: tokens same, max |dlogprob| 0.002369, 'MAPLE 21' vs 'MAPLE 21'
+round 1 img 1: tokens same, max |dlogprob| 0.0002018, 'STONE 22' vs 'STONE 22'
+round 1 img 2: tokens same, max |dlogprob| 0.0122, 'EAGLE 23' vs 'EAGLE 23'
+round 1 img 3: tokens same, max |dlogprob| 0.001421, 'FROST 24' vs 'FROST 24'
+round 2 img 0: tokens same, max |dlogprob| 0.0004687, 'OCEAN 31' vs 'OCEAN 31'
+round 2 img 1: tokens same, max |dlogprob| 0.001565, 'CEDAR 32' vs 'CEDAR 32'
+round 2 img 2: tokens same, max |dlogprob| 0.001626, 'AMBER 33' vs 'AMBER 33'
+round 2 img 3: tokens same, max |dlogprob| 0.0007042, 'LUNAR 34' vs 'LUNAR 34'
+round 3 img 0: tokens same, max |dlogprob| 0, 'APPLE 41' vs 'APPLE 41'
+round 3 img 1: tokens same, max |dlogprob| 0.002582, 'RIVER 42' vs 'RIVER 42'
+round 3 img 2: tokens same, max |dlogprob| 0.01797, 'TIGER 43' vs 'TIGER 43'
+round 3 img 3: tokens same, max |dlogprob| 0.002223, 'CLOUD 44' vs 'CLOUD 44'
+identical token sequences 12/12; max |dlogprob| over chosen tokens 0.01797

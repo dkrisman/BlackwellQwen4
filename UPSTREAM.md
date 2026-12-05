@@ -21,7 +21,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 
 | ours | target | upstream state | action |
 |---|---|---|---|
-| `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | **reproduced on stock, 2 models**: Qwen3.8-27B-FP8 with only `--context-length 262144 --mem-fraction-static 0.91`, ~200K prompt, then 4 distinct 4096x4096 images at once -> OOM, server down; patched passes. Also Qwen4 DFlash config. Default mem fraction (13-16 GB free) passes. Same on release 1.0.0 (crash-path code = main HEAD). No issue; applies to main | **issue + PR**, knob as `EnvInt` in `environ.py` (precedent `SGLANG_MINIMAX_VIT_TOKEN_BLOCK`) |
+| `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | **reproduced on stock, 2 models**: Qwen3.8-27B-FP8 with only `--context-length 262144 --mem-fraction-static 0.91`, ~200K prompt, then 4 distinct 4096x4096 images at once -> OOM, server down; patched passes. Also Qwen4 DFlash config. Default mem fraction (13-16 GB free) passes. Same on release 1.0.0 and on main (`dev` image); failing ViT call = 2 images (logged). Patch for main (`vitchunk-main.patch`) tested on main: fixes it, output = stock within boot-to-boot noise (16/16 tokens). No issue | **issue + PR**, knob as `EnvInt` in `environ.py` (precedent `SGLANG_MINIMAX_VIT_TOKEN_BLOCK`) |
 | vLLM `max_num_seqs` auto 1024 x 1M | vLLM main | **reproduced on nightly f8d3513** (fp8 KV): pinned host 16 + 4 GiB -> 2 GiB at 128, KV +15%; scales with max_model_len (+11.6% at 256K); Gemma 4 (no M-RoPE) +8.7%; `ngram_gpu` puts the 4 GiB on the GPU (KV +23%); throughput unchanged at conc <= 16. No issue | **issue with data**; no PR until a maintainer picks an approach (core default) |
 | `nvfp4` KV on SGLang crashes with `KeyError: 'float4_e2m1fn_x2'` instead of pointing to `fp4_e4m3_block16` | SGLang `qwen4` | reproduced on stock (first request) | small issue (error message only) |
 | SGLang cookbook RTX PRO 6000 DFlash2 cell (892K pool < 1M, stale warning) | sgl cookbook | not fixed | **cookbook PR** via the verified-cell template: fp8+fp8 now, FP4 + draft ring after the FP4 fix lands |
@@ -67,6 +67,7 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
 | vLLM nightly, recipe flags (nvfp4) | refuses to boot on SM120 (PR #72026 pending) |
 | vLLM nightly, fp8 KV, auto max_num_seqs vs 128 | pinned 16 + 32 + 4 vs 2 + 32 GiB; KV 3.74M vs 4.31M; 1 + 4 max images pass |
 | SGLang Qwen3.8-27B-FP8, `--mem-fraction-static 0.91` only, 200K prompt, then 1 + 4 max images | stock: 4-image step OOM (1.05 GiB alloc, 1.03 GiB free), server down; patched: pass. Default mem: pass |
+| SGLang main (`dev` = bba82113), Qwen3.8 + mem 0.91 | stock: OOM in a 2-image ViT call; patched: pass; grouped vs single-call output 16/16 tokens, max logprob diff 0.0165 (noise floor 0.0122) |
 | SGLang Qwen4 MTP cookbook / minimal defaults, same sequence at 1M | pass (13.6 / 14.4 GB free after boot) |
 | SGLang Qwen4 minimal + mem 0.91 | single image OOM after 1M, patched too (3.3 GB free: plain over-allocation) |
 | vLLM nightly bench auto vs 128 | decode, prefill, 1M TTFT, conc 1-16 equal within single-rep spread |

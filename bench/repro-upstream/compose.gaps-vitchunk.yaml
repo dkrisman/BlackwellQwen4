@@ -2,6 +2,6 @@
 services:
   repro-sglang-min:
     environment:
-      SGLANG_VIT_MAX_PATCHES: "65536"
+      SGLANG_VIT_MAX_PATCHES: ${SGL_VIT_MAX_PATCHES:-65536}   # 0 = stock single ViT call (equivalence runs)
     volumes:
       - ${SGL_VITCHUNK_FILE:-./patches/sglang-vitchunk/qwen3_vl.py}:${SGL_QWEN3VL_PATH:-/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py}:ro  # per image: patched copy of that image's qwen3_vl.py

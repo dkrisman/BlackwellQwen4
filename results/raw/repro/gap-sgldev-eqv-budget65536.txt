@@ -1,0 +1,10 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.8 - capped headroom 25.9 = 89.9 GiB -> OK
+boot ok=1 145s gpu 81667 MiB
+[2026-12-05 22:32:37 PID132] max_total_num_tokens=388658, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=29, context_len=262144, available_gpu_mem=16.07 GB
+round 0: 115.79s 'APPLE 11' | 115.79s 'RIVER 12' | 115.79s 'TIGER 13' | 115.79s 'CLOUD 14'
+round 1: 116.38s 'MAPLE 21' | 116.32s 'STONE 22' | 116.49s 'EAGLE 23' | 116.49s 'FROST 24'
+round 2: 116.76s 'OCEAN 31' | 116.65s 'CEDAR 32' | 116.65s 'AMBER 33' | 116.76s 'LUNAR 34'
+round 3: 116.63s 'APPLE 41' | 116.74s 'RIVER 42' | 116.79s 'TIGER 43' | 116.74s 'CLOUD 44'
+     26 #new-seq: 1
+     12 #new-seq: 2
+alive after: yes

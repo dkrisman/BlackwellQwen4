@@ -1,0 +1,21 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.8 - capped headroom 25.9 = 89.8 GiB -> OK
+boot ok=1 145s gpu 81667 MiB
+[2026-12-05 22:15:00 PID130] max_total_num_tokens=388658, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=29, context_len=262144, available_gpu_mem=16.07 GB
+text ~245K tok: ttft 61.51725721359253 prompt 199716: The document "Barriers to collaboration and commercialisation" is a publication by Industry Innovation and Science Australia, released in 2023 under a
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 80448 MiB
+round1 single big.png: (29.284488439559937, 'ZEBRA 42', 16403)
+round1 parallel #0: ttft 77.33667635917664 prompt 16403: APPLE 11
+round1 parallel #1: ttft 48.41716933250427 prompt 16403: RIVER 12
+round1 parallel #2: ttft 106.28715443611145 prompt 16403: TIGER 13
+round1 parallel #3: ttft 116.15620231628418 prompt 16403: CLOUD 14
+round1 wall 116.5s
+round2 single big.png: (9.450838565826416, 'ZEBRA 42', 16403)
+round2 parallel #0: ttft 27.59207773208618 prompt 16403: APPLE 11
+round2 parallel #1: ttft 27.57860517501831 prompt 16403: RIVER 12
+round2 parallel #2: ttft 27.591119050979614 prompt 16403: TIGER 13
+round2 parallel #3: ttft 27.590461015701294 prompt 16403: CLOUD 14
+round2 wall 27.9s
+alive after: yes

@@ -10,9 +10,10 @@ repro), `bench/repro-upstream/gaps.sh` (all arms below); outputs `results/raw/re
   unchanged on main (see Code), so the issue and PR go against **main**, not the `qwen4` branch.
 - Bug template: "The bug persists in the latest version", minimal repro (command + model), and
   `python3 -m sglang.check_env` output ("Issues without this will be closed"). The smallest repro below was rerun on
-  the latest release image (1.0.0), whose crash-path code is byte-identical to main HEAD; its `check_env` output is in
-  `results/raw/repro/gap-sglmain-check_env.txt`.
-- A PR is judged against main HEAD: rebase and retest the patch on a main checkout or a `dev` (main) image, not 1.0.0.
+  the latest release image (1.0.0) and on the `dev` image (main `bba82113`); both reproduce. `check_env` output of
+  the release image: `results/raw/repro/gap-sglmain-check_env.txt`.
+- A PR is judged against main HEAD: `patches/sglang-vitchunk/vitchunk-main.patch` is the diff against main
+  (`python/sglang/srt/models/qwen3_vl.py`, applies to HEAD `291fbfcc` with no offset) and was tested on the `dev` image.
 - Title format for PRs: `[Type] scope: title`. Fork PRs need a maintainer to add `run-ci` / `/approve-ci` per push.
 - New env knobs must be `SGLANG_*` `EnvInt` entries in `python/sglang/srt/environ.py`; per-deployment knobs go in
   server args. Precedent: `SGLANG_MINIMAX_VIT_TOKEN_BLOCK = EnvInt(32768)` (main `environ.py:2702-2703`).
@@ -70,6 +71,9 @@ Reading of the table, from these runs only:
   ordinary over-allocation, not this bug.
 - Default `mem_fraction_static` leaves 13-16 GB here and nothing failed.
 - Speculative decoding is not required (the Qwen3.8 arm has none).
+- The failing ViT call held **2** images (logged, see "Failing call size"): with `chunked_prefill_size=8192` /
+  `max_prefill_tokens=16384` a step reaches at most two 16K-token images, so 4 concurrent requests are enough to get
+  a 2-image call. No call with more than 2 images was seen in any logged run.
 
 ### Smallest repro: Qwen3.8-27B-FP8
 
@@ -93,7 +97,7 @@ Traceback (trimmed to sglang frames): `scheduler.run_batch` -> `tp_worker.forwar
 `visual forward:989` -> `:281`. Then 4 x HTTP 500, connection resets on round 2, container exited.
 
 Patched, same args: round 1 TTFTs 48.3 / 77.2 / 106.1 / 116.0 s (the scheduler admitted them in separate steps),
-round 2 all four 27.4 s (one step, 4 images in groups of one); all answers correct; server alive.
+round 2 all four 27.4 s; all answers correct; server alive.
 
 ### Same repro on the latest release (`lmsysorg/sglang:latest`)
 
@@ -125,6 +129,51 @@ Frames (1.0.0 line numbers): `scheduler.run_batch:5436` -> `tp_worker.forward_ba
 `_batch_encode_per_image_misses:456` -> `qwen3_vl.get_image_feature:1421` -> `_get_visual_feature:1446` ->
 `visual forward:987` -> `:279` -> `:172`.
 
+### On main (`lmsysorg/sglang:dev`)
+
+| | |
+|---|---|
+| image | `lmsysorg/sglang:dev` digest `sha256:489d5d2323ea9aad9f1270f730a9f715050ac4ff4bf2f47ef9c1e0f93811f1ab`, created 2026-12-05, sglang `0.0.0.dev1+gbba821131` = main commit `bba82113` (2026-12-04) |
+| vs main HEAD | `291fbfcc` is 51 commits ahead; `managers/mm_schedule.py` and `models/qwen3_vl.py` identical |
+| patch | `vitchunk-main.patch` applies with no offset; patched file identical to patching main HEAD (`qwen3_vl.main.py`) |
+
+Same args and sequence (`gap-sgldev-*`):
+
+| arm | available_gpu_mem | result |
+|---|---|---|
+| stock, `--context-length 262144 --mem-fraction-static 0.91` | 5.26 GB | `big.png` OK (29.3 s); 4 parallel -> HTTP 500 x4 after 26.3 s; server down (`Tried to allocate 1.05 GiB ... 1.05 GiB is free`) |
+| patched, same | 5.26 GB | pass; round 2 all four 27.6 s, answers correct |
+| stock, default mem | 16.07 GB | pass |
+
+### Failing call size (main, debug copy)
+
+A debug copy of the patched file (`sglang-vitchunk/qwen3_vl.main.debug.py` in the bench, not for upstream) logs
+`items`, per-item patches and groups on every `_get_visual_feature` call. Run at budget 0 (= stock single call) with
+the crashing args (`gap-sgldev-oomsize-mem91`):
+
+```
+23:16:06 ... 23:16:46  vitchunk-debug: items=1 patches=[65536] budget=0     (5 calls, ~10 s apart)
+23:16:56               vitchunk-debug: items=2 patches=[65536, 65536] budget=0
+23:16:57               OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB ... 1.03 GiB is free.
+```
+
+The single-item calls ~10 s apart before it look like the same 16K-token image being re-encoded for each 8K prefill
+chunk (the topic of #44129); that would also explain the ~29 s single-image TTFT. Not verified.
+
+### Output equivalence (main, debug copy, default memory)
+
+`bench/repro-upstream/eqv.py`: per round, 4 fresh deterministic 4096x4096 images sent at once, greedy decoding,
+`max_tokens 16`, `logprobs` + `top_logprobs 5`; 3 image sets, then the same sets again (preprocessing cached); set 0
+is warmup. Three boots of the patched `dev` image, `--context-length 262144`:
+
+| comparison | ViT calls with 2 items | grouped calls | identical token sequences | max abs logprob diff (chosen tokens) |
+|---|---|---|---|---|
+| budget 0 vs budget 0, second boot (noise floor) | 12 / 12 | 0 / 0 | 16 / 16 | 0.0122 |
+| budget 0 vs budget 65536 | 12 / 12 | 0 / 12 (`groups=[[0], [1]]`) | 16 / 16 | 0.0165 |
+
+So grouped output matches the single call within boot-to-boot noise. Per-image answers were all correct in all
+three boots. (An earlier run without the debug copy gave the same 12/12 token match, max diff 0.018.)
+
 ### First repro: Qwen4 DFlash config
 
 Server args that matter (from the `server_args=` log line): `kv_cache_dtype='fp4_e4m3_block16'`,
@@ -135,7 +184,7 @@ Server args that matter (from the `server_args=` log line): `kv_cache_dtype='fp4
 `attention_backend='flashinfer'`; env `SGLANG_ENABLE_DFLASH_DRAFT_KV_RING=1`. Boot: `max_total_num_tokens=6694144`.
 
 1M prompt TTFT 56.5 s, then `sglang::scheduler` 93,016 MiB. Round 1 passes (4 parallel TTFT 7.5 / 10.8 / 14.1 /
-14.3 s, separate steps). Round 2: `big.png` OK (3.29 s); the 4 parallel requests (one step) fail after 8.8 s:
+14.3 s, separate steps). Round 2: `big.png` OK (3.29 s); the 4 parallel requests fail after 8.8 s:
 
 ```
 torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.27 GiB. GPU 0 has a total capacity of 94.96 GiB of
@@ -149,8 +198,8 @@ ending in `layers/attention/vision.py:1482` -> `linear.py:621` -> `unquant.py:11
 called`. An earlier run of the same config (2026-12-05 05:11, after a text bench up to 1M) failed the same way on
 its first 4-image burst (`Tried to allocate 538.00 MiB ... 448.38 MiB is free`).
 
-Whether the 4 requests land in one step depends on timing: in both models round 1 was spread over separate steps
-and round 2 arrived as one, so the failing round differs between runs.
+Which round fails depends on timing (how image preprocessing finishes relative to scheduler steps): round 1 on
+Qwen3.8, round 2 on the Qwen4 DFlash config. ViT call sizes were not logged on the Qwen4 runs.
 
 ## Code (unchanged on main per the 2026-12-05 research)
 
@@ -158,7 +207,7 @@ and round 2 arrived as one, so the failing round differs between runs.
   ViT call for all unique cache misses" -> `data_embedding_func(miss_items)` over every uncached item in the batch.
   Introduced by #24013 ("[VLM] Batch cross-request ViT encoding", merged 2026-04-29).
 - `models/qwen3_vl.py`, `_get_visual_feature` (main 1438-1461): one `self.visual(pixel_values, grid_thw=grid_thw)` over
-  the concatenation. Activation memory scales with the total patch count (4 x 65,536 here).
+  the concatenation. Activation memory scales with the total patch count (2 x 65,536 in the logged failing call).
 - `Qwen3_5ForConditionalGeneration` (`qwen3_5.py:2400`), `Qwen3_5MoeForConditionalGeneration` (`:2618`) and
   `Qwen4ExpForConditionalGeneration` (branch `qwen4_exp.py:2569`) all subclass `Qwen3VLForConditionalGeneration`.
 
@@ -172,7 +221,8 @@ identical in order and shape). An item above the budget still runs alone.
 
 Throughput: 4 concurrent 4096x4096 images on the Qwen4 DFlash config, 14.0 s wall patched vs 14.0 s stock (stock
 measured at a reduced 4M KV pool, where it did not OOM). Qwen3.8 round 2 TTFT: 27.4 s patched (mem 0.91) vs 27.7 s stock (default
-memory), both one step. No measurable cost on this GPU.
+memory). On main at default memory: 27.7-27.9 s per repeat round with budget 65536 vs 27.8-28.3 s with budget 0 (two boots)
+(run-to-run spread similar). No measurable cost on this GPU.
 
 Open questions a maintainer will likely raise:
 - Model-local (qwen3_vl family) vs generic in `_batch_encode_per_image_misses` (all models).
@@ -184,5 +234,6 @@ Open questions a maintainer will likely raise:
 
 ## Not measured
 
-- A main-HEAD build (`dev` tag or source); only the release image, whose crash-path code matches main.
+- ViT calls with more than 2 images (needs a larger `chunked_prefill_size`/`max_prefill_tokens` or smaller images).
+- A unit test for grouped == ungrouped at the module level (the end-to-end check above is the only evidence).
 - Other GPUs and smaller images (we used only 4096x4096); the default-memory headroom on smaller cards.

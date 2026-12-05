@@ -1,0 +1,13 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.7 - capped headroom 25.9 = 89.8 GiB -> OK
+boot ok=1 145s gpu 81667 MiB
+[2026-12-05 23:04:15 PID130] max_total_num_tokens=388658, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=29, context_len=262144, available_gpu_mem=16.07 GB
+round 0 (images 0): 116.17s 'APPLE 11' | 116.17s 'RIVER 12' | 116.17s 'TIGER 13' | 116.17s 'CLOUD 14'
+round 1 (images 1): 116.72s 'MAPLE 21' | 116.66s 'STONE 22' | 116.83s 'EAGLE 23' | 116.83s 'FROST 24'
+round 2 (images 2): 117.09s 'OCEAN 31' | 116.97s 'CEDAR 32' | 116.97s 'AMBER 33' | 117.09s 'LUNAR 34'
+round 3 (images 0): 27.71s 'APPLE 11' | 27.82s 'RIVER 12' | 27.88s 'TIGER 13' | 27.82s 'CLOUD 14'
+round 4 (images 1): 27.76s 'MAPLE 21' | 27.7s 'STONE 22' | 27.87s 'EAGLE 23' | 27.87s 'FROST 24'
+round 5 (images 2): 27.89s 'OCEAN 31' | 27.78s 'CEDAR 32' | 27.78s 'AMBER 33' | 27.89s 'LUNAR 34'
+     12 vitchunk-debug: groups=[[0], [1]]
+     22 vitchunk-debug: items=1
+     12 vitchunk-debug: items=2
+alive after: yes

@@ -76,3 +76,17 @@ SGL_ARGS="--context-length 262144 --mem-fraction-static 0.91" arm sglmain-qwen38
 SGL_ARGS="--context-length 262144 --mem-fraction-static 0.91" arm sglmain-qwen38-mem91-patched "$GCP" sglang-min repro-sglang-min 15187 "seq 245"
 SGL_ARGS="--context-length 262144" arm sglmain-qwen38-stock "$GC" sglang-min repro-sglang-min 15187 "seq 245"
 docker run --rm --gpus all --entrypoint python3 "$SGL_REPRO_IMAGE" -m sglang.check_env | sed 's/\x1b\[[0-9;]*m//g' > "$D/gap-sglmain-check_env.txt"
+
+# Same on main (dev image) + output equivalence of the grouped path (eqv.py; budget 0 = stock single ViT call)
+export SGL_REPRO_IMAGE=lmsysorg/sglang:dev SGL_VITCHUNK_FILE=./patches/sglang-vitchunk/qwen3_vl.main.py REPRO_MODEL=$Q38
+SGL_ARGS="--context-length 262144 --mem-fraction-static 0.91" arm sgldev-qwen38-mem91-stock "$GC" sglang-min repro-sglang-min 15187 "seq 245"
+SGL_ARGS="--context-length 262144 --mem-fraction-static 0.91" arm sgldev-qwen38-mem91-patched "$GCP" sglang-min repro-sglang-min 15187 "seq 245"
+SGL_ARGS="--context-length 262144" arm sgldev-qwen38-stock "$GC" sglang-min repro-sglang-min 15187 "seq 245"
+for B in 0 0 65536; do T=sgldev-eqv-budget$B; [ -f "$D/gap-$T.json" ] && T=$T-rep
+  SGL_VIT_MAX_PATCHES=$B SGL_ARGS="--context-length 262144" docker compose $GCP --profile sglang-min up -d repro-sglang-min
+  until curl -sf -m 30 127.0.0.1:15187/v1/models >/dev/null; do sleep 5; done; sleep 30
+  python3 bench/repro-upstream/eqv.py http://127.0.0.1:15187/v1 "$D/gap-$T.json" 3
+  docker compose $GCP --profile sglang-min rm -fs repro-sglang-min
+done
+python3 bench/repro-upstream/eqv.py --compare "$D/gap-sgldev-eqv-budget0.json" "$D/gap-sgldev-eqv-budget0-rep.json"
+python3 bench/repro-upstream/eqv.py --compare "$D/gap-sgldev-eqv-budget0.json" "$D/gap-sgldev-eqv-budget65536.json"

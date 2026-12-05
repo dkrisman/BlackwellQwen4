@@ -1,0 +1,37 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+boot ok=1 145s gpu 92761 MiB
+[2026-12-05 23:14:51 PID130] max_total_num_tokens=481321, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=36, context_len=262144, available_gpu_mem=5.23 GB
+text ~245K tok: ttft 61.76009130477905 prompt 199716: The first paragraph of the provided text states that the paper investigates methods for black-box attacks on large language models (LLMs) that have a three-tier
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 91548 MiB
+round1 single big.png: (29.37528681755066, 'ZEBRA 42', 16403)
+round1 parallel #0: ttft None prompt None: HTTP 500: Internal Server Error
+round1 parallel #1: ttft None prompt None: HTTP 500: Internal Server Error
+round1 parallel #2: ttft None prompt None: HTTP 500: Internal Server Error
+round1 parallel #3: ttft None prompt None: HTTP 500: Internal Server Error
+round1 wall 26.3s
+round2 single big.png: (None, "ERR ConnectionResetError(104, 'Connection reset by peer')", None)
+round2 parallel #0: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round2 parallel #1: ttft None prompt None: ERR URLError(ConnectionResetError(104, 'Connection reset by peer'))
+round2 parallel #2: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+round2 parallel #3: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+round2 wall 0.0s
+alive after: NO
+105:[2026-12-05 23:16:57 PID130] OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of which 1.03 GiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 91.75 GiB memory in use. Of the allocated memor
+112:[2026-12-05 23:16:57 PID130] Scheduler hit an exception: Traceback (most recent call last):
+224:torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of which 1.03 GiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 91.75 GiB memory in use. Of the allocated memory 89.51 GiB is allocate
+230:[2026-12-05 23:17:02] ERROR:    Traceback (most recent call last):
+252:Traceback (most recent call last):
+266:Traceback (most recent call last):
+276:Traceback (most recent call last):
+288:Traceback (most recent call last):
+89:[2026-12-05 23:16:06 PID130] vitchunk-debug: items=1 patches=[65536] budget=0
+90:[2026-12-05 23:16:16 PID130] vitchunk-debug: items=1 patches=[65536] budget=0
+92:[2026-12-05 23:16:26 PID130] vitchunk-debug: items=1 patches=[65536] budget=0
+97:[2026-12-05 23:16:36 PID130] vitchunk-debug: items=1 patches=[65536] budget=0
+98:[2026-12-05 23:16:46 PID130] vitchunk-debug: items=1 patches=[65536] budget=0
+100:[2026-12-05 23:16:56 PID130] vitchunk-debug: items=2 patches=[65536, 65536] budget=0
+105:[2026-12-05 23:16:57 PID130] OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of which 1.03 GiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 91.75 G
+224:torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of which 1.03 GiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 91.75 GiB memory in use. Of th
