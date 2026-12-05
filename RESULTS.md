@@ -119,9 +119,9 @@ Ergonomics (what each needed beyond the published recipe):
   SGLang uses FP4 target KV only when draft KV is FP4 too, and FP4 draft KV fails graph capture); 0.89 OOMs at boot. 1M
   needs `SGL_DFLASH_KV=fp8_e4m3 SGL_DFLASH_DRAFT_KV=fp8_e4m3` (the default stays card BF16).
 - TokenSpeed MTP: source build for SM120 + 4 fixes: MoE `triton` (no trtllm-gen cubins on SM120, cutlass fp8 MoE has
-  no kernel), `TRITON_USE_SLP_VECTORIZER=0` (recipe 1 aborts LLVM: "Cannot select v2i16"), `cap_add: SYS_NICE` (pinned
+  no kernel), `TRITON_USE_SLP_VECTORIZER=0` (with it on, LLVM aborts "Cannot select v2i16" compiling the attention prologue kernel `_gqa_prologue_kernel` on SM120), `cap_add: SYS_NICE` (pinned
   L2 host pages call get/set_mempolicy, blocked by default seccomp), parsers `qwen3_thinking` + `qwen_coder` (recipe sets
-  none, smg has no qwen4 table). Gateway answers /health before the engine loads (run.sh probes a real completion).
+  none, smg has no qwen4 table). The gateway's /health is liveness only and answers before the engine loads; `/readiness` is the ready probe (run.sh probes a real completion).
   Slowest prefill (1M in 93 s).
 - TokenSpeed DFlash2: + tap-capture patch (`tokenspeed-dflash/`), `--drafter-attention-backend triton` (FlashInfer XQA
   max page 128, Qwen4 uses 256), `--gpu-memory-utilization 0.75` (0.95 OOMs in the post-probe arena rebuild, 0.85 in
@@ -395,8 +395,9 @@ video 25.2M px total. Harmless boot warning: `Qwen4VLProcessor` lacks `_get_num_
 Bug at the defaults: video decode + resize run on GPU (NVDEC) in the tokenizer process, outside the mem fraction. A 120 s
 720p clip took 4.1 GB there, then OOMed; the next image encode OOMed the scheduler and the container exited.
 Fix (default): `patches/sglang-mmcpu/` patch = `SGLANG_VIDEO_PREPROCESSING_DEVICE` env on the processor mixin, compose sets
-`cpu` (`SGL_VIDEO_DEVICE=` restores GPU). Qwen4MoE is not on the token-space processor's list, so its
-`mm_process_config` device key does not apply.
+`cpu` (`SGL_VIDEO_DEVICE=` restores GPU). The token-space processor's `mm_process_config` device key does cover Qwen4 (its arch maps to a registered one), but
+only with `--enable-token-space-processor` (not tested here). Upstream open PR sgl-project/sglang#54679 adds
+`--mm-preprocessing-device cpu`, which would replace this patch.
 
 Tests (`mm_media.py OUT` makes the media; `mm_test.py`, `mm_seq.py`, `mm_stress.py BASE_URL OUT`), cap2048 @ 0.91:
 
