@@ -78,7 +78,8 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
 1. Issues: SGLang ViT OOM (with the repro sequence), vLLM `max_num_seqs` at 1M (with the numbers above).
    Facts packets: [sglang-vit-batch-oom](docs/upstream/packets/sglang-vit-batch-oom.md),
    [vllm-max-num-seqs-1m](docs/upstream/packets/vllm-max-num-seqs-1m.md).
-2. Small PR once the SGLang issue is acknowledged: ViT patch budget as an `environ.py` `EnvInt`.
+2. SGLang ViT PR once the issue is acknowledged: patch (`environ.py` `EnvInt` + `qwen3_vl.py`) and CPU unit test
+   ready in `patches/sglang-vitchunk/` (`vitchunk-main.patch`, `vitchunk-test.patch`).
 3. Small issue: SGLang `nvfp4` error message.
 4. Docs: TokenSpeed parsers, SGLang cookbook DFlash2 cell. vLLM recipe verification waits for #72026.
 5. Data comments on the PRs that already cover our fixes (vLLM #66787, #59848, #72026; SGLang #54679).

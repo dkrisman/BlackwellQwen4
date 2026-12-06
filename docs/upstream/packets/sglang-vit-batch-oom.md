@@ -10,8 +10,10 @@ repro), `bench/repro-upstream/gaps.sh` (all arms below); outputs `results/raw/re
   unchanged on main (see Code), so the issue and PR go against **main**, not the `qwen4` branch.
 - Bug template: "The bug persists in the latest version", minimal repro (command + model), and
   `python3 -m sglang.check_env` output ("Issues without this will be closed"). The smallest repro below was rerun on
-  the latest release image (1.0.0) and on the `dev` image (main `bba82113`); both reproduce. `check_env` output of
-  the release image: `results/raw/repro/gap-sglmain-check_env.txt`.
+  the latest release image (1.0.0) and on the `dev` image (main `bba82113`); both reproduce. `check_env` output:
+  `results/raw/repro/gap-sgldev-check_env.txt` (dev image: sglang `0.0.0.dev1+gbba821131`, PyTorch 2.14.1+cu130,
+  sglang-kernel 0.4.11, flashinfer 0.7.5.post1, driver 580.196.11, CUDA 13.0) and
+  `results/raw/repro/gap-sglmain-check_env.txt` (release image).
 - A PR is judged against main HEAD: `patches/sglang-vitchunk/vitchunk-main.patch` is the diff against main HEAD
   `291fbfcc` (`python/sglang/srt/environ.py` + `python/sglang/srt/models/qwen3_vl.py`) and was tested on the `dev`
   image; `vitchunk-test.patch` adds the unit test. Both follow SGLang's `.agents/skills/env-var-conventions`: the knob
