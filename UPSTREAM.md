@@ -26,7 +26,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 | `nvfp4` KV on SGLang crashes with `KeyError: 'float4_e2m1fn_x2'` instead of pointing to `fp4_e4m3_block16` | SGLang `qwen4` | reproduced on stock 2026-12-06 **at boot, no spec decoding needed** (decode graph capture); `fp4_mx_block16` gets a misleading attention-backend assert; 8-line ValueError gate in `patches/sglang-qsa-kv4-gate/` verified on the image | **filed #55739 (2026-12-06)**; PR on `qwen4` if asked |
 | SGLang cookbook RTX PRO 6000 DFlash2 cell (892K pool < 1M, stale warning) | sgl cookbook | not fixed | **verified-cell submission prepared** (`docs/upstream/cookbook/`, prefilled URL): FP4 target + draft ring (fa4), run18 on stock: pool 893K -> 3.72M, 1M + needle OK |
 | ~~`sglang-fp4kv`~~ (FP4 compaction byte view) | - | **not a bug**: stock `fp4_e4m3_block16` passes to 1M + needle; the kernel gets raw uint8, so the patch was a no-op | dropped |
-| TokenSpeed Qwen4 recipe names no parsers | TokenSpeed docs | not fixed | **docs PR prepared**: branch `docs/qwen4-parsers` in the local tokenspeed clone (signed off, pre-commit clean), text in `docs/upstream/prs/tokenspeed-qwen4-parsers.*`; host-pool knobs left out (SM120-only numbers) |
+| TokenSpeed Qwen4 recipe names no parsers | TokenSpeed docs | not fixed | **opened lightseekorg/tokenspeed#4276 (2026-12-06)** from fork branch `docs/qwen4-parsers`; DCO + language checks pass; stale bot closes after 14+3 days idle |
 | vLLM one max image OOMs the engine (extensible KV cap) | vLLM main | **not reproduced on nightly** (fp8 KV, auto util: 1 and 4 max images pass); NVFP4 cannot run on SM120 on main yet | recheck after #72026 lands |
 | vLLM main refuses NVFP4 KV on SM120 (`QSA NVFP4 is not supported on DeviceCapability(major=12, minor=0)`): the recipe's rtx_pro_6000 config only boots on the `:qwen4` image (it ships extra SM12x kernels) | vLLM main | **open PR #72026** "Support Qwen4's NVFP4 KV cache on SM120" | data comment posted 2026-12-06 (issuecomment-7452719402; offered a branch test once FlashInfer #10402 ships); also blocks the recipe-verification PR until it lands |
 | vLLM recipe: mark rtx_pro_6000 verified | vllm `recipes/models/Qwen/Qwen4-35B-A3B.yaml` | listed "supported" | recipe PR after a run of the exact generated command (our runs added flags) |
@@ -84,7 +84,7 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
    ready in `patches/sglang-vitchunk/` (`vitchunk-main.patch`, `vitchunk-test.patch`).
 3. Small issue: SGLang `nvfp4` on QSA (**filed sgl-project/sglang#55739**; `docs/upstream/issues/sglang-qsa-nvfp4-kv.{title.txt,body.md}`; gate patch
    `patches/sglang-qsa-kv4-gate/qsa-kv4-gate.patch` against `qwen4` @ b69214f3; raw `results/raw/repro/gap-sglq4-*`).
-4. Docs: TokenSpeed parsers PR and SGLang cookbook verified-cell submission prepared (2026-12-06). vLLM recipe verification
+4. Docs: TokenSpeed parsers PR **opened #4276**; SGLang cookbook verified-cell submission prepared (2026-12-06). vLLM recipe verification
    waits for #72026.
 5. Data comments: **all four posted 2026-12-06** (vLLM #66787, #59848, #72026; SGLang #54679); drafts in `docs/upstream/comments/`.
    #72026: offered to run the rebased branch on this card once FlashInfer #10402 is released.
