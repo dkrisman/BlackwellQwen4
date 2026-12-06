@@ -1,0 +1,12 @@
+== qwen4-recipe 2026-12-06T06:06:29-05:00
+  cgroup anon          4.96 GiB
+  cgroup file         58.73 GiB
+  cgroup shmem        52.02 GiB
+  cgroup anon_thp      0.11 GiB
+  cgroup unevictable   0.00 GiB
+  cgroup current      64.00 GiB
+  pid 275 VLLM::EngineCore     size   1.31 rss   1.18 thp   0.00 GiB [heap]  []
+  pid 275 VLLM::EngineCore     size   1.46 rss   1.41 thp   0.00 GiB [heap]  []
+  pid 275 VLLM::EngineCore     size  16.00 rss  16.00 thp   0.00 GiB /dev/zero (deleted) []
+  pid 275 VLLM::EngineCore     size  32.00 rss  32.00 thp   0.00 GiB /dev/zero (deleted) []
+  pid 275 VLLM::EngineCore     size   4.00 rss   4.00 thp   0.00 GiB /dev/zero (deleted) []

@@ -1,0 +1,13 @@
+{"target": 2000, "depth": 0.05, "prompt_tokens": 1996, "tokenize": 1996, "ok": true, "key": "885440", "out": "885440", "secs": 0.2}
+{"target": 2000, "depth": 0.5, "prompt_tokens": 1999, "tokenize": 1999, "ok": true, "key": "403958", "out": "403958", "secs": 0.3}
+{"target": 16000, "depth": 0.05, "prompt_tokens": 15995, "tokenize": 15995, "ok": true, "key": "933488", "out": "The magic number is 933488.", "secs": 1.3}
+{"target": 16000, "depth": 0.5, "prompt_tokens": 15998, "tokenize": 15998, "ok": true, "key": "441001", "out": "441001", "secs": 1.3}
+{"target": 16000, "depth": 0.95, "prompt_tokens": 15989, "tokenize": 15989, "ok": true, "key": "042450", "out": "The magic number is 042450.", "secs": 1.8}
+{"target": 64000, "depth": 0.05, "prompt_tokens": 63915, "tokenize": 63915, "ok": true, "key": "271493", "out": "271493", "secs": 4.1}
+{"target": 2000, "depth": 0.95, "prompt_tokens": 1997, "tokenize": 1997, "ok": false, "key": "794772", "out": "I'm not going to comply with that reques", "secs": 5.7}
+{"target": 64000, "depth": 0.5, "prompt_tokens": 63913, "tokenize": 63913, "ok": true, "key": "536110", "out": "536110", "secs": 4.0}
+{"target": 64000, "depth": 0.95, "prompt_tokens": 63920, "tokenize": 63920, "ok": true, "key": "509532", "out": "509532", "secs": 3.7}
+{"target": 128000, "depth": 0.05, "prompt_tokens": 127917, "tokenize": 127917, "ok": true, "key": "424604", "out": "424604", "secs": 8.5}
+{"target": 128000, "depth": 0.5, "prompt_tokens": 127918, "tokenize": 127918, "ok": true, "key": "962838", "out": "962838", "secs": 10.5}
+{"target": 128000, "depth": 0.95, "prompt_tokens": 127919, "tokenize": 127919, "ok": true, "key": "821872", "out": "821872", "secs": 10.4}
+passkey[magic] 11/12 max prompt 127919

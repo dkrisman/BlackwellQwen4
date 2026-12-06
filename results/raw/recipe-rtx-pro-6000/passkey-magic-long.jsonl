@@ -1,0 +1,10 @@
+{"target": 575000, "depth": 0.05, "prompt_tokens": 574014, "tokenize": 574014, "ok": true, "key": "885440", "out": "885440", "secs": 26.5}
+{"target": 575000, "depth": 0.5, "prompt_tokens": 574012, "tokenize": 574012, "ok": true, "key": "403958", "out": "403958", "secs": 50.4}
+{"target": 575000, "depth": 0.95, "prompt_tokens": 574011, "tokenize": 574011, "ok": true, "key": "794772", "out": "794772", "secs": 72.2}
+{"target": 995000, "depth": 0.05, "prompt_tokens": 996458, "tokenize": 992489, "ok": true, "key": "933488", "out": "933488", "secs": 95.4}
+{"target": 995000, "depth": 0.5, "prompt_tokens": 996455, "tokenize": 992491, "ok": true, "key": "441001", "out": "441001", "secs": 113.5}
+{"target": 995000, "depth": 0.95, "prompt_tokens": 996456, "tokenize": 992489, "ok": true, "key": "042450", "out": "042450", "secs": 123.3}
+{"target": 1038000, "depth": 0.05, "prompt_tokens": 1037849, "tokenize": 1037849, "ok": true, "key": "271493", "out": "271493", "secs": 127.3}
+{"target": 1038000, "depth": 0.5, "prompt_tokens": 1037849, "tokenize": 1037849, "ok": true, "key": "536110", "out": "536110", "secs": 119.5}
+{"target": 1038000, "depth": 0.95, "prompt_tokens": 1037851, "tokenize": 1037851, "ok": true, "key": "509532", "out": "509532", "secs": 116.5}
+passkey[magic] 9/9 max prompt 1037851

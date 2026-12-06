@@ -1,0 +1,1 @@
+[Recipe] Qwen4-35B-A3B: verify RTX PRO 6000

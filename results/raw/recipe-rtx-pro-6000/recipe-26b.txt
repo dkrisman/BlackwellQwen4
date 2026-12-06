@@ -1,0 +1,7 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.5 - capped headroom 25.9 = 89.6 GiB -> OK
+boot ok=1 162s (warm cache)
+(EngineCore pid=135) INFO 12-06 11:48:18 [kv_cache_planning.py:1223] Auto-fit max_model_len: using max_model_len=1048576, which fits in the KV cache memory left after CUDA graph capture and warmup (42.41 GiB GPU).
+(EngineCore pid=135) INFO 12-06 11:48:18 [kv_cache_utils.py:1218] GPU KV cache size: 6,323,782 tokens, Maximum concurrency for 1,048,576 tokens per request: 6.03x
+passkey[magic] 11/12 max prompt 127919
+passkey[magic] 9/9 max prompt 1037851
+run26b done 2026-12-06T06:54:08-05:00

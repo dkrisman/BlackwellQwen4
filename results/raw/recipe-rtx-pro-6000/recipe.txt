@@ -1,0 +1,61 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.4 - capped headroom 25.9 = 89.5 GiB -> OK
+boot ok=1 177s gpu 90265 MiB
+{"object":"list","data":[{"id":"/model","object":"model","created":1796555189,"owned_by":"vllm-frontend-rs","root":"/model","parent":null,"max_model_len":1048576}]}
+(MainProcess pid=1) INFO 12-06 11:03:38 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'model': '/model', 'trust_remote_code': True, 'max_model_len': -1, 'reasoning_parser': 'qwen4', 'kv_cache_dtype': 'nvfp4', 'enable_prefix_caching': True, 'enable_flashinfer_autotune': False, 'speculative_config': {'me
+(MainProcess pid=1) INFO 12-06 11:03:53 [utils.py:464] Launching Rust frontend: /usr/local/lib/python3.14/dist-packages/vllm/vllm-rs frontend --listen-fd 15 --input-listener-fd 16 --output-listener-fd 17 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {"attention_config": {"backend": null, "backend_per_kind": {}, "disable_flashinfer_q_quantization": false, "flash_attn_ma
+(EngineCore pid=275) INFO 12-06 11:05:41 [gpu_worker.py:862] Available KV cache memory: 50.72 GiB
+(EngineCore pid=275) INFO 12-06 11:05:41 [kv_cache_planning.py:1231] Auto-fit max_model_len: full model context length 1048576 fits in available KV cache memory (50.71 GiB GPU); the final length is set after CUDA graph capture and warmup
+(EngineCore pid=275) INFO 12-06 11:06:25 [gpu_worker.py:1233] Free memory on device (92.67/94.96 GiB) on startup. Desired GPU memory utilization is (1.0, 94.96 GiB). Actual usage is 40.06 GiB for consumed memory (weights + non-torch), 4.18 GiB for peak activation, and 2.73 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=51370962944` (47.84 GiB) to fit into r
+(EngineCore pid=275) INFO 12-06 11:06:26 [extensible_kv_cache.py:700] Memory after warmup: 49.7 GiB free, 0.03 GiB committed to the KV cache, 4.18 GiB kept for transient activations (4.18 GiB allocated at peak, 1.68 GiB of torch reservation growth); 3129 KV cache blocks (42.41 GiB) fit within the requested 94.96 GiB. Torch may reserve up to 48.78 GiB.
+(EngineCore pid=275) INFO 12-06 11:06:26 [kv_cache_planning.py:1223] Auto-fit max_model_len: using max_model_len=1048576, which fits in the KV cache memory left after CUDA graph capture and warmup (42.4 GiB GPU).
+(EngineCore pid=275) INFO 12-06 11:06:26 [kv_cache_utils.py:1218] GPU KV cache size: 6,321,761 tokens, Maximum concurrency for 1,048,576 tokens per request: 6.03x
+recipe func reasoning_split: OK
+recipe func thinking_off: OK
+recipe func tool_nonstream: OK
+recipe func tool_stream: OK
+recipe decode story think=False#0: ttft 0.03s decode 163.8 t/s (888 tok)
+recipe decode story think=False#1: ttft 0.03s decode 171.2 t/s (900 tok)
+recipe decode code think=False#0: ttft 0.03s decode 251.6 t/s (1024 tok)
+recipe decode code think=False#1: ttft 0.03s decode 245.5 t/s (1024 tok)
+recipe decode math think=False#0: ttft 0.02s decode 259.0 t/s (733 tok)
+recipe decode math think=False#1: ttft 0.03s decode 256.8 t/s (933 tok)
+recipe decode story think=True#0: ttft 0.03s decode 167.5 t/s (1024 tok)
+recipe decode story think=True#1: ttft 0.03s decode 179.9 t/s (1024 tok)
+recipe decode code think=True#0: ttft 0.02s decode 199.6 t/s (1024 tok)
+recipe decode code think=True#1: ttft 0.02s decode 196.4 t/s (1024 tok)
+recipe decode math think=True#0: ttft 0.03s decode 243.4 t/s (1024 tok)
+recipe decode math think=True#1: ttft 0.04s decode 245.8 t/s (1024 tok)
+img round1 single big.png: (3.5809757709503174, 'The large text is "ZEBRA 42".', 16414)
+img round1 parallel #0: ttft 6.41616415977478 prompt 16414: APPLE 11
+img round1 parallel #1: ttft 9.662294149398804 prompt 16414: RIVER 12
+img round1 parallel #2: ttft 12.949229001998901 prompt 16414: The large text is **TIGER 13**
+img round1 parallel #3: ttft 13.530888080596924 prompt 16414: Cloud 14
+img round1 wall 13.6s
+img round2 single big.png: (2.930443048477173, 'ZEBRA 42', 16414)
+img round2 parallel #0: ttft 11.223459959030151 prompt 16414: APPLE 11
+img round2 parallel #1: ttft 8.502866506576538 prompt 16414: RIVER 12
+img round2 parallel #2: ttft 5.768944025039673 prompt 16414: TIGER 13
+img round2 parallel #3: ttft 11.281408309936523 prompt 16414: 'Cloud 14'
+img round2 wall 11.3s
+Running GSM8K evaluation: 1319 questions, 5-shot
+
+Results:
+Accuracy: 0.958
+Invalid responses: 0.000
+Total latency: 64.221 s
+Questions per second: 20.538
+Total output tokens: 158641
+Output tokens per second: 2470.229
+Results saved to /out/gsm8k.json
+passkey 10/12 max prompt 127919
+passkey 7/9 max prompt 1037850
+bench isl1024 c1: Output token throughput (tok/s):         235.75    
+bench isl1024 c16: Output token throughput (tok/s):         1119.82   
+bench isl1024 c64: Output token throughput (tok/s):         2175.46   
+bench isl1024 c256: Output token throughput (tok/s):         3005.04   
+bench isl8192 c1: Output token throughput (tok/s):         208.05    
+bench isl8192 c16: Output token throughput (tok/s):         1135.79   
+bench isl8192 c64: Output token throughput (tok/s):         1641.16   
+bench isl8192 c256: Output token throughput (tok/s):         1630.56   
+engine healthy after: yes
+run26 done 2026-12-06T06:45:41-05:00
