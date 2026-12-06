@@ -1279,3 +1279,21 @@ def test_default_max_num_seqs_bounded_by_max_model_len(
     if expected is None:
         expected = EngineArgs.get_batch_defaults(1)[1][context]
     assert config.scheduler_config.max_num_seqs == expected
+
+
+def test_llm_default_max_num_seqs_bounded_at_long_max_model_len(vllm_runner):
+    """The bound applies to engines built through `LLM` (LLM_CLASS defaults of
+    256 or 1024), and the engine serves with it at 1M max_model_len."""
+    max_model_len = 2**20
+    with vllm_runner(
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        max_model_len=max_model_len,
+        hf_overrides={"max_position_embeddings": max_model_len},
+        load_format="dummy",
+        kv_cache_dtype="fp8",
+        enable_chunked_prefill=True,
+        enforce_eager=True,
+    ) as llm:
+        config = llm.llm.llm_engine.vllm_config
+        assert config.scheduler_config.max_num_seqs == 128
+        assert len(llm.generate_greedy(["Hello"], max_tokens=1)) == 1

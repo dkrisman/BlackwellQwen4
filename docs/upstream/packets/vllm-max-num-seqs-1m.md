@@ -211,8 +211,8 @@ table (#59848). Auto and 128 columns: earlier runs on the same image and args (s
 
 ### Unit test
 
-`vllm-max-num-seqs-test.patch`: one parametrized test in the existing `tests/engine/test_arg_utils.py`, next to the
-other batch-defaults test, through the real `EngineArgs(...).create_engine_config(UsageContext.OPENAI_API_SERVER)`
+`vllm-max-num-seqs-test.patch`: two tests in the existing `tests/engine/test_arg_utils.py`, next to the other
+batch-defaults test. Config level (parametrized), through the real `EngineArgs(...).create_engine_config(UsageContext.OPENAI_API_SERVER)`
 (`facebook/opt-125m`, config only, `hf_overrides` raises `max_position_embeddings`). CI: the Engine Core step
 (`.buildkite/test_areas/engine.yaml`, `pytest tests/engine`, deps include `vllm/engine/`, H200 MIG 18 GB = small tier).
 
@@ -222,17 +222,30 @@ other batch-defaults test, through the real `EngineArgs(...).create_engine_confi
 | 2**21, 512 | 512 | explicit value untouched |
 | 2048, unset | tier default from `get_batch_defaults` | bound does not replace short-context defaults |
 
+Engine level, `test_llm_default_max_num_seqs_bounded_at_long_max_model_len` (tests/AGENTS.md asks for an `LLM` or
+`RemoteOpenAIServer` regression test for user-visible behavior): `vllm_runner` with `Qwen/Qwen2.5-0.5B-Instruct`
+(in `tests/models/registry.py`), `load_format="dummy"` (weights not involved), `max_model_len` 2**20 with
+`hf_overrides` for `max_position_embeddings`, fp8 KV (about 6 GiB for one 1M request), chunked prefill on (the runner
+defaults it off, which would profile a 1M-token batch), eager. Asserts the engine's
+`scheduler_config.max_num_seqs == 128` and that one greedy request completes. It covers the `LLM` entry point
+(`UsageContext.LLM_CLASS`, defaults 256/1024); the config-level cases use the API-server context.
+
 Run in the nightly image (`test/run-test.sh`, `test/mutations.sh`):
 
 - Stock: case 1 fails, `assert 1024 == 64` (this GPU is on the 1024 tier); cases 2 and 3 pass.
-- Patched: 3/3. Whole file: stock 123 passed + case 1 failed; patched 124 passed. Both: 1 error in
-  `test_ir_op_priority_deprecation_warning` (needs the `caplog_vllm` fixture from `tests/conftest.py`, not mounted).
+- Engine level (`test/run-llm-test.sh`, main `tests/` tree mounted for `conftest.py`, `tblib` pip-installed in the
+  container): stock fails `assert 1024 == 128`; patched passes; about 30 s for all four tests. With
+  `gpu_memory_utilization=0.19` (about 18 GB, the CI slice size; scratch copy only) it still passes.
+- Break only the engine-level test catches: bound applied to `OPENAI_API_SERVER` engines only -> engine test fails
+  (`assert 1024 == 128`), the 3 config-level cases pass.
+- Patched: 3/3 config-level cases. Whole file (single-file mount, no `conftest.py`): stock 123 passed + case 1 failed; patched 124 passed. Both: 1 error in
+  `test_ir_op_priority_deprecation_warning` (needs the `caplog_vllm` fixture from `tests/conftest.py`, not mounted);
+  that single-file run predates the engine-level test, which also needs `conftest.py` (`vllm_runner`).
 - Deliberate breaks, each fails one case: bound replaces the default (case 3); bound also applied to an explicit
   value (case 2); 2**26 instead of 2**27 (case 1).
 - Lint at the repo's pinned versions: ruff 0.17.2 check + format, typos 1.51.1 -> clean (with `vllm/utils` present;
   a sparse checkout without it makes ruff misclassify an import, unrelated). mypy not run.
-- Not run: a regression test through `LLM`/`RemoteOpenAIServer` (tests/AGENTS.md asks for one for user-visible
-  behavior; a 2M-context server test is heavy, the nightly boots above are the end-to-end evidence).
+- Not run: the whole `tests/` suite or a real CI shard; the AMD mirror of the step (fp8 KV there untested).
 
 Open questions a maintainer will likely raise: the budget value (2**27 is the measured 1M config; no data between 128
 and 1024 at 1M); whether to log at info when the bound lowers the default; whether the bound belongs on
