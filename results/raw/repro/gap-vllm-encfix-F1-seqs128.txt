@@ -1,0 +1,25 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+boot ok=1 gpu 93307 MiB
+{'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwen4'], 'reasoning_parser': 'qwen4', 'kv_cache_dtype': 'nvfp4', 'enable_prefix_caching': True, 'max_num_seqs': 128, 'enable_flashinfer_autotune': False, 'speculative_config': {'method': 'mtp', 'num_speculative_tokens': 3, 'index_share_for_mtp_iteration': True}, 'attention_config': AttentionConfig(backend=None, minimax_m3_msa_decode_backend='cutlass', backend_per_kind={}, fl
+(EngineCore pid=147) INFO 12-06 09:59:49 [gpu_worker.py:1209] Free memory on device (92.72/94.96 GiB) on startup. Desired GPU memory utilization is (1.0, 94.96 GiB). Actual usage is 40.61 GiB for consumed memory (weights + non-torch), 1.21 GiB for peak activation, and 2.17 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=54574755840` (50.83 GiB) to fit into requested memory, or `--kv-cache-memory=52174630912` (48.59 GiB) to fully utilize gpu memory. Current kv cache memory in use is 53.15 GiB.
+(EngineCore pid=147) INFO 12-06 09:59:50 [extensible_kv_cache.py:700] Memory after warmup: 49.91 GiB free, 0.03 GiB committed to the KV cache, 2.93 GiB kept for transient activations (1.88 GiB allocated at peak, 2.93 GiB of torch reservation growth); 3364 KV cache blocks (45.59 GiB) fit within the requested 94.96 GiB. Torch may reserve up to 45.7 GiB.
+(EngineCore pid=147) INFO 12-06 09:59:50 [kv_cache_utils.py:1218] GPU KV cache size: 6,796,550 tokens, Maximum concurrency for 1,048,576 tokens per request: 6.48x
+img round1 single big.png: (21.705652713775635, 'The large text is "ZEBRA 42".', 16414)
+img round1 parallel #0: ttft 37.8322331905365 prompt 16414: APLE 11
+img round1 parallel #1: ttft 44.33142399787903 prompt 16414: RIVER 12
+img round1 parallel #2: ttft 44.93870258331299 prompt 16414: TIGER 13
+img round1 parallel #3: ttft 41.07903838157654 prompt 16414: CLOUD 14
+img round1 wall 45.0s
+gap-vllm-encfix-F1-seqs128 func reasoning_split: OK
+gap-vllm-encfix-F1-seqs128 func thinking_off: OK
+gap-vllm-encfix-F1-seqs128 func tool_nonstream: OK
+gap-vllm-encfix-F1-seqs128 func tool_stream: OK
+gap-vllm-encfix-F1-seqs128 depth 1000K: 1019353 tok, ttft 53.8s prefill 18944 t/s, decode 212.9 t/s
+gap-vllm-encfix-F1-seqs128 needle @1019374 tok: OK ('harbor-cobalt-297')
+img round2 single big.png: (2.984987258911133, 'The large text is "ZEBRA 42".', 16414)
+img round2 parallel #0: ttft 14.963418245315552 prompt 16414: APPLE 11
+img round2 parallel #1: ttft 12.191261529922485 prompt 16414: RIVER 12
+img round2 parallel #2: ttft 15.009243488311768 prompt 16414: TIGER 13
+img round2 parallel #3: ttft 9.391059160232544 prompt 16414: Cloud 14
+img round2 wall 15.0s
+engine healthy after: yes

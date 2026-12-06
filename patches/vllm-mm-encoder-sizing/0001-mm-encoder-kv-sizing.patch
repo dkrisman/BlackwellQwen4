@@ -1,0 +1,211 @@
+From 5a97b9d0a829921d545ec09d934ba58fc671b3b7 Mon Sep 17 00:00:00 2001
+From: Devon Krisman <git@krisman.dev>
+Date: Sun, 6 Dec 2026 05:16:38 -0500
+Subject: [PATCH] [Bugfix][Multimodal] Measure the encoder when sizing the
+ extensible KV cache
+
+The sizing steps that set the extensible KV cache's transient reserve and
+torch cap are text-only. The encoder's transient was only seen by the
+profiling run, which reports peak minus allocated at its end, after later
+persistent buffers raised the baseline. A max-size image could then OOM
+the engine in the vision encoder when the language model's own transient
+was small (e.g. --max-num-seqs 128 at a 1M max_model_len).
+
+Run the profiling run's dummy encoder batches as a sizing step of their
+own, so their allocated peak and reservation growth size the cap.
+
+Co-authored-by: Claude
+Signed-off-by: Devon Krisman <git@krisman.dev>
+---
+ tests/v1/worker/test_extensible_kv_cache.py | 44 +++++++++++++++++
+ tests/v1/worker/test_gpu_warmup_blocks.py   |  1 +
+ vllm/v1/worker/gpu/mm/encoder_runner.py     | 53 ++++++++++++---------
+ vllm/v1/worker/gpu/warmup.py                | 20 ++++++++
+ 4 files changed, 96 insertions(+), 22 deletions(-)
+
+diff --git a/tests/v1/worker/test_extensible_kv_cache.py b/tests/v1/worker/test_extensible_kv_cache.py
+index 4ac9c53b53..e8ceed7933 100644
+--- a/tests/v1/worker/test_extensible_kv_cache.py
++++ b/tests/v1/worker/test_extensible_kv_cache.py
+@@ -267,6 +267,50 @@ def test_sizing_step_measures_torch_reserve_growth():
+     assert kv_cache.torch_reserve_growth_bytes == 924 * mib
+ 
+ 
++@pytest.mark.parametrize("skip_mm_profiling", [False, True])
++def test_sizing_warmup_measures_the_mm_encoder(monkeypatch, skip_mm_profiling):
++    """The multimodal encoder frees its activations before the language model
++    runs, so the text-only sizing steps never reach their peak. A step of its
++    own on the profiling inputs measures it."""
++    from vllm.v1.worker.gpu import warmup
++
++    mib = 1 << 20
++    kv_cache = ExtensibleKVCache.__new__(ExtensibleKVCache)
++    kv_cache.reserved_headroom_bytes = 0
++    kv_cache.torch_reserve_growth_bytes = 0
++    kv_cache.buffer = SimpleNamespace(device=torch.device("cuda"))
++    dummy_mm_inputs = [("image", object())]
++    budget = SimpleNamespace(get_dummy_encoder_profile_inputs=lambda: dummy_mm_inputs)
++    monkeypatch.setattr(warmup, "MultiModalBudget", lambda *args, **kwargs: budget)
++
++    def execute_dummy_mm_encoder(mm_inputs, mm_budget):
++        assert (mm_inputs, mm_budget) == (dummy_mm_inputs, budget)
++        activations = torch.empty(512 * mib, dtype=torch.uint8, device="cuda")
++        del activations
++
++    runner = SimpleNamespace(
++        extensible_kv_cache=kv_cache,
++        device=torch.device("cuda"),
++        supports_mm_inputs=True,
++        is_first_pp_rank=True,
++        model_config=SimpleNamespace(
++            multimodal_config=SimpleNamespace(skip_mm_profiling=skip_mm_profiling)
++        ),
++        vllm_config=None,
++        mm_registry=None,
++        model_state=SimpleNamespace(
++            encoder_runner=SimpleNamespace(
++                execute_dummy_mm_encoder=execute_dummy_mm_encoder
++            )
++        ),
++    )
++    warmup._run_mm_encoder_sizing_step(runner)
++
++    expected = 0 if skip_mm_profiling else 512 * mib
++    assert kv_cache.reserved_headroom_bytes == expected
++    assert kv_cache.torch_reserve_growth_bytes == expected
++
++
+ def test_measured_sizing_caps_torch_memory(monkeypatch):
+     """Torch's caching allocator may grow into what stays free once the cache
+     is extended, less multimodal IPC memory and the non-torch reserve,
+diff --git a/tests/v1/worker/test_gpu_warmup_blocks.py b/tests/v1/worker/test_gpu_warmup_blocks.py
+index fff9518e11..8d2320dd6f 100644
+--- a/tests/v1/worker/test_gpu_warmup_blocks.py
++++ b/tests/v1/worker/test_gpu_warmup_blocks.py
+@@ -104,6 +104,7 @@ def _make_runner(
+         decode_query_len=num_spec_steps + 1,
+         is_pooling_model=False,
+         is_encoder_decoder=False,
++        supports_mm_inputs=False,
+         is_last_pp_rank=True,
+         max_num_reqs=4,
+         max_num_tokens=2048,
+diff --git a/vllm/v1/worker/gpu/mm/encoder_runner.py b/vllm/v1/worker/gpu/mm/encoder_runner.py
+index 0a499cde25..0c0d208ad2 100644
+--- a/vllm/v1/worker/gpu/mm/encoder_runner.py
++++ b/vllm/v1/worker/gpu/mm/encoder_runner.py
+@@ -138,28 +138,7 @@ class EncoderRunner:
+             dummy_modality,
+         )
+ 
+-        if single_input := budget.get_dummy_encoder_profile_single_input(
+-            dummy_mm_inputs
+-        ):
+-            logger.info_once(
+-                "Encoder profiling also runs one %s item that fills the budget "
+-                "of %s tokens.",
+-                dummy_modality,
+-                encoder_budget,
+-            )
+-            self.execute_mm_encoder(single_input)
+-
+-        for modality_inputs in budget.get_dummy_encoder_profile_modality_inputs(
+-            dummy_mm_inputs
+-        ):
+-            logger.info_once(
+-                "Encoder profiling also runs %s %s items.",
+-                len(modality_inputs),
+-                modality_inputs[0][0],
+-            )
+-            self.execute_mm_encoder(modality_inputs)
+-
+-        dummy_encoder_outputs = self.execute_mm_encoder(dummy_mm_inputs)
++        dummy_encoder_outputs = self.execute_dummy_mm_encoder(dummy_mm_inputs, budget)
+ 
+         sanity_check_mm_encoder_outputs(
+             dummy_encoder_outputs,
+@@ -181,6 +160,36 @@ class EncoderRunner:
+             format_gib(cache_bytes),
+         )
+ 
++    def execute_dummy_mm_encoder(
++        self,
++        dummy_mm_inputs: list[tuple[str, MultiModalKwargsItem]],
++        budget: MultiModalBudget,
++    ) -> list[torch.Tensor]:
++        """Run the encoder on every batch of the profiling inputs; returns the
++        outputs of the full batch."""
++        if single_input := budget.get_dummy_encoder_profile_single_input(
++            dummy_mm_inputs
++        ):
++            logger.info_once(
++                "Encoder profiling also runs one %s item that fills the budget "
++                "of %s tokens.",
++                single_input[0][0],
++                budget.get_encoder_budget(),
++            )
++            self.execute_mm_encoder(single_input)
++
++        for modality_inputs in budget.get_dummy_encoder_profile_modality_inputs(
++            dummy_mm_inputs
++        ):
++            logger.info_once(
++                "Encoder profiling also runs %s %s items.",
++                len(modality_inputs),
++                modality_inputs[0][0],
++            )
++            self.execute_mm_encoder(modality_inputs)
++
++        return self.execute_mm_encoder(dummy_mm_inputs)
++
+     @torch.inference_mode()
+     def execute_mm_encoder(
+         self, mm_kwargs: list[tuple[str, MultiModalKwargsItem]]
+diff --git a/vllm/v1/worker/gpu/warmup.py b/vllm/v1/worker/gpu/warmup.py
+index 7f85b19d60..62d4dbe788 100644
+--- a/vllm/v1/worker/gpu/warmup.py
++++ b/vllm/v1/worker/gpu/warmup.py
+@@ -13,6 +13,7 @@ import torch
+ from vllm import PoolingParams, SamplingParams
+ from vllm.config import VllmConfig
+ from vllm.logger import init_logger
++from vllm.multimodal.encoder_budget import MultiModalBudget
+ from vllm.multimodal.inputs import MultiModalFeatureSpec, PlaceholderRange
+ from vllm.utils.math_utils import cdiv
+ from vllm.v1.core.sched.output import (
+@@ -559,6 +560,24 @@ def _measure_sizing_step(model_runner: GPUModelRunner) -> Iterator[None]:
+     )
+ 
+ 
++def _run_mm_encoder_sizing_step(model_runner: GPUModelRunner) -> None:
++    """Encode the profiling run's dummy multimodal inputs, whose transient
++    the text-only sizing steps do not reach."""
++    if not (model_runner.supports_mm_inputs and model_runner.is_first_pp_rank):
++        return
++    mm_config = model_runner.model_config.multimodal_config
++    if mm_config is None or mm_config.skip_mm_profiling:
++        return
++    budget = MultiModalBudget(
++        model_runner.vllm_config, model_runner.mm_registry, enable_cache=False
++    )
++    if dummy_mm_inputs := budget.get_dummy_encoder_profile_inputs():
++        with _measure_sizing_step(model_runner):
++            model_runner.model_state.encoder_runner.execute_dummy_mm_encoder(
++                dummy_mm_inputs, budget
++            )
++
++
+ @torch.inference_mode()
+ def run_kv_cache_sizing_warmup(
+     model_runner: GPUModelRunner,
+@@ -615,6 +634,7 @@ def run_kv_cache_sizing_warmup(
+         spread_prefills=True,
+         mixed_step_context=_measure_sizing_step(model_runner),
+     )
++    _run_mm_encoder_sizing_step(model_runner)
+     if model_runner.model_config.use_mla:
+         from vllm.model_executor.layers.attention.mla_attention import (
+             MLACommonMetadataBuilder,
+-- 
+2.43.0
+

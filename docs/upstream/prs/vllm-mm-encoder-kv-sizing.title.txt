@@ -1,0 +1,1 @@
+[Bugfix][Multimodal] Measure the encoder when sizing the extensible KV cache
