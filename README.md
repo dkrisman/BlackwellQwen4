@@ -20,7 +20,7 @@ images and video, and paired quality. Includes every config change and patch we 
 | model | [Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) @4d35041f (35B total / 3B active, 20B n-gram embedding table in host RAM, 2B MTP head, vision tower) |
 | drafter | [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) @cb9d9b2 |
 | vLLM | `vllm/vllm-openai:qwen4` (0.1.dev26393+gf247de72b), digest `sha256:63a160da...`; the compose now defaults to the public `vllm/vllm-openai:nightly-c0e35334b8c4...` (same config passes, KV -4.5%; RESULTS.md "vLLM compose on the public nightly") |
-| SGLang | `lmsysorg/sglang:qwen4` (0.5.24.dev1+gcd1dc28), digest `sha256:a574b8c4...` |
+| SGLang | `lmsysorg/sglang:qwen4` (0.5.24.dev1+gcd1dc28), digest `sha256:a574b8c4...`; the compose runs `local/sglang:qwen4-stack-2` = that digest + fork branch `qwen4-stack` (tag `bq4-1`), built by [docker/sglang-stack](docker/sglang-stack) |
 | TokenSpeed | source build of lightseekorg/tokenspeed @5284403b5 for `12.0a` (published images had no SM120 build) |
 
 ## Verdict
@@ -106,11 +106,11 @@ Includes the KV formats (SGLang `fp4_e4m3_block16`, vLLM `nvfp4`). With thinking
 | change | why |
 |---|---|
 | `--hybrid-cache-checkpoints-level 3` | Qwen4's linear-attention layers need a state snapshot at the cache cut point; level 2 hits on the 2nd repeat, level 3 on the 1st (128K repeat 4.7 s -> 0.04 s), no cost |
-| DFlash2: `--kv-cache-dtype fp4_e4m3_block16` | the cookbook's BF16 KV gives 893K tokens (< 1M). FP4 works on the stock image; `nvfp4` is a different pool and crashes with an unhelpful `KeyError` |
+| DFlash2: `--kv-cache-dtype fp4_e4m3_block16` | the cookbook's BF16 KV gives 893K tokens (< 1M). FP4 works on the stock image; `nvfp4` is a different pool and crashes with an unhelpful `KeyError` (`qwen4-stack` rejects it at startup with a clear error) |
 | DFlash2: `SGLANG_ENABLE_DFLASH_DRAFT_KV_RING=1` + fa4 draft attention | the all-sliding-window drafter otherwise gets a KV slot per target token (14 GB) |
 | DFlash2: 16 requests, `--mamba-max-states-per-path 4`, `--max-mamba-cache-size 128`, `--cuda-graph-max-bs-prefill 2048`, mem 0.91 | sizes the state pool and prefill graph for 1M: KV 893K -> 6.69M tokens at equal speed |
-| [patches/sglang-mmcpu](patches/sglang-mmcpu), video on CPU | stock decodes and resizes video on the GPU in the tokenizer process, outside the memory fraction; a 120 s clip crashed the server |
-| [patches/sglang-vitchunk](patches/sglang-vitchunk) | the vision encoder runs one pass over every new image in the batch; 4 max-size images at once crashed it at the default memory fraction. Split per patch budget, no speed cost |
+| video on CPU (`qwen4-stack` commit; was [patches/sglang-mmcpu](patches/sglang-mmcpu)) | stock decodes and resizes video on the GPU in the tokenizer process, outside the memory fraction; a 120 s clip crashed the server |
+| ViT patch budget (`qwen4-stack`: upstream PR #55754 + our per-group pixel materialization; was [patches/sglang-vitchunk](patches/sglang-vitchunk)) | the vision encoder runs one pass over every new image in the batch; 4 max-size images at once crashed it at the default memory fraction. Split per patch budget, no speed cost. #55754 alone still OOMs the 2nd burst after a 1M prompt at mem 0.91 (it puts every image's pixels on the GPU first) |
 | `--mm-attention-backend fa4` | 2.5x faster vision encoder than the default on 4096x4096 images |
 
 ### TokenSpeed

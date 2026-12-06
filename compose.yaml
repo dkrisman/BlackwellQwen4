@@ -2,8 +2,9 @@
 # RTX PRO 6000 Blackwell (SM120, 96 GB). One profile at a time (each takes the whole GPU):
 #   docker compose --profile vllm up -d               # 127.0.0.1:15181  vllm/vllm-openai:nightly-c0e35334b8c4... (recipe rtx_pro_6000)
 #   docker compose --profile vllm-dflash up -d        # 127.0.0.1:15186  local/vllm-openai:qwen4-dflash  (patches/vllm-dflash)
-#   docker compose --profile sglang up -d             # 127.0.0.1:15182  lmsysorg/sglang:qwen4           (cookbook rtxpro6000 fp8 mtp)
-#   docker compose --profile sglang-dflash up -d      # 127.0.0.1:15184  lmsysorg/sglang:qwen4
+#   docker compose --profile sglang up -d             # 127.0.0.1:15182  local/sglang:qwen4-stack-2      (cookbook rtxpro6000 fp8 mtp)
+#   docker compose --profile sglang-dflash up -d      # 127.0.0.1:15184  local/sglang:qwen4-stack-2
+#   (SGLang image: docker/sglang-stack/build-overlay.sh = lmsysorg/sglang:qwen4 digest + fork branch qwen4-stack)
 #   docker compose --profile tokenspeed up -d         # 127.0.0.1:15183  local/tokenspeed:qwen4-5284403b5 (source build, 12.0a)
 #   docker compose --profile tokenspeed-dflash up -d  # 127.0.0.1:15185  local/tokenspeed:qwen4-5284403b5-dflash
 # Same checkpoint (Qwen/Qwen4-35B-A3B-FP8 @4d35041f), 1,048,576 context, qwen4 parsers, served model name qwen4.
@@ -155,7 +156,7 @@ services:
   qwen4-sglang:
     <<: *engine
     profiles: ["sglang"]
-    image: lmsysorg/sglang:qwen4
+    image: local/sglang:qwen4-stack-2  # docker/sglang-stack/build-overlay.sh
     container_name: qwen4-sglang
     ports: ["127.0.0.1:15182:8000"]
     environment:
@@ -164,13 +165,11 @@ services:
       TRITON_CACHE_DIR: /cache/triton
       FLASHINFER_WORKSPACE_BASE: /cache
       SGLANG_MOE_CONFIG_DIR: /moe     # ours: tuned fused-MoE configs (moe-tune.sh); a missing file = SGLang's default config
-      SGLANG_VIDEO_PREPROCESSING_DEVICE: ${SGL_VIDEO_DEVICE-cpu}  # ours: as qwen4-sglang-dflash (sglang-mmcpu patch)
-      SGLANG_VIT_MAX_PATCHES: ${SGL_VIT_MAX_PATCHES:-65536}  # ours (sglang-vitchunk): pre-merge patches per ViT forward (65536 = one 4096^2 image); 0 = stock single call
+      SGLANG_VIDEO_PREPROCESSING_DEVICE: ${SGL_VIDEO_DEVICE-cpu}  # ours (qwen4-stack): as qwen4-sglang-dflash
+      SGLANG_VIT_MAX_PATCHES: ${SGL_VIT_MAX_PATCHES:-65536}  # PR #55754 (in qwen4-stack): pre-merge patches per ViT forward (65536 = one 4096^2 image); 0 = stock single call
     volumes:
       - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
       - ${SGL_MOE_DIR:-${QWEN4_ROOT:-./data}/moe-tune/sglang}:/moe:ro
-      - ./patches/sglang-mmcpu/multimodal_processor_mixin.py:/sgl-workspace/sglang/python/sglang/srt/multimodal/multimodal_processor_mixin.py:ro  # ours: as qwen4-sglang-dflash
-      - ./patches/sglang-vitchunk/qwen3_vl.py:/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py:ro  # ours: ViT forward split by patch budget (sglang-vitchunk/vitchunk.patch); 4 concurrent max images OOM'd at mem 0.91
       - ${QWEN4_ROOT:-./data}/cache-sglang:/cache
     entrypoint: ["python3", "-m", "sglang.launch_server"]
     command:
@@ -289,7 +288,7 @@ services:
   qwen4-sglang-dflash:
     <<: *engine
     profiles: ["sglang-dflash"]
-    image: lmsysorg/sglang:qwen4      # model card wants radixark/sglang-day0-qwen4 @e5465283 (not public); try published first
+    image: local/sglang:qwen4-stack-2  # docker/sglang-stack (fork branch qwen4-stack on the lmsysorg/sglang:qwen4 digest); model card wants radixark/sglang-day0-qwen4 @e5465283 (not public)
     container_name: qwen4-sglang-dflash
     ports: ["127.0.0.1:15184:8000"]
     environment:
@@ -299,14 +298,12 @@ services:
       FLASHINFER_WORKSPACE_BASE: /cache
       SGLANG_MOE_CONFIG_DIR: /moe     # ours: tuned fused-MoE configs (moe-tune.sh); a missing file = SGLang's default config
       SGLANG_ENABLE_DFLASH_DRAFT_KV_RING: ${SGL_DRAFT_RING:-1}  # ours: draft KV in a per-request ring of window 2048 + verify block (all-sliding draft) instead of one slot per target token: 14.4 GB -> 0.18 GB; needs draft backend fa4 (trtllm_mha = SM100)
-      SGLANG_VIDEO_PREPROCESSING_DEVICE: ${SGL_VIDEO_DEVICE-cpu}  # ours (sglang-mmcpu patch): video decode + resize on CPU; GPU NVDEC path in the tokenizer process OOM-killed the scheduler at mem 0.91
-      SGLANG_VIT_MAX_PATCHES: ${SGL_VIT_MAX_PATCHES:-65536}  # ours (sglang-vitchunk): pre-merge patches per ViT forward (65536 = one 4096^2 image); 0 = stock single call
+      SGLANG_VIDEO_PREPROCESSING_DEVICE: ${SGL_VIDEO_DEVICE-cpu}  # ours (qwen4-stack): video decode + resize on CPU; GPU NVDEC path in the tokenizer process OOM-killed the scheduler at mem 0.91
+      SGLANG_VIT_MAX_PATCHES: ${SGL_VIT_MAX_PATCHES:-65536}  # PR #55754 (in qwen4-stack): pre-merge patches per ViT forward (65536 = one 4096^2 image); 0 = stock single call
     volumes:
       - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
       - ${SGL_MOE_DIR:-${QWEN4_ROOT:-./data}/moe-tune/sglang}:/moe:ro
       - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-Dflash2:/draft:ro
-      - ./patches/sglang-mmcpu/multimodal_processor_mixin.py:/sgl-workspace/sglang/python/sglang/srt/multimodal/multimodal_processor_mixin.py:ro  # ours: SGLANG_VIDEO_PREPROCESSING_DEVICE env (sglang-mmcpu/video-cpu.patch)
-      - ./patches/sglang-vitchunk/qwen3_vl.py:/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py:ro  # ours: ViT forward split by patch budget (sglang-vitchunk/vitchunk.patch); 4 concurrent max images OOM'd at mem 0.91
       - ${QWEN4_ROOT:-./data}/cache-sglang:/cache
     entrypoint: ["python3", "-m", "sglang.launch_server"]
     command:                          # cookbook cell rtxpro6000 / fp8 / dflash2 + our 1M + metrics

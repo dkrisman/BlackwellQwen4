@@ -1,0 +1,40 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 114.5 - capped headroom 1.9 = 112.6 GiB -> OK
+boot ok=1 150s image=local/sglang:qwen4-stack-1 gpu 92922 MiB
+[2026-12-06 21:10:34 PID148] Using fa4 as multimodal attention backend.
+[2026-12-06 21:12:30 PID148] max_total_num_tokens=6694592, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=4.88 GB
+env: cpu 65536 
+tool call: tool_calls [{"id": "call_8fbba59f4c6a4fb191663435", "index": 0, "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Boston\"}"}}]
+text: '391' reasoning chars 14
+[small image] ttft 0.12 s, prompt 292 tok: The text written is "BLUE 7" and the background color is red.
+[small image repeat] ttft 0.09 s, prompt 292 tok: The text written is "BLUE 7" and the background color is red.
+[max image] ttft 3.92 s, prompt 16421 tok: ZEBRA 42 kiwi-913
+[video 10 s] ttft 0.35 s, prompt 2318 tok: Here are the numbers in order with their background colors:  1. **1** – Red background   2. **2** – Orange background   3. **3** – Yellow background   4. **4** – Green background   5. **5** – Cyan (or light blue) background   6. **6** – Blue background   7. **
+[video 120 s] ttft 3.38 s, prompt 12048 tok: There are a total of 12 scenes. The scene labels in order are: 1. SCENE 1 2. SCENE 2 3. SCENE 3 4. SCENE 4 5. SCENE 5 6. SCENE 6 7. SCENE 7 8. SCENE 8 9. SCENE 9 10. SCENE 10 11. SCENE 11 12. SCENE 12
+[4x max image #0] ttft 3.62 s, prompt 16418 tok: ZEBRA 42
+[4x max image #1] ttft 3.71 s, prompt 16418 tok: The large text in the image is: **ZEBRA 42**
+[4x max image #2] ttft 3.71 s, prompt 16418 tok: ZEBRA 42
+[4x max image #3] ttft 3.71 s, prompt 16418 tok: ZEBRA 42
+[audio] ttft 0.04 s, prompt 29 tok: I'm unable to transcribe content from images as I'm a text-based AI assistant without the capability to view or process visual content. If you have text you'd like help with, feel free to share it directly!
+[text after mm] ttft 0.04 s, prompt 37 tok: 391
+text ~1000K tok: ttft 56.088505268096924 prompt 1011661: The user is asking me to summarize "the first paragraph" in one sentence. But there's a lot of ambiguity here — the document contains many press
+round1 single big.png: (0.6769697666168213, 'The large text is: **ZEBRA 42**', 16414)
+round1 parallel #0: ttft 14.111808776855469 prompt 16414: APPLE 11
+round1 parallel #1: ttft 10.765386581420898 prompt 16414: RIVER 12
+round1 parallel #2: ttft 7.434514760971069 prompt 16414: TIGER 13
+round1 parallel #3: ttft 14.2133469581604 prompt 16414: Cloud 14
+round1 wall 14.2s
+round2 single big.png: (3.4117836952209473, 'ZEBRA 42', 16414)
+round2 parallel #0: ttft None prompt None: HTTP 500: Internal Server Error
+round2 parallel #1: ttft None prompt None: HTTP 500: Internal Server Error
+round2 parallel #2: ttft None prompt None: HTTP 500: Internal Server Error
+round2 parallel #3: ttft None prompt None: HTTP 500: Internal Server Error
+round2 wall 9.1s
+alive after: NO
+348:[2026-12-06 21:14:09 PID148] Scheduler hit an exception: Traceback (most recent call last):
+465:torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 538.00 MiB. GPU 0 has a total capacity of 94.96 GiB of which 520.62 MiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 92.23 GiB memory in use. Of the allocated memory 89.64 GiB is allo
+473:Traceback (most recent call last):
+483:Traceback (most recent call last):
+495:Traceback (most recent call last):
+582:Traceback (most recent call last):
+592:Traceback (most recent call last):
+605:Traceback (most recent call last):

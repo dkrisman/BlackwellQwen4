@@ -1,0 +1,6 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 114.2 - capped headroom 1.9 = 112.3 GiB -> OK
+boot ok=0 21s image=local/sglang:qwen4-stack-1 gpu 1563 MiB
+nvfp4 arm: running=no exit=1
+ValueError: --kv-cache-dtype=nvfp4 is not supported by the QSA backend (Qwen4-Exp). Use --kv-cache-dtype=fp4_e4m3_block16 for FP4 KV.
+15:Traceback (most recent call last):
+30:ValueError: --kv-cache-dtype=nvfp4 is not supported by the QSA backend (Qwen4-Exp). Use --kv-cache-dtype=fp4_e4m3_block16 for FP4 KV.
