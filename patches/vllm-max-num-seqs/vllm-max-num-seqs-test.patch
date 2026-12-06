@@ -1,0 +1,36 @@
+diff --git a/tests/engine/test_arg_utils.py b/tests/engine/test_arg_utils.py
+index 6fb79a2..2d1417b 100644
+--- a/tests/engine/test_arg_utils.py
++++ b/tests/engine/test_arg_utils.py
+@@ -1251,3 +1251,31 @@ def test_get_batch_defaults_gb10_stays_on_small_tier(
+     tokens, seqs = EngineArgs.get_batch_defaults(1)
+     assert tokens[UsageContext.OPENAI_API_SERVER] == expected_api_tokens
+     assert seqs[UsageContext.OPENAI_API_SERVER] == expected_api_seqs
++
++
++@pytest.mark.parametrize(
++    ("max_model_len", "max_num_seqs", "expected"),
++    [
++        (2**21, None, 64),  # default bounded to 2**27 // max_model_len
++        (2**21, 512, 512),  # explicit value kept
++        (2048, None, None),  # short max_model_len: tier default kept
++    ],
++)
++def test_default_max_num_seqs_bounded_by_max_model_len(
++    max_model_len, max_num_seqs, expected
++):
++    """Per-request state is max_model_len wide for every seq slot, so the
++    default of up to 1024 slots pinned many GiB of host memory at long
++    max_model_len. Only the default is bounded."""
++    from vllm.usage.usage_lib import UsageContext
++
++    context = UsageContext.OPENAI_API_SERVER
++    config = EngineArgs(
++        model="facebook/opt-125m",
++        max_model_len=max_model_len,
++        max_num_seqs=max_num_seqs,
++        hf_overrides={"max_position_embeddings": max_model_len},
++    ).create_engine_config(context)
++    if expected is None:
++        expected = EngineArgs.get_batch_defaults(1)[1][context]
++    assert config.scheduler_config.max_num_seqs == expected

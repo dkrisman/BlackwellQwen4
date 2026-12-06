@@ -133,6 +133,8 @@ Read-only research. Nothing created or modified on GitHub.
 ### (iv) Recommended form
 - **Issue first** (performance/feature: default `max_num_seqs` × `max_model_len` pinned-host + KV cost), with the
   A/B numbers. A PR only after a maintainer picks A/B/C, because it touches defaults and/or a core file.
+- Draft of option A with a unit test and nightly boots: `patches/vllm-max-num-seqs/`, results in the
+  [packet](packets/vllm-max-num-seqs-1m.md#draft-fix-option-a-for-after-a-maintainer-picks-an-approach).
 
 ---
 

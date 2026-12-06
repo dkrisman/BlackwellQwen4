@@ -1,0 +1,19 @@
+diff --git a/vllm/engine/arg_utils.py b/vllm/engine/arg_utils.py
+index 83873b3..e9bc92b 100644
+--- a/vllm/engine/arg_utils.py
++++ b/vllm/engine/arg_utils.py
+@@ -3315,7 +3315,13 @@ class EngineArgs:
+ 
+         if orig_max_num_seqs is None:
+             assert self.max_num_batched_tokens is not None  # For type checking
+-            self.max_num_seqs = min(self.max_num_seqs, self.max_num_batched_tokens)
++            # Per-request state (token ids, M-RoPE positions) is max_model_len
++            # wide, so bound the default seqs x max_model_len to 2**27 tokens.
++            self.max_num_seqs = min(
++                self.max_num_seqs,
++                self.max_num_batched_tokens,
++                max(1, 2**27 // model_config.max_model_len),
++            )
+ 
+             logger.debug(
+                 "Defaulting max_num_seqs to %d for %s usage context.",

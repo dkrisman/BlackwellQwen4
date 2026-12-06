@@ -1,0 +1,8 @@
+# Overlay (2026-12-05): draft vLLM fix, default max_num_seqs bounded so seqs x max_model_len <= 2**27 (nightly
+# f8d35134 arg_utils.py + one hunk). Use with compose.vllm-nightly.yaml.
+services:
+  qwen4-vllm-repro:
+    volumes:
+      - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
+      - ${QWEN4_ROOT:-./data}/cache-vllm-repro:/cache
+      - ${VLLM_ARGUTILS_FILE:-./patches/vllm-max-num-seqs/arg_utils.py}:/usr/local/lib/python3.14/dist-packages/vllm/engine/arg_utils.py:ro

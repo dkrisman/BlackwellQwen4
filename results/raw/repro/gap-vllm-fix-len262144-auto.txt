@@ -1,0 +1,10 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+boot ok=1 172s gpu 94588 MiB
+max_cudagraph_capture_size': 512
+(EngineCore pid=148) INFO 12-06 03:02:23 [model_runner.py:467] Model loading took 37.5 GiB memory and 55.508855 seconds
+(EngineCore pid=148) INFO 12-06 03:03:12 [gpu_worker.py:889] Available KV cache memory: 53.93 GiB
+(EngineCore pid=148) INFO 12-06 03:04:00 [model_runner.py:1253] Graph capturing finished in 13 secs, took 1.64 GiB
+(EngineCore pid=148) INFO 12-06 03:04:00 [gpu_worker.py:1260] Free memory on device (92.73/94.96 GiB) on startup. Desired GPU memory utilization is (1.0, 94.96 GiB). Actual usage is 39.27 GiB for consumed memory (weights + non-torch), 1.76 GiB for peak activation, and 1.64 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=55988823040` (52.14 GiB) to fit into requested memory, or 
+(EngineCore pid=148) INFO 12-06 03:04:01 [extensible_kv_cache.py:690] Memory after warmup: 51.73 GiB free, 0.05 GiB committed to the KV cache, 1.76 GiB kept for transient activations (1.76 GiB allocated at peak, 1.68 GiB of torch reservation growth); 2068 KV cache blocks (48.68 GiB) fit within the requested 94.96 GiB. Torch may reserve up to 42.6 GiB.
+(EngineCore pid=148) INFO 12-06 03:04:01 [kv_cache_utils.py:1218] GPU KV cache size: 3,713,108 tokens, Maximum concurrency for 262,144 tokens per request: 14.16x
+alive after: yes

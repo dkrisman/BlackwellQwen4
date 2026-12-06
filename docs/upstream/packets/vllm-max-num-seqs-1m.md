@@ -179,6 +179,65 @@ At 1M per request the KV pool holds ~4-7 concurrent full-length requests, so 102
 `max_model_len` on this GPU. With DFlash on the same image (plus our DFlash patch, context only): KV pool 4.42M ->
 7.26M tokens, decode and 1M TTFT unchanged.
 
+## Draft fix (option A; for after a maintainer picks an approach)
+
+Not for filing with the issue: the plan stays issue first. Kept ready in case option A (default heuristic) is chosen.
+
+Root cause: per-request state is allocated `max_model_len` wide for every sequence slot (`all_token_ids`, and
+`prefill_positions` with M-RoPE), while the default slot count depends only on device memory and usage context.
+
+`patches/vllm-max-num-seqs/vllm-max-num-seqs-main.patch` (against main `9ce1215`, 2026-12-06; one file, not on
+AGENTS.md's core list): the existing clamp on the *default* in `_set_default_max_num_seqs_and_batched_tokens_args`,
+`min(max_num_seqs, max_num_batched_tokens)`, also takes `max(1, 2**27 // max_model_len)`. An explicit `--max-num-seqs`
+is never changed. 2**27 slot-tokens = 16 B x 2**27 = 2 GiB for `all_token_ids` (4 B) + M-RoPE positions (12 B) before
+pinned rounding. Defaults by `max_model_len`: 1M -> 128, 512K -> 256, 256K -> 512, <= 128K unchanged (bound >= 1024).
+Throughput mode doubles the default before the clamp, so it is capped the same way. Docs do not state the 1024 default;
+no docs change.
+
+`get_batch_defaults` and `_set_default_max_num_seqs_and_batched_tokens_args` are identical in nightly `f8d35134` and
+main `9ce1215`, so the nightly image tests the main patch (`arg_utils.py` = nightly file + the same hunk).
+
+### Boot on nightly with the fix (fp8 KV, auto `max_num_seqs`, `gap-vllm-fix-*`, 2026-12-05)
+
+| `max_model_len` | default slots (fix) | GPU KV tokens: auto 1024 / fix / explicit 128 | pinned `/dev/zero` mappings GiB: auto / fix / 128 |
+|---|---|---|---|
+| 1,048,576 | 128 | 3,737,232 / **4,314,259** (+15.4%) / 4,314,259 | 4 + 16 + 32 / 2 + 32 / 2 + 32 |
+| 524,288 | 256 | 3,719,291 / **4,131,231** (+11.1%) / 4,154,883 | 2 + 8 + 32 / 2 + 32 / 1 + 32 |
+| 262,144 | 512 | 3,407,872 / **3,713,108** (+9.0%) / 3,802,883 | 1 + 4 + 32 / 2 + 32 / 32 |
+
+At 1M the fix gives the explicit-128 config exactly (same KV tokens, same mappings). The 32 GiB mapping is the PLE
+table (#59848). Auto and 128 columns: earlier runs on the same image and args (sections above). Throughput at 128 vs
+1024 was measured above (equal at conc <= 16); not re-run with the fix.
+
+### Unit test
+
+`vllm-max-num-seqs-test.patch`: one parametrized test in the existing `tests/engine/test_arg_utils.py`, next to the
+other batch-defaults test, through the real `EngineArgs(...).create_engine_config(UsageContext.OPENAI_API_SERVER)`
+(`facebook/opt-125m`, config only, `hf_overrides` raises `max_position_embeddings`). CI: the Engine Core step
+(`.buildkite/test_areas/engine.yaml`, `pytest tests/engine`, deps include `vllm/engine/`, H200 MIG 18 GB = small tier).
+
+| `max_model_len`, `max_num_seqs` | expects | guards |
+|---|---|---|
+| 2**21, unset | 64 | the bound (below every tier default, so hardware-independent) |
+| 2**21, 512 | 512 | explicit value untouched |
+| 2048, unset | tier default from `get_batch_defaults` | bound does not replace short-context defaults |
+
+Run in the nightly image (`test/run-test.sh`, `test/mutations.sh`):
+
+- Stock: case 1 fails, `assert 1024 == 64` (this GPU is on the 1024 tier); cases 2 and 3 pass.
+- Patched: 3/3. Whole file: stock 123 passed + case 1 failed; patched 124 passed. Both: 1 error in
+  `test_ir_op_priority_deprecation_warning` (needs the `caplog_vllm` fixture from `tests/conftest.py`, not mounted).
+- Deliberate breaks, each fails one case: bound replaces the default (case 3); bound also applied to an explicit
+  value (case 2); 2**26 instead of 2**27 (case 1).
+- Lint at the repo's pinned versions: ruff 0.17.2 check + format, typos 1.51.1 -> clean (with `vllm/utils` present;
+  a sparse checkout without it makes ruff misclassify an import, unrelated). mypy not run.
+- Not run: a regression test through `LLM`/`RemoteOpenAIServer` (tests/AGENTS.md asks for one for user-visible
+  behavior; a 2M-context server test is heavy, the nightly boots above are the end-to-end evidence).
+
+Open questions a maintainer will likely raise: the budget value (2**27 is the measured 1M config; no data between 128
+and 1024 at 1M); whether to log at info when the bound lowers the default; whether the bound belongs on
+`SchedulerConfig` as a named constant; options B/C (exact-size `UvaBuffer` pinning; narrower per-request buffers).
+
 ## Not measured
 
 - GPUs other than the 96 GB RTX PRO 6000 (tiers are from code above).

@@ -70,6 +70,12 @@ VLLM_ARGS="--max-model-len 1048576 $FP8 --enable-prefix-caching --disable-flashi
 VLLM_REPRO_EXTRA2=$FP8 arm vllm-bench-auto "$NC" vllm-repro qwen4-vllm-repro 15181 bench
 VLLM_REPRO_EXTRA2=$FP8 VLLM_REPRO_EXTRA1=--max-num-seqs=128 arm vllm-bench-seqs128 "$NC" vllm-repro qwen4-vllm-repro 15181 bench
 
+# Draft fix (default max_num_seqs <= 2**27 // max_model_len) on nightly: boot only, auto max_num_seqs
+NCF="$NC -f bench/repro-upstream/compose.vllm-maxseqs.yaml"
+for L in 1048576 524288 262144; do
+  VLLM_REPRO_MAXLEN=$L VLLM_REPRO_EXTRA2=$FP8 arm vllm-fix-len$L-auto "$NCF" vllm-repro qwen4-vllm-repro 15181 none
+done
+
 # Smallest SGLang repro on the latest release image (crash-path code = main HEAD as of 2026-12-05)
 export SGL_REPRO_IMAGE=lmsysorg/sglang:latest SGL_VITCHUNK_FILE=./patches/sglang-vitchunk/qwen3_vl.v1.0.0.py REPRO_MODEL=$Q38
 SGL_ARGS="--context-length 262144 --mem-fraction-static 0.91" arm sglmain-qwen38-mem91-stock "$GC" sglang-min repro-sglang-min 15187 "seq 245"
