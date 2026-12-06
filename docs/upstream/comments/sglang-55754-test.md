@@ -1,4 +1,5 @@
-<!-- Draft comment for sgl-project/sglang#55754 (Kylinny, "[Fix] qwen3_vl: Bound pre-merge patches per ViT forward to
+<!-- POSTED 2026-12-06: https://github.com/sgl-project/sglang/pull/55754#issuecomment-7462509499
+Draft comment for sgl-project/sglang#55754 (Kylinny, "[Fix] qwen3_vl: Bound pre-merge patches per ViT forward to
 avoid scheduler OOM", head 5f265d91, fixes our #55738). Thread read 2026-12-06: no human review, claude[bot] fork notice.
 run28 data: PR default passes our repro, cap 0 reproduces the stock OOM; timings equal to our own patch (run13).
 Raw: results/raw/run28/. Paste below the line. -->
