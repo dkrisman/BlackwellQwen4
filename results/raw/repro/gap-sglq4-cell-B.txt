@@ -1,0 +1,37 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.3 - capped headroom 25.9 = 89.4 GiB -> OK
+SGL_RING=1 SGL_ARGS=--tp 1 --qsa-indexer-dtype fp8_e4m3 --linear-attn-prefill-backend flashinfer --linear-attn-decode-backend flashinfer --mamba-ssm-dtype bfloat16 --mem-fraction-static 0.85 --chunked-prefill-size 8192 --speculative-algorithm DFLASH --speculative-draft-model-path /models/Qwen4-35B-A3B-Dflash2 --speculative-dflash-block-size 8 --speculative-draft-attention-backend fa4 --speculative-use-block-verification --reasoning-parser auto --tool-call-parser auto
+boot ok=1 146s gpu 92081 MiB
+[2026-12-06 06:16:26] DFLASH draft KV ring: on.
+[2026-12-06 06:16:28] server_args={'model_path': '/models/Qwen4-35B-A3B-FP8', 'tokenizer_path': '/models/Qwen4-35B-A3B-FP8', 'tokenizer_mode': 'auto', 'tokenizer_backend': 'huggingface', 'tokenizer_worker_num': 1, 'detokenizer_w
+[2026-12-06 06:16:58 PID130] DFLASH draft KV ring: 106688 rows, 0.51 GB charged to the KV budget.
+[2026-12-06 06:16:59 PID130] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 3718848, K size: 9.97 GB, V size: 9.97 GB
+[2026-12-06 06:16:59 PID130] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 104512, K size: 0.25 GB, V size: 0.25 GB
+[2026-12-06 06:16:59 PID130] DFLASH draft KV ring: 2176 rows per request per rank (2176 positions), 48 req_to_token rows, draft pool 104512 rows.
+[2026-12-06 06:18:32 PID130] max_total_num_tokens=3718848, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=47, context_len=1048576, available_gpu_mem=5.83 GB
+cell-B func reasoning_split: OK
+cell-B func thinking_off: OK
+cell-B func tool_nonstream: OK
+cell-B func tool_stream: OK
+cell-B decode story think=False#0: ttft 0.04s decode 169.4 t/s (928 tok)
+cell-B decode story think=False#1: ttft 0.04s decode 185.7 t/s (1024 tok)
+cell-B decode code think=False#0: ttft 0.04s decode 398.9 t/s (1024 tok)
+cell-B decode code think=False#1: ttft 0.04s decode 465.3 t/s (1024 tok)
+cell-B decode math think=False#0: ttft 0.05s decode 427.3 t/s (884 tok)
+cell-B decode math think=False#1: ttft 0.04s decode 451.6 t/s (769 tok)
+cell-B decode story think=True#0: ttft 0.05s decode 218.6 t/s (1024 tok)
+cell-B decode story think=True#1: ttft 0.04s decode 195.4 t/s (1024 tok)
+cell-B decode code think=True#0: ttft 0.04s decode 308.0 t/s (1024 tok)
+cell-B decode code think=True#1: ttft 0.04s decode 238.3 t/s (1024 tok)
+cell-B decode math think=True#0: ttft 0.04s decode 408.9 t/s (1024 tok)
+cell-B decode math think=True#1: ttft 0.04s decode 435.3 t/s (1024 tok)
+cell-B depth 8K: 6141 tok, ttft 0.3s prefill 22226 t/s, decode 265.1 t/s
+cell-B depth 128K: 105825 tok, ttft 11.9s prefill 8867 t/s, decode 196.3 t/s
+cell-B depth 128K (cache hit): 105825 tok, ttft 4.6s prefill 22945 t/s, decode 223.5 t/s
+cell-B depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2259427 t/s, decode 202.3 t/s
+cell-B depth 1000K: 1019352 tok, ttft 61.6s prefill 16541 t/s, decode 208.2 t/s
+cell-B needle @1019373 tok: OK ('quartz-falcon-222')
+cell-B conc 1: aggregate 184 t/s, per stream 185.2 t/s
+cell-B conc 4: aggregate 458 t/s, per stream 122.0 t/s
+cell-B conc 8: aggregate 708 t/s, per stream 95.2 t/s
+cell-B conc 16: aggregate 984 t/s, per stream 66.5 t/s
+alive after: yes

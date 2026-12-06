@@ -1,0 +1,1 @@
+Proposed cell, RTX PRO 6000 Blackwell Workstation 96 GB: KV pool 3,718,848 FP4 tokens (published cell: 893,248 BF16); 1,019,352-token prompt prefilled in 61.6 s, needle at ~1.02M found; decode 399-465 tok/s code, 427-452 math, 169-186 story (thinking off, 1024 tokens); aggregate 184 / 458 / 708 / 984 tok/s at 1 / 4 / 8 / 16 streams.

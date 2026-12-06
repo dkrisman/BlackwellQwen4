@@ -1,0 +1,1 @@
+docs(qwen4): set reasoning and tool-call parsers in the recipe

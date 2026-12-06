@@ -1,0 +1,3 @@
+{"label": "cell-A", "time": "2026-12-06T01:15:54", "phase": "spec", "when": "before", "lines": ["metrics error: <HTTPError 404: 'Not Found'>"]}
+{"label": "cell-A", "time": "2026-12-06T01:15:55", "phase": "depth", "depth_k": 1000, "rep": 0, "cached": false, "prefill_tps": 1.3072093259539848, "garbage": true, "ttft": 0.7649884223937988, "decode_tps": 0.0, "prompt_tokens": 1, "completion_tokens": 1, "finish": null}
+{"label": "cell-A", "time": "2026-12-06T01:15:55", "phase": "spec", "when": "after", "lines": ["metrics error: <HTTPError 404: 'Not Found'>"]}
