@@ -1,8 +1,8 @@
-# Upstreaming: what, where, how (facts as of 2026-12-05)
+# Upstreaming: what, where, how (facts as of 2026-12-06)
 
 Full per-candidate facts (upstream state with file:line, duplicate searches, change size, policy quotes):
 [vLLM](docs/upstream/upstream-vllm.md) · [SGLang](docs/upstream/upstream-sglang.md) ·
-[TokenSpeed](docs/upstream/upstream-tokenspeed.md). Read-only research; nothing was posted upstream.
+[TokenSpeed](docs/upstream/upstream-tokenspeed.md). Research was read-only on 2026-12-05; what has since been filed or posted (by the user) is marked in the tables below.
 
 ## Baselines matter
 
