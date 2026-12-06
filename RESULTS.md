@@ -518,6 +518,21 @@ First image 9.3 s vs 5.4 s eager (all buckets captured on it). #54445 rescues th
 growing (+2.8 GiB for the video's graph). Our stacks do not set the ViT graph env, so nothing to deploy; upstream
 form = data comment on #52138, posted 2026-12-06 (issuecomment-7460862179).
 
+### SGLang #55754 (ViT patch budget) on the #55738 repro (2026-12-06, run28)
+
+Kylinny's PR (head 5f265d91) bounds pre-merge patches per ViT forward (`SGLANG_VIT_MAX_PATCHES`, default 65536), the
+fix proposed in #55738. Tested on `lmsysorg/sglang:dev` bba82113 + the PR's `qwen3_vl.py` (its `environ.py` line
+hand-added), Qwen3.8-27B-FP8, `--context-length 262144 --mem-fraction-static 0.91`, ~200K prompt then 2 x (1 + 4
+parallel 4096^2). Script `bench/repro-upstream/run28.sh`, raw `results/raw/run28/`.
+
+| arm | round 1 single / 4 parallel | round 2 single / 4 parallel | after |
+|---|---|---|---|
+| PR default (65536) | 29.2 s / 4/4 correct, 116.1 s wall | 9.5 s / 4/4 correct, 27.7 s wall | alive |
+| PR, `SGLANG_VIT_MAX_PATCHES=0` | 29.3 s / HTTP 500 x4 | connection reset | dead (scheduler OOM, 1.05 GiB) |
+
+Same timings as our own `sglang-vitchunk` patch (116.2 / 27.8 s), and cap 0 matches the stock failure. Once it merges,
+`patches/sglang-vitchunk/` can go.
+
 ### SGLang vs vLLM: text, multimodal, quality (2026-12-05, queue36 + queue37)
 
 All four stacks on current defaults, one cold boot each, PL 450 W. Scripts: `queue36.sh` (mm_bench first, then

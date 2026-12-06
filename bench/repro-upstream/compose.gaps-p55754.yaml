@@ -1,0 +1,8 @@
+# Overlay (2026-12-06): PR #55754 files (applied to the dev image bba82113 source) mounted over the image.
+services:
+  repro-sglang-min:
+    environment:
+      SGLANG_VIT_MAX_PATCHES: ${SGL_VIT_MAX_PATCHES:-65536}
+    volumes:
+      - /srv/qwen4/vgmem-overlay/p55754/sglang/srt/environ.py:/sgl-workspace/sglang/python/sglang/srt/environ.py:ro
+      - /srv/qwen4/vgmem-overlay/p55754/sglang/srt/models/qwen3_vl.py:/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py:ro

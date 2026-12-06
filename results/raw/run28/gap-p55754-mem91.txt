@@ -1,0 +1,21 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.2 - capped headroom 25.9 = 89.3 GiB -> OK
+boot ok=1 154s gpu 92754 MiB
+[2026-12-06 17:21:15 PID130] max_total_num_tokens=481370, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=36, context_len=262144, available_gpu_mem=5.21 GB
+text ~245K tok: ttft 60.748199224472046 prompt 199715: The first paragraph of the provided text states that Christopher Allen Lloyd is an American actor, voice actor, and comedian best known for his role as Emmett
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 91548 MiB
+round1 single big.png: (29.198750257492065, 'ZEBRA 42', 16403)
+round1 parallel #0: ttft 48.21675205230713 prompt 16403: APPLE 11
+round1 parallel #1: ttft 77.0225350856781 prompt 16403: RIVER 12
+round1 parallel #2: ttft 105.867924451828 prompt 16403: TIGER 13
+round1 parallel #3: ttft 115.75063395500183 prompt 16403: CLOUD 14
+round1 wall 116.1s
+round2 single big.png: (9.461187839508057, 'ZEBRA 42', 16403)
+round2 parallel #0: ttft 27.407407522201538 prompt 16403: APPLE 11
+round2 parallel #1: ttft 27.42137050628662 prompt 16403: RIVER 12
+round2 parallel #2: ttft 27.421640634536743 prompt 16403: TIGER 13
+round2 parallel #3: ttft 27.421205043792725 prompt 16403: CLOUD 14
+round2 wall 27.7s
+alive after: yes

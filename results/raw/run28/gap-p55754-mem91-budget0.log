@@ -1,0 +1,697 @@
+/sgl-workspace/sglang/python/sglang/launch_server.py:56: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+  Example: sglang serve --model-path <model> [options]
+  warnings.warn(
+[2026-12-06 17:25:46] muse_vr_plugin: sgl_compat engaged=False pid=1 layout=main reason=no component enabled
+[2026-12-06 17:25:46] muse_vr_plugin: warp_redux_volatile engaged=False pid=1 reason=the installed warp.cuh already carries the fix
+[2026-12-06 17:25:55] Attention backend not specified. Use flashinfer backend by default.
+[2026-12-06 17:26:05] muse_vr_plugin: sgl_compat engaged=False pid=130 layout=main reason=no component enabled
+[2026-12-06 17:26:05] muse_vr_plugin: warp_redux_volatile engaged=False pid=130 reason=the installed warp.cuh already carries the fix
+[2026-12-06 17:26:05 PID130] Init parallel begin.
+[2026-12-06 17:26:05 PID130] Init parallel ends. elapsed=0.16 s
+[2026-12-06 17:26:05] muse_vr_plugin: sgl_compat engaged=False pid=164 layout=main reason=no component enabled
+[2026-12-06 17:26:05] muse_vr_plugin: warp_redux_volatile engaged=False pid=164 reason=the installed warp.cuh already carries the fix
+[2026-12-06 17:26:06 PID130] Multimodal data loading enabled with 16 worker threads (auto).
+[2026-12-06 17:26:06 PID130] Linear attention kernel backend: decode=triton, prefill=triton, verify=triton
+[2026-12-06 17:26:07 PID130] Ignore import error when loading sglang.srt.models.modernbert: cannot import name 'add_prefix' from 'sglang.srt.utils' (/sgl-workspace/sglang/python/sglang/srt/utils/__init__.py)
+[2026-12-06 17:26:07] Ignore import error when loading sglang.srt.models.modernbert: cannot import name 'add_prefix' from 'sglang.srt.utils' (/sgl-workspace/sglang/python/sglang/srt/utils/__init__.py)
+[2026-12-06 17:26:07 PID130] Detected fp8 checkpoint.
+[2026-12-06 17:26:07] Multimodal data loading enabled with 16 worker threads (auto).
+[2026-12-06 17:26:07 PID130] Memory baseline taken. mem usage=0.00 GB
+[2026-12-06 17:26:07] Using default HuggingFace chat template with detected content format: openai
+[2026-12-06 17:26:07 PID130] Load weight begin. avail mem=92.72 GB
+[2026-12-06 17:26:07 PID130] Detected fp8 checkpoint.
+[2026-12-06 17:26:07 PID130] Multimodal attention backend not set. Use triton_attn.
+[2026-12-06 17:26:07 PID130] Using triton_attn as multimodal attention backend.
+[2026-12-06 17:26:07 PID130] using attn output gate!
+[2026-12-06 17:26:07] Auto-detected template features: reasoning_config=ReasoningToggleConfig(toggle_param='enable_thinking', default_enabled=True, special_case=None, effort_kwarg=None), reasoning_parser=qwen3, tool_call_parser=qwen3_coder
+Multi-thread loading shards:   0% Completed | 0/66 [00:00<?, ?it/s]Multi-thread loading shards:   5% Completed | 3/66 [00:00<00:02, 29.14it/s]Multi-thread loading shards:  11% Completed | 7/66 [00:00<00:01, 32.86it/s]Multi-thread loading shards:  17% Completed | 11/66 [00:00<00:01, 30.20it/s]Multi-thread loading shards:  23% Completed | 15/66 [00:00<00:01, 26.84it/s]Multi-thread loading shards:  27% Completed | 18/66 [00:00<00:01, 25.56it/s]Multi-thread loading shards:  33% Completed | 22/66 [00:00<00:01, 27.38it/s]Multi-thread loading shards:  38% Completed | 25/66 [00:00<00:01, 27.88it/s]Multi-thread loading shards:  44% Completed | 29/66 [00:01<00:01, 28.80it/s]Multi-thread loading shards:  50% Completed | 33/66 [00:01<00:01, 29.98it/s]Multi-thread loading shards:  56% Completed | 37/66 [00:01<00:00, 29.85it/s]Multi-thread loading shards:  61% Completed | 40/66 [00:01<00:00, 28.28it/s]Multi-thread loading shards:  65% Completed | 43/66 [00:01<00:00, 28.27it/s]Multi-thread loading shards:  70% Completed | 46/66 [00:01<00:00, 28.08it/s]Multi-thread loading shards:  74% Completed | 49/66 [00:01<00:00, 27.56it/s]Multi-thread loading shards:  79% Completed | 52/66 [00:01<00:00, 27.69it/s]Multi-thread loading shards:  83% Completed | 55/66 [00:01<00:00, 28.10it/s]Multi-thread loading shards:  89% Completed | 59/66 [00:02<00:00, 28.80it/s]Multi-thread loading shards:  95% Completed | 63/66 [00:02<00:00, 30.41it/s]Multi-thread loading shards: 100% Completed | 66/66 [00:02<00:00, 25.04it/s]
+[2026-12-06 17:26:10 PID130] Load weight end. elapsed=3.09 s, type=Qwen3_5ForConditionalGeneration, quant=fp8, fmt=e4m3, avail mem=64.26 GB, mem usage=28.47 GB.
+[2026-12-06 17:26:11 PID130] Reserving 0.10 GB of the KV budget for post-sizing multimodal allocations (feature-transport pools + embedding cache).
+[2026-12-06 17:26:11 PID130] max_running_requests is capped to 36 by the mamba state cache (max_mamba_cache_size=183, 5 state slots per request). To raise it: increase --mamba-full-memory-ratio or --max-mamba-cache-size, or halve the state size with --mamba-ssm-dtype bfloat16.
+[2026-12-06 17:26:11 PID130] Mamba Cache is allocated. max_mamba_cache_size: 183, conv_state size: 0.51GB, ssm_state size: 25.88GB 
+[2026-12-06 17:26:11 PID130] Warmed fused Mamba slot copy kernel in 265.675 ms
+[2026-12-06 17:26:11 PID130] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 481481, K size: 14.69 GB, V size: 14.69 GB
+[2026-12-06 17:26:11 PID130] Memory pool end. avail mem=8.37 GB
+[2026-12-06 17:26:11 PID130] Using hybrid linear attention backend for hybrid GDN models.
+[2026-12-06 17:26:11 PID130] GDN kernel dispatcher: decode=TritonGDNKernel, extend=TritonGDNKernel, verify=TritonGDNKernel packed_decode=True
+[2026-12-06 17:26:11 PID130] Capture target prefill CUDA graph begin. backend=breakable, num_tokens=[4, 8, 12, 16, 20, 24, 28, 32, 48, 64, 80, 96, 112, 128, 144, 160, 176, 192, 208, 224, 240, 256, 288, 320, 352, 384, 416, 448, 480, 512, 576, 640, 704, 768, 832, 896, 960, 1024, 1280, 1536, 1792, 2048, 2304, 2560, 2816, 3072, 3328, 3584, 3840, 4096, 4608, 5120, 5632, 6144, 6656, 7168, 7680, 8192], avail mem=7.92 GB
+  0%|          | 0/58 [00:00<?, ?it/s]Capturing prefill shape (num_tokens=8192 avail_mem=7.84 GB):   0%|          | 0/58 [00:00<?, ?it/s]Capturing prefill shape (num_tokens=8192 avail_mem=7.84 GB):   2%|▏         | 1/58 [01:15<1:11:27, 75.21s/it]Capturing prefill shape (num_tokens=7680 avail_mem=4.04 GB):   2%|▏         | 1/58 [01:15<1:11:27, 75.21s/it]Capturing prefill shape (num_tokens=7680 avail_mem=4.04 GB):   3%|▎         | 2/58 [01:17<30:01, 32.16s/it]  Capturing prefill shape (num_tokens=7168 avail_mem=4.03 GB):   3%|▎         | 2/58 [01:17<30:01, 32.16s/it]Capturing prefill shape (num_tokens=7168 avail_mem=4.03 GB):   5%|▌         | 3/58 [01:19<16:48, 18.33s/it]Capturing prefill shape (num_tokens=6656 avail_mem=4.02 GB):   5%|▌         | 3/58 [01:19<16:48, 18.33s/it]Capturing prefill shape (num_tokens=6656 avail_mem=4.02 GB):   7%|▋         | 4/58 [01:20<10:35, 11.77s/it]Capturing prefill shape (num_tokens=6144 avail_mem=4.01 GB):   7%|▋         | 4/58 [01:20<10:35, 11.77s/it]Capturing prefill shape (num_tokens=6144 avail_mem=4.01 GB):   9%|▊         | 5/58 [01:22<07:08,  8.08s/it]Capturing prefill shape (num_tokens=5632 avail_mem=4.00 GB):   9%|▊         | 5/58 [01:22<07:08,  8.08s/it]Capturing prefill shape (num_tokens=5632 avail_mem=4.00 GB):  10%|█         | 6/58 [01:23<05:01,  5.80s/it]Capturing prefill shape (num_tokens=5120 avail_mem=3.99 GB):  10%|█         | 6/58 [01:23<05:01,  5.80s/it]Capturing prefill shape (num_tokens=5120 avail_mem=3.99 GB):  12%|█▏        | 7/58 [01:24<03:39,  4.31s/it]Capturing prefill shape (num_tokens=4608 avail_mem=3.98 GB):  12%|█▏        | 7/58 [01:24<03:39,  4.31s/it]Capturing prefill shape (num_tokens=4608 avail_mem=3.98 GB):  14%|█▍        | 8/58 [01:26<02:44,  3.29s/it]Capturing prefill shape (num_tokens=4096 avail_mem=3.97 GB):  14%|█▍        | 8/58 [01:26<02:44,  3.29s/it]Capturing prefill shape (num_tokens=4096 avail_mem=3.97 GB):  16%|█▌        | 9/58 [01:27<02:05,  2.55s/it]Capturing prefill shape (num_tokens=3840 avail_mem=3.95 GB):  16%|█▌        | 9/58 [01:27<02:05,  2.55s/it]Capturing prefill shape (num_tokens=3840 avail_mem=3.95 GB):  17%|█▋        | 10/58 [01:27<01:37,  2.04s/it]Capturing prefill shape (num_tokens=3584 avail_mem=3.95 GB):  17%|█▋        | 10/58 [01:27<01:37,  2.04s/it]Capturing prefill shape (num_tokens=3584 avail_mem=3.95 GB):  19%|█▉        | 11/58 [01:28<01:18,  1.66s/it]Capturing prefill shape (num_tokens=3328 avail_mem=3.94 GB):  19%|█▉        | 11/58 [01:28<01:18,  1.66s/it]Capturing prefill shape (num_tokens=3328 avail_mem=3.94 GB):  21%|██        | 12/58 [01:29<01:03,  1.39s/it]Capturing prefill shape (num_tokens=3072 avail_mem=3.93 GB):  21%|██        | 12/58 [01:29<01:03,  1.39s/it]Capturing prefill shape (num_tokens=3072 avail_mem=3.93 GB):  22%|██▏       | 13/58 [01:30<00:52,  1.17s/it]Capturing prefill shape (num_tokens=2816 avail_mem=3.92 GB):  22%|██▏       | 13/58 [01:30<00:52,  1.17s/it]Capturing prefill shape (num_tokens=2816 avail_mem=3.92 GB):  24%|██▍       | 14/58 [01:30<00:44,  1.01s/it]Capturing prefill shape (num_tokens=2560 avail_mem=3.91 GB):  24%|██▍       | 14/58 [01:30<00:44,  1.01s/it]Capturing prefill shape (num_tokens=2560 avail_mem=3.91 GB):  26%|██▌       | 15/58 [01:31<00:37,  1.14it/s]Capturing prefill shape (num_tokens=2304 avail_mem=3.90 GB):  26%|██▌       | 15/58 [01:31<00:37,  1.14it/s]Capturing prefill shape (num_tokens=2304 avail_mem=3.90 GB):  28%|██▊       | 16/58 [01:31<00:32,  1.31it/s]Capturing prefill shape (num_tokens=2048 avail_mem=3.89 GB):  28%|██▊       | 16/58 [01:31<00:32,  1.31it/s]Capturing prefill shape (num_tokens=2048 avail_mem=3.89 GB):  29%|██▉       | 17/58 [01:32<00:27,  1.50it/s]Capturing prefill shape (num_tokens=1792 avail_mem=3.88 GB):  29%|██▉       | 17/58 [01:32<00:27,  1.50it/s]Capturing prefill shape (num_tokens=1792 avail_mem=3.88 GB):  31%|███       | 18/58 [01:32<00:23,  1.73it/s]Capturing prefill shape (num_tokens=1536 avail_mem=3.88 GB):  31%|███       | 18/58 [01:32<00:23,  1.73it/s]Capturing prefill shape (num_tokens=1536 avail_mem=3.88 GB):  33%|███▎      | 19/58 [01:33<00:19,  1.96it/s]Capturing prefill shape (num_tokens=1280 avail_mem=3.87 GB):  33%|███▎      | 19/58 [01:33<00:19,  1.96it/s]Capturing prefill shape (num_tokens=1280 avail_mem=3.87 GB):  34%|███▍      | 20/58 [01:33<00:16,  2.28it/s]Capturing prefill shape (num_tokens=1024 avail_mem=3.86 GB):  34%|███▍      | 20/58 [01:33<00:16,  2.28it/s]Capturing prefill shape (num_tokens=1024 avail_mem=3.86 GB):  36%|███▌      | 21/58 [01:33<00:14,  2.64it/s]Capturing prefill shape (num_tokens=960 avail_mem=3.85 GB):  36%|███▌      | 21/58 [01:33<00:14,  2.64it/s] Capturing prefill shape (num_tokens=960 avail_mem=3.85 GB):  38%|███▊      | 22/58 [01:33<00:12,  2.99it/s]Capturing prefill shape (num_tokens=896 avail_mem=3.80 GB):  38%|███▊      | 22/58 [01:33<00:12,  2.99it/s]Capturing prefill shape (num_tokens=896 avail_mem=3.80 GB):  40%|███▉      | 23/58 [01:33<00:10,  3.33it/s]Capturing prefill shape (num_tokens=832 avail_mem=3.78 GB):  40%|███▉      | 23/58 [01:33<00:10,  3.33it/s]Capturing prefill shape (num_tokens=832 avail_mem=3.78 GB):  41%|████▏     | 24/58 [01:34<00:09,  3.67it/s]Capturing prefill shape (num_tokens=768 avail_mem=3.77 GB):  41%|████▏     | 24/58 [01:34<00:09,  3.67it/s]Capturing prefill shape (num_tokens=768 avail_mem=3.77 GB):  43%|████▎     | 25/58 [01:34<00:08,  4.10it/s]Capturing prefill shape (num_tokens=704 avail_mem=3.76 GB):  43%|████▎     | 25/58 [01:34<00:08,  4.10it/s]Capturing prefill shape (num_tokens=704 avail_mem=3.76 GB):  45%|████▍     | 26/58 [01:34<00:07,  4.39it/s]Capturing prefill shape (num_tokens=640 avail_mem=3.74 GB):  45%|████▍     | 26/58 [01:34<00:07,  4.39it/s]Capturing prefill shape (num_tokens=640 avail_mem=3.74 GB):  47%|████▋     | 27/58 [01:34<00:06,  4.76it/s]Capturing prefill shape (num_tokens=576 avail_mem=3.73 GB):  47%|████▋     | 27/58 [01:34<00:06,  4.76it/s]Capturing prefill shape (num_tokens=576 avail_mem=3.73 GB):  48%|████▊     | 28/58 [01:34<00:05,  5.06it/s]Capturing prefill shape (num_tokens=512 avail_mem=3.71 GB):  48%|████▊     | 28/58 [01:34<00:05,  5.06it/s]Capturing prefill shape (num_tokens=512 avail_mem=3.71 GB):  50%|█████     | 29/58 [01:35<00:05,  5.32it/s]Capturing prefill shape (num_tokens=480 avail_mem=3.70 GB):  50%|█████     | 29/58 [01:35<00:05,  5.32it/s]Capturing prefill shape (num_tokens=480 avail_mem=3.70 GB):  52%|█████▏    | 30/58 [01:35<00:05,  5.52it/s]Capturing prefill shape (num_tokens=448 avail_mem=3.68 GB):  52%|█████▏    | 30/58 [01:35<00:05,  5.52it/s]Capturing prefill shape (num_tokens=448 avail_mem=3.68 GB):  53%|█████▎    | 31/58 [01:35<00:04,  5.69it/s]Capturing prefill shape (num_tokens=416 avail_mem=3.67 GB):  53%|█████▎    | 31/58 [01:35<00:04,  5.69it/s]Capturing prefill shape (num_tokens=416 avail_mem=3.67 GB):  55%|█████▌    | 32/58 [01:35<00:04,  5.79it/s]Capturing prefill shape (num_tokens=384 avail_mem=3.65 GB):  55%|█████▌    | 32/58 [01:35<00:04,  5.79it/s]Capturing prefill shape (num_tokens=384 avail_mem=3.65 GB):  57%|█████▋    | 33/58 [01:35<00:04,  5.86it/s]Capturing prefill shape (num_tokens=352 avail_mem=3.64 GB):  57%|█████▋    | 33/58 [01:35<00:04,  5.86it/s]Capturing prefill shape (num_tokens=352 avail_mem=3.64 GB):  59%|█████▊    | 34/58 [01:35<00:04,  5.89it/s]Capturing prefill shape (num_tokens=320 avail_mem=3.62 GB):  59%|█████▊    | 34/58 [01:35<00:04,  5.89it/s]Capturing prefill shape (num_tokens=320 avail_mem=3.62 GB):  60%|██████    | 35/58 [01:36<00:03,  5.91it/s]Capturing prefill shape (num_tokens=288 avail_mem=3.61 GB):  60%|██████    | 35/58 [01:36<00:03,  5.91it/s]Capturing prefill shape (num_tokens=288 avail_mem=3.61 GB):  62%|██████▏   | 36/58 [01:36<00:03,  5.93it/s]Capturing prefill shape (num_tokens=256 avail_mem=3.60 GB):  62%|██████▏   | 36/58 [01:36<00:03,  5.93it/s]Capturing prefill shape (num_tokens=256 avail_mem=3.60 GB):  64%|██████▍   | 37/58 [01:36<00:03,  5.97it/s]Capturing prefill shape (num_tokens=240 avail_mem=3.58 GB):  64%|██████▍   | 37/58 [01:36<00:03,  5.97it/s]Capturing prefill shape (num_tokens=240 avail_mem=3.58 GB):  66%|██████▌   | 38/58 [01:36<00:03,  6.00it/s]Capturing prefill shape (num_tokens=224 avail_mem=3.56 GB):  66%|██████▌   | 38/58 [01:36<00:03,  6.00it/s]Capturing prefill shape (num_tokens=224 avail_mem=3.56 GB):  67%|██████▋   | 39/58 [01:36<00:03,  6.03it/s]Capturing prefill shape (num_tokens=208 avail_mem=3.55 GB):  67%|██████▋   | 39/58 [01:36<00:03,  6.03it/s]Capturing prefill shape (num_tokens=208 avail_mem=3.55 GB):  69%|██████▉   | 40/58 [01:36<00:02,  6.02it/s]Capturing prefill shape (num_tokens=192 avail_mem=3.53 GB):  69%|██████▉   | 40/58 [01:36<00:02,  6.02it/s]Capturing prefill shape (num_tokens=192 avail_mem=3.53 GB):  71%|███████   | 41/58 [01:37<00:02,  6.03it/s]Capturing prefill shape (num_tokens=176 avail_mem=3.52 GB):  71%|███████   | 41/58 [01:37<00:02,  6.03it/s]Capturing prefill shape (num_tokens=176 avail_mem=3.52 GB):  72%|███████▏  | 42/58 [01:37<00:02,  6.05it/s]Capturing prefill shape (num_tokens=160 avail_mem=3.50 GB):  72%|███████▏  | 42/58 [01:37<00:02,  6.05it/s]Capturing prefill shape (num_tokens=160 avail_mem=3.50 GB):  74%|███████▍  | 43/58 [01:37<00:02,  6.07it/s]Capturing prefill shape (num_tokens=144 avail_mem=3.49 GB):  74%|███████▍  | 43/58 [01:37<00:02,  6.07it/s]Capturing prefill shape (num_tokens=144 avail_mem=3.49 GB):  76%|███████▌  | 44/58 [01:37<00:02,  6.06it/s]Capturing prefill shape (num_tokens=128 avail_mem=3.47 GB):  76%|███████▌  | 44/58 [01:37<00:02,  6.06it/s]Capturing prefill shape (num_tokens=128 avail_mem=3.47 GB):  78%|███████▊  | 45/58 [01:37<00:02,  6.09it/s]Capturing prefill shape (num_tokens=112 avail_mem=3.46 GB):  78%|███████▊  | 45/58 [01:37<00:02,  6.09it/s]Capturing prefill shape (num_tokens=112 avail_mem=3.46 GB):  79%|███████▉  | 46/58 [01:37<00:01,  6.13it/s]Capturing prefill shape (num_tokens=96 avail_mem=3.44 GB):  79%|███████▉  | 46/58 [01:37<00:01,  6.13it/s] Capturing prefill shape (num_tokens=96 avail_mem=3.44 GB):  81%|████████  | 47/58 [01:38<00:01,  6.15it/s]Capturing prefill shape (num_tokens=80 avail_mem=3.43 GB):  81%|████████  | 47/58 [01:38<00:01,  6.15it/s]Capturing prefill shape (num_tokens=80 avail_mem=3.43 GB):  83%|████████▎ | 48/58 [01:38<00:01,  6.15it/s]Capturing prefill shape (num_tokens=64 avail_mem=3.41 GB):  83%|████████▎ | 48/58 [01:38<00:01,  6.15it/s]Capturing prefill shape (num_tokens=64 avail_mem=3.41 GB):  84%|████████▍ | 49/58 [01:38<00:01,  6.13it/s]Capturing prefill shape (num_tokens=48 avail_mem=3.39 GB):  84%|████████▍ | 49/58 [01:38<00:01,  6.13it/s]Capturing prefill shape (num_tokens=48 avail_mem=3.39 GB):  86%|████████▌ | 50/58 [01:38<00:01,  6.13it/s]Capturing prefill shape (num_tokens=32 avail_mem=3.38 GB):  86%|████████▌ | 50/58 [01:38<00:01,  6.13it/s]Capturing prefill shape (num_tokens=32 avail_mem=3.38 GB):  88%|████████▊ | 51/58 [01:38<00:01,  6.06it/s]Capturing prefill shape (num_tokens=28 avail_mem=3.36 GB):  88%|████████▊ | 51/58 [01:38<00:01,  6.06it/s]Capturing prefill shape (num_tokens=28 avail_mem=3.36 GB):  90%|████████▉ | 52/58 [01:38<00:00,  6.08it/s]Capturing prefill shape (num_tokens=24 avail_mem=3.35 GB):  90%|████████▉ | 52/58 [01:38<00:00,  6.08it/s]Capturing prefill shape (num_tokens=24 avail_mem=3.35 GB):  91%|█████████▏| 53/58 [01:39<00:00,  6.13it/s]Capturing prefill shape (num_tokens=20 avail_mem=3.33 GB):  91%|█████████▏| 53/58 [01:39<00:00,  6.13it/s]Capturing prefill shape (num_tokens=20 avail_mem=3.33 GB):  93%|█████████▎| 54/58 [01:39<00:00,  6.14it/s]Capturing prefill shape (num_tokens=16 avail_mem=3.32 GB):  93%|█████████▎| 54/58 [01:39<00:00,  6.14it/s]Capturing prefill shape (num_tokens=16 avail_mem=3.32 GB):  95%|█████████▍| 55/58 [01:39<00:00,  6.12it/s]Capturing prefill shape (num_tokens=12 avail_mem=3.30 GB):  95%|█████████▍| 55/58 [01:39<00:00,  6.12it/s]Capturing prefill shape (num_tokens=12 avail_mem=3.30 GB):  97%|█████████▋| 56/58 [01:39<00:00,  6.14it/s]Capturing prefill shape (num_tokens=8 avail_mem=3.29 GB):  97%|█████████▋| 56/58 [01:39<00:00,  6.14it/s] Capturing prefill shape (num_tokens=8 avail_mem=3.29 GB):  98%|█████████▊| 57/58 [01:39<00:00,  6.15it/s]Capturing prefill shape (num_tokens=4 avail_mem=3.28 GB):  98%|█████████▊| 57/58 [01:39<00:00,  6.15it/s]Capturing prefill shape (num_tokens=4 avail_mem=3.28 GB): 100%|██████████| 58/58 [01:39<00:00,  6.17it/s]Capturing prefill shape (num_tokens=4 avail_mem=3.28 GB): 100%|██████████| 58/58 [01:39<00:00,  1.72s/it]
+[2026-12-06 17:27:52 PID130] Capture target prefill CUDA graph end. elapsed=100.62 s, mem usage=2.52 GB, avail mem=5.40 GB.
+[2026-12-06 17:27:52 PID130] Capture target decode CUDA graph begin. backend=full, num_tokens_per_req=1, avail mem=5.40 GB
+  0%|          | 0/9 [00:00<?, ?it/s]Capturing batches (bs=36 avail_mem=5.34 GB):   0%|          | 0/9 [00:00<?, ?it/s][2026-12-06 17:27:52 PID130] Using fused GDN decode QKVZ/BA unpack + indexed Conv1D.
+Capturing batches (bs=36 avail_mem=5.34 GB):  11%|█         | 1/9 [00:00<00:01,  6.46it/s]Capturing batches (bs=32 avail_mem=5.33 GB):  11%|█         | 1/9 [00:00<00:01,  6.46it/s]Capturing batches (bs=32 avail_mem=5.33 GB):  22%|██▏       | 2/9 [00:00<00:00,  7.14it/s]Capturing batches (bs=24 avail_mem=5.31 GB):  22%|██▏       | 2/9 [00:00<00:00,  7.14it/s]Capturing batches (bs=24 avail_mem=5.31 GB):  33%|███▎      | 3/9 [00:00<00:00,  7.48it/s]Capturing batches (bs=16 avail_mem=5.31 GB):  33%|███▎      | 3/9 [00:00<00:00,  7.48it/s]Capturing batches (bs=16 avail_mem=5.31 GB):  44%|████▍     | 4/9 [00:00<00:00,  6.59it/s]Capturing batches (bs=12 avail_mem=5.29 GB):  44%|████▍     | 4/9 [00:00<00:00,  6.59it/s]Capturing batches (bs=12 avail_mem=5.29 GB):  56%|█████▌    | 5/9 [00:00<00:00,  7.01it/s]Capturing batches (bs=8 avail_mem=5.28 GB):  56%|█████▌    | 5/9 [00:00<00:00,  7.01it/s] Capturing batches (bs=8 avail_mem=5.28 GB):  67%|██████▋   | 6/9 [00:00<00:00,  7.32it/s]Capturing batches (bs=4 avail_mem=5.26 GB):  67%|██████▋   | 6/9 [00:00<00:00,  7.32it/s]Capturing batches (bs=4 avail_mem=5.26 GB):  78%|███████▊  | 7/9 [00:00<00:00,  7.55it/s]Capturing batches (bs=2 avail_mem=5.26 GB):  78%|███████▊  | 7/9 [00:00<00:00,  7.55it/s]Capturing batches (bs=2 avail_mem=5.26 GB):  89%|████████▉ | 8/9 [00:01<00:00,  7.46it/s]Capturing batches (bs=1 avail_mem=5.23 GB):  89%|████████▉ | 8/9 [00:01<00:00,  7.46it/s]Capturing batches (bs=1 avail_mem=5.23 GB): 100%|██████████| 9/9 [00:01<00:00,  7.35it/s]Capturing batches (bs=1 avail_mem=5.23 GB): 100%|██████████| 9/9 [00:01<00:00,  7.24it/s]
+[2026-12-06 17:27:54 PID130] Capture target decode CUDA graph end. bs=[1, 2, 4, 8, 12, 16, 24, 32, 36], elapsed=1.73 s, mem usage=0.17 GB, avail mem=5.23 GB.
+[2026-12-06 17:27:54 PID130] max_total_num_tokens=481481, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=36, context_len=262144, available_gpu_mem=5.23 GB
+[2026-12-06 17:27:54 PID130] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.MAMBA: 2>). Tree Core: RustUnifiedTreeCore
+[2026-12-06 17:27:54 PID130] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=False hybrid_ssm=True hicache_attached=False
+[2026-12-06 17:27:54] Engine startup timings (s): load_weight=3.09, kv_cache_allocation=0.68, scheduler_e2e=109.56, cuda_graph={prefill=100.62, decode=1.73, target_verify=0.00, draft_prefill=0.00, draft_decode=0.00, draft_extend=0.00}, tokenizer_e2e=116.73
+[2026-12-06 17:27:54] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[2026-12-06 17:27:54] INFO:     Started server process [1]
+[2026-12-06 17:27:54] INFO:     Waiting for application startup.
+[2026-12-06 17:27:54] Using default chat sampling params from model generation config: {'temperature': 1.0, 'top_k': 20, 'top_p': 0.95}
+[2026-12-06 17:27:54] INFO:     Application startup complete.
+[2026-12-06 17:27:55] INFO:     127.0.0.1:34698 - "GET /model_info HTTP/1.1" 200 OK
+[2026-12-06 17:28:01 PID130] Prefill batch, #new-seq: 1, #new-token: 122, #cached-token: 0, full token usage: 0.00, mamba usage: 0.03, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 17.26
+[2026-12-06 17:28:05 PID130] Prefill batch, #new-seq: 1, #new-token: 53, #cached-token: 0, full token usage: 0.00, mamba usage: 0.02, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 13.82
+[2026-12-06 17:28:05] INFO:     172.18.0.1:38572 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-06 17:28:05] INFO:     127.0.0.1:34706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-06 17:28:05] INFO:     127.0.0.1:57666 - "POST /freeze_gc HTTP/1.1" 200 OK
+[2026-12-06 17:28:05] The server is fired up and ready to roll!
+[2026-12-06 17:28:06] parallel_prompt_encode: tokenizers encode_batch runs serially in this process (TOKENIZERS_PARALLELISM off or process forked after tokenizers used its pool); using the original encode.
+[2026-12-06 17:28:07 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.03, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 191524, cuda graph: True, input throughput (token/s): 3231.66
+[2026-12-06 17:28:08 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.05, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 183332, cuda graph: True, input throughput (token/s): 6800.58
+[2026-12-06 17:28:10 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.07, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 175140, cuda graph: True, input throughput (token/s): 6169.25
+[2026-12-06 17:28:11 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.09, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 166948, cuda graph: True, input throughput (token/s): 5666.54
+[2026-12-06 17:28:13 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.10, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 158756, cuda graph: True, input throughput (token/s): 5246.07
+[2026-12-06 17:28:14 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.12, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 150564, cuda graph: True, input throughput (token/s): 4874.16
+[2026-12-06 17:28:16 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.14, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 142372, cuda graph: True, input throughput (token/s): 4543.54
+[2026-12-06 17:28:18 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.15, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 134180, cuda graph: True, input throughput (token/s): 4239.40
+[2026-12-06 17:28:20 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.17, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 125988, cuda graph: True, input throughput (token/s): 3988.82
+[2026-12-06 17:28:22 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.19, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 117796, cuda graph: True, input throughput (token/s): 3760.81
+[2026-12-06 17:28:25 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.20, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 109604, cuda graph: True, input throughput (token/s): 3562.00
+[2026-12-06 17:28:27 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.22, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 101412, cuda graph: True, input throughput (token/s): 3390.48
+[2026-12-06 17:28:30 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.24, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 93220, cuda graph: True, input throughput (token/s): 3219.78
+[2026-12-06 17:28:32 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.26, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 85028, cuda graph: True, input throughput (token/s): 3070.41
+[2026-12-06 17:28:35 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.27, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 76836, cuda graph: True, input throughput (token/s): 2922.26
+[2026-12-06 17:28:38 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.29, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 68644, cuda graph: True, input throughput (token/s): 2799.80
+[2026-12-06 17:28:41 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.31, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 60452, cuda graph: True, input throughput (token/s): 2686.11
+[2026-12-06 17:28:44 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.32, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 52260, cuda graph: True, input throughput (token/s): 2570.95
+[2026-12-06 17:28:47 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.34, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 44068, cuda graph: True, input throughput (token/s): 2471.56
+[2026-12-06 17:28:51 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.36, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 35876, cuda graph: True, input throughput (token/s): 2376.84
+[2026-12-06 17:28:54 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.37, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 27684, cuda graph: True, input throughput (token/s): 2289.74
+[2026-12-06 17:28:58 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.39, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 19492, cuda graph: True, input throughput (token/s): 2211.85
+[2026-12-06 17:29:02 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.41, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 11300, cuda graph: True, input throughput (token/s): 2136.42
+[2026-12-06 17:29:05 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.41, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 3108, cuda graph: True, input throughput (token/s): 2397.06
+[2026-12-06 17:29:07 PID130] Prefill batch, #new-seq: 1, #new-token: 3108, #cached-token: 0, full token usage: 0.41, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 2319.10
+[2026-12-06 17:29:07] INFO:     172.18.0.1:53088 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-06 17:29:27 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.03, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 8211, cuda graph: True, input throughput (token/s): 400.43
+[2026-12-06 17:29:37 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.03, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 19, cuda graph: True, input throughput (token/s): 834.82
+[2026-12-06 17:29:37 PID130] Prefill batch, #new-seq: 1, #new-token: 19, #cached-token: 0, full token usage: 0.03, mamba usage: 0.02, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 5552.92
+[2026-12-06 17:29:37] INFO:     172.18.0.1:42690 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[2026-12-06 17:29:37 PID130] Decode batch, #running-req: 1, #full token: 16408, full token usage: 0.03, mamba num: 3, mamba usage: 0.02, cuda graph: True, gen throughput (token/s): 0.39, #queue-req: 0
+[2026-12-06 17:29:57 PID130] Prefill batch, #new-seq: 1, #new-token: 8192, #cached-token: 0, full token usage: 0.03, mamba usage: 0.02, #running-req: 0, #queue-req: 3, #pending-token: 8211, cuda graph: True, input throughput (token/s): 415.40
+[rank0]:[W1206 17:29:58.720450264 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 905969664 bytes (free: 431816704, total: 101962612736).
+[rank0]:[W1206 17:29:58.727226178 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1128267776 bytes (free: 719126528, total: 101962612736).
+[rank0]:[W1206 17:29:58.363141879 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1128267776 bytes (free: 1102905344, total: 101962612736).
+[rank0]:[W1206 17:29:58.363313289 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1128267776 bytes (free: 1102905344, total: 101962612736).
+[2026-12-06 17:29:59 PID130] OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of which 1.03 GiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 91.75 GiB memory in use. Of the allocated memory 89.52 GiB is allocated by PyTorch, with 1.50 GiB allocated in private pools (e.g., CUDA Graphs), and 619.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Fail when using backend: breakable for prefill runner.
+Possible suggestions:
+1. disable the prefill CUDA graph by --cuda-graph-backend-prefill=disabled
+2. if it is an OOM problem, set --mem-fraction-static to a smaller value (e.g., 0.8 or 0.7) or set --cuda-graph-max-bs-prefill to a smaller value (e.g., 2048)
+Open an issue on GitHub https://github.com/sgl-project/sglang/issues/new/choose 
+
+[2026-12-06 17:29:59 PID130] Scheduler hit an exception: Traceback (most recent call last):
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/scheduler.py", line 7900, in run_scheduler_process
+    scheduler.run_event_loop()
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/scheduler.py", line 2326, in run_event_loop
+    dispatch_event_loop(self)
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/scheduler.py", line 7736, in dispatch_event_loop
+    return _dispatch_event_loop_once(scheduler)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/scheduler.py", line 7751, in _dispatch_event_loop_once
+    scheduler.event_loop_overlap()
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/scheduler.py", line 2437, in event_loop_overlap
+    batch_result = self.run_batch(batch)
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/observability/scheduler_stage_metrics.py", line 189, in wrapper
+    return profiled_func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/nvtx_utils.py", line 114, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/scheduler.py", line 5971, in run_batch
+    batch_result = self.model_worker.forward_batch_generation(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tp_worker.py", line 738, in forward_batch_generation
+    out = self.model_runner.forward(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/model_executor/model_runner.py", line 2137, in forward
+    output = self._forward_raw(forward_batch, pp_proxy_tensors)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/model_executor/model_runner.py", line 365, in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/model_executor/model_runner.py", line 2352, in _forward_raw
+    ret = self.prefill_cuda_graph_runner.execute(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 2761, in execute
+    output = self._execute_body_capture(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 2618, in _execute_body_capture
+    return self.model_runner.model.forward(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py", line 1688, in forward
+    hidden_states = general_mm_embed_routine(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/mm_utils.py", line 824, in general_mm_embed_routine
+    input_embeds = prepare_mm_inputs(
+                   ^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/mm_utils.py", line 716, in prepare_mm_inputs
+    input_embeds, other_info = embed_mm_inputs(
+                               ^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/mm_utils.py", line 461, in embed_mm_inputs
+    embedding, mask, input_ids = get_embedding_and_mask(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/mm_schedule.py", line 817, in get_embedding_and_mask
+    embedding, input_ids = _get_chunked_prefill_embedding(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/mm_schedule.py", line 674, in _get_chunked_prefill_embedding
+    hash_to_embedding = _batch_encode_per_image_misses(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/mm_schedule.py", line 461, in _batch_encode_per_image_misses
+    all_miss_embedding = data_embedding_func(miss_items)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py", line 1431, in get_image_feature
+    return self._get_visual_feature(items, image_grid_thw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py", line 1456, in _get_visual_feature
+    visual_features = self._run_visual_patch_bounded(pixel_values, grid_thw)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py", line 1486, in _run_visual_patch_bounded
+    return self.visual(pixel_values, grid_thw=grid_thw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py", line 988, in forward
+    x = blk(
+        ^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py", line 280, in forward
+    mlp = self.mlp(norm2)
+          ^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/models/qwen3_vl.py", line 173, in forward
+    mlp_output, _ = self.linear_fc2(self.act(x_fc1))
+                                    ^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/transformers/activations.py", line 51, in forward
+    return self.act(input)
+           ^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of which 1.03 GiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 91.75 GiB memory in use. Of the allocated memory 89.52 GiB is allocated by PyTorch, with 1.50 GiB allocated in private pools (e.g., CUDA Graphs), and 619.24 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[2026-12-06 17:29:59] SIGQUIT received. signum=None, frame=None. It usually means one child failed.
+[2026-12-06 17:29:59] Sleeping 5 seconds before crash diagnostics to let GPU activity settle.
+[2026-12-06 17:30:04] No live scheduler processes found; skipping py-spy and CUDA coredump.
+[2026-12-06 17:30:04] kill_process_tree called: parent_pid=1, include_parent=True, pid=1
+[2026-12-06 17:30:04] ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+[2026-12-06 17:30:04] INFO:     172.18.0.1:46430 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2804, in _stream_one_response
+    await asyncio.wait_for(
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/auth.py", line 228, in __call__
+    await self.app(scope, receive, send)
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/http_middleware_patch.py", line 50, in __call__
+    await self.dispatch(request, call_next)
+  File "/sgl-workspace/sglang/python/sglang/srt/observability/http_request_metrics.py", line 81, in track_http_status_code
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/http_middleware_patch.py", line 47, in call_next
+    await self.app(scope, receive, send_and_capture)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 162, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py", line 492, in custom_handler
+    return await original_handler(ORJSONRequest(request.scope, request.receive))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 763, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 382, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py", line 1907, in openai_v1_chat_completions
+    await raw_request.app.state.openai_serving_chat.handle_request(
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 394, in handle_request
+    return await super().handle_request(request, raw_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_base.py", line 112, in handle_request
+    return await self._handle_streaming_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2447, in _handle_streaming_request
+    first_chunk = await generator.__anext__()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2564, in _generate_chat_stream
+    async for content in stream:
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 1205, in generate_request
+    async for response in self._wait_one_response(
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2811, in _stream_one_response
+    and await request.is_disconnected()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/requests.py", line 339, in is_disconnected
+    message = await self._receive()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 528, in receive
+    await self.message_event.wait()
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+[2026-12-06 17:30:04] ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2804, in _stream_one_response
+    await asyncio.wait_for(
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-06 17:30:04] INFO:     172.18.0.1:46462 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/auth.py", line 228, in __call__
+    await self.app(scope, receive, send)
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/http_middleware_patch.py", line 50, in __call__
+    await self.dispatch(request, call_next)
+  File "/sgl-workspace/sglang/python/sglang/srt/observability/http_request_metrics.py", line 81, in track_http_status_code
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/http_middleware_patch.py", line 47, in call_next
+    await self.app(scope, receive, send_and_capture)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 162, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py", line 492, in custom_handler
+    return await original_handler(ORJSONRequest(request.scope, request.receive))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 763, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 382, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py", line 1907, in openai_v1_chat_completions
+    await raw_request.app.state.openai_serving_chat.handle_request(
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 394, in handle_request
+    return await super().handle_request(request, raw_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_base.py", line 112, in handle_request
+    return await self._handle_streaming_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2447, in _handle_streaming_request
+    first_chunk = await generator.__anext__()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2564, in _generate_chat_stream
+    async for content in stream:
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 1205, in generate_request
+    async for response in self._wait_one_response(
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2811, in _stream_one_response
+    and await request.is_disconnected()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/requests.py", line 339, in is_disconnected
+    message = await self._receive()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 528, in receive
+    await self.message_event.wait()
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+[2026-12-06 17:30:04] ERROR:    Traceback (most recent call last):
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1509, in uvloop.loop.Loop.run_until_complete
+  File "uvloop/loop.pyx", line 1502, in uvloop.loop.Loop.run_until_complete
+  File "uvloop/loop.pyx", line 1371, in uvloop.loop.Loop.run_forever
+  File "uvloop/loop.pyx", line 551, in uvloop.loop.Loop._run
+  File "uvloop/loop.pyx", line 471, in uvloop.loop.Loop._on_idle
+  File "uvloop/cbhandles.pyx", line 86, in uvloop.loop.Handle._run
+  File "uvloop/cbhandles.pyx", line 64, in uvloop.loop.Handle._run
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 5225, in running_phase_sigquit_handler
+    kill_process_tree(os.getpid())
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/process.py", line 147, in kill_process_tree
+    sys.exit(0)
+SystemExit: 0
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 668, in lifespan
+    await receive()
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/telemetry/_runtime.py", line 214, in wrapped_receive
+    message = await receive()
+              ^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/lifespan/on.py", line 137, in receive
+    return await self.receive_queue.get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/queues.py", line 158, in get
+    await getter
+asyncio.exceptions.CancelledError
+
+[2026-12-06 17:30:04] ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2804, in _stream_one_response
+    await asyncio.wait_for(
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+[2026-12-06 17:30:04] INFO:     172.18.0.1:46432 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/auth.py", line 228, in __call__
+    await self.app(scope, receive, send)
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/http_middleware_patch.py", line 50, in __call__
+    await self.dispatch(request, call_next)
+  File "/sgl-workspace/sglang/python/sglang/srt/observability/http_request_metrics.py", line 81, in track_http_status_code
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/http_middleware_patch.py", line 47, in call_next
+    await self.app(scope, receive, send_and_capture)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 162, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py", line 492, in custom_handler
+    return await original_handler(ORJSONRequest(request.scope, request.receive))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 763, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 382, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py", line 1907, in openai_v1_chat_completions
+    await raw_request.app.state.openai_serving_chat.handle_request(
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 394, in handle_request
+    return await super().handle_request(request, raw_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_base.py", line 112, in handle_request
+    return await self._handle_streaming_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2447, in _handle_streaming_request
+    first_chunk = await generator.__anext__()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2564, in _generate_chat_stream
+    async for content in stream:
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 1205, in generate_request
+    async for response in self._wait_one_response(
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2811, in _stream_one_response
+    and await request.is_disconnected()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/requests.py", line 339, in is_disconnected
+    message = await self._receive()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 528, in receive
+    await self.message_event.wait()
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+[2026-12-06 17:30:04] ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+[2026-12-06 17:30:04] INFO:     172.18.0.1:46476 - "POST /v1/chat/completions HTTP/1.1" 500 Internal Server Error
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2804, in _stream_one_response
+    await asyncio.wait_for(
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py", line 519, in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/timeouts.py", line 115, in __aexit__
+    raise TimeoutError from exc_val
+TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 407, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/auth.py", line 228, in __call__
+    await self.app(scope, receive, send)
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/http_middleware_patch.py", line 50, in __call__
+    await self.dispatch(request, call_next)
+  File "/sgl-workspace/sglang/python/sglang/srt/observability/http_request_metrics.py", line 81, in track_http_status_code
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/utils/http_middleware_patch.py", line 47, in call_next
+    await self.app(scope, receive, send_and_capture)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 2930, in app
+    await route.handle(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 1376, in handle
+    await super().handle(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 176, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 162, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py", line 492, in custom_handler
+    return await original_handler(ORJSONRequest(request.scope, request.receive))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 763, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/fastapi/routing.py", line 382, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/http_server.py", line 1907, in openai_v1_chat_completions
+    await raw_request.app.state.openai_serving_chat.handle_request(
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 394, in handle_request
+    return await super().handle_request(request, raw_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_base.py", line 112, in handle_request
+    return await self._handle_streaming_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2447, in _handle_streaming_request
+    first_chunk = await generator.__anext__()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/sgl-workspace/sglang/python/sglang/srt/entrypoints/openai/serving_chat.py", line 2564, in _generate_chat_stream
+    async for content in stream:
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 1205, in generate_request
+    async for response in self._wait_one_response(
+  File "/sgl-workspace/sglang/python/sglang/srt/managers/tokenizer_manager.py", line 2811, in _stream_one_response
+    and await request.is_disconnected()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/starlette/requests.py", line 339, in is_disconnected
+    message = await self._receive()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/sglang/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 528, in receive
+    await self.message_event.wait()
+  File "/opt/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+[2026-12-06 17:30:04] kill_process_tree called: parent_pid=1, include_parent=False, pid=1
