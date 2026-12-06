@@ -1,4 +1,5 @@
-<!-- Draft comment for sgl-project/sglang#52138 (open PR, "[Perf] multimodal: Token-bucketed ViT CUDA graphs for Qwen3-VL
+<!-- POSTED 2026-12-06: https://github.com/sgl-project/sglang/pull/52138#issuecomment-7460862179
+Draft comment for sgl-project/sglang#52138 (open PR, "[Perf] multimodal: Token-bucketed ViT CUDA graphs for Qwen3-VL
 and Qwen3.5", by ruiling-smartbear, head 5f2a0e3, 2026-11-21). Thread state read 2026-12-06: two author pings, no human
 review. Adds SM120 data with fa4 (the PR gates to fa3): stock runner growth + video OOM, PR + fa4 fixes it, bit-identical.
 Raw: results/raw/vgmem/, RESULTS.md "ViT CUDA graph memory on SM120". Paste below the line. -->

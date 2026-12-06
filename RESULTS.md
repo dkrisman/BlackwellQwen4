@@ -497,7 +497,7 @@ Test (`results/raw/vgmem/`): Qwen3-VL-4B, fa4, `SGLANG_VIT_ENABLE_CUDA_GRAPH=1`;
 The PR's unit test with `VisionFlash4Attention`: 6 passed, all layouts bit-identical to eager. 12 graphs = 266 MiB.
 First image 9.3 s vs 5.4 s eager (all buckets captured on it). #54445 rescues the request but the scheduler keeps
 growing (+2.8 GiB for the video's graph). Our stacks do not set the ViT graph env, so nothing to deploy; upstream
-form = data comment on #52138 (`docs/upstream/comments/sglang-52138-vit-graph-fa4.md`).
+form = data comment on #52138, posted 2026-12-06 (issuecomment-7460862179).
 
 ### SGLang vs vLLM: text, multimodal, quality (2026-12-05, queue36 + queue37)
 
