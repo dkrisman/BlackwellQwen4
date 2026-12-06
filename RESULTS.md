@@ -475,8 +475,29 @@ End to end (new image each time, after warmup; median TTFT of 3 / wall of 4 conc
 
 Answers equal across backends (mm_test known-answer set + img_bench). Qwen3.8 120 s video TTFT 3.11 / 2.98 / 3.09 s.
 `SGLANG_VIT_ENABLE_CUDA_GRAPH=1` + fa4 works on SM120 (Qwen3-VL-4B). With the ViT graph, the 120 s video OOMs in the
-tokenizer-process torchvision resize under both backends (unrelated to attention). Open PR #53989 proposes sdpa as
+tokenizer-process torchvision resize under both backends (unrelated to attention; cause + fix in the next section). Open PR #53989 proposes sdpa as
 the SM120 default; sdpa ~= fa4 end to end here, slower on many short segments, and needs a graph special case.
+
+### ViT CUDA graph memory on SM120: the video OOM above, root cause and fix (2026-12-06)
+
+Cause: `ViTCudaGraphRunner` (main) captures one graph per exact `(seq_len, cu_seqlens)` layout, each with its own private
+pool and buffers, never freed. Every new image size grows the scheduler outside the static fraction until the tokenizer
+process's GPU video resize has no room. Open PR sgl-project/sglang#52138 replaces it for the Qwen3-VL tower with 12
+token-bucketed graphs (256-4096 tokens, one shared pool, larger batches eager) but allows only `fa3`.
+Test (`results/raw/vgmem/`): Qwen3-VL-4B, fa4, `SGLANG_VIT_ENABLE_CUDA_GRAPH=1`; 24 distinct image sizes, 4 repeats,
+120 s video. PR files mounted over the dev image, with `"fa4"` added to the backend tuple.
+
+| arm | scheduler GiB boot / after 24 sizes | 120 s video | answers = eager | median TTFT, images <= 1024^2 |
+|---|---|---|---|---|
+| graph off (eager) | 79.6 / 80.6 | ok, 1.68 s | - | 0.070 s |
+| graph on, main runner | 79.6 / 85.6 | HTTP 500 (tokenizer GPU resize OOM) | 22 / 29 | 0.075 s |
+| graph on, #52138 + fa4 | 79.7 / 80.9 | ok, 1.69 s | 29 / 29 | 0.065 s |
+| graph on, main runner + #54445 | 79.6 / 85.6 | ok via CPU retry, 3.52 s | 23 / 29 | 0.075 s |
+
+The PR's unit test with `VisionFlash4Attention`: 6 passed, all layouts bit-identical to eager. 12 graphs = 266 MiB.
+First image 9.3 s vs 5.4 s eager (all buckets captured on it). #54445 rescues the request but the scheduler keeps
+growing (+2.8 GiB for the video's graph). Our stacks do not set the ViT graph env, so nothing to deploy; upstream
+form = data comment on #52138 (`docs/upstream/comments/sglang-52138-vit-graph-fa4.md`).
 
 ### SGLang vs vLLM: text, multimodal, quality (2026-12-05, queue36 + queue37)
 

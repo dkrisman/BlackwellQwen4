@@ -1,0 +1,6 @@
+.....[(8, 8)] max|diff| 0.0 bit-equal True
+[(4, 6), (10, 12), (2, 2)] max|diff| 0.0 bit-equal True
+[(16, 16), (16, 32)] max|diff| 0.0 bit-equal True
+[(2, 2), (2, 2), (2, 2)] max|diff| 0.0 bit-equal True
+[(32, 32)] max|diff| 0.0 bit-equal True
+6 passed in 20.73s
