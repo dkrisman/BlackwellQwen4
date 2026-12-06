@@ -478,6 +478,25 @@ Answers equal across backends (mm_test known-answer set + img_bench). Qwen3.8 12
 tokenizer-process torchvision resize under both backends (unrelated to attention; cause + fix in the next section). Open PR #53989 proposes sdpa as
 the SM120 default; sdpa ~= fa4 end to end here, slower on many short segments, and needs a graph special case.
 
+### vLLM compose on the public nightly (2026-12-06, run27)
+
+`:qwen4` (f247de72b) is not public. Since vllm#72087 (NVFP4 QSA KV on SM12x), the Docker Hub tag
+`vllm/vllm-openai:nightly-c0e35334b8c4c904f45bd41eea3035a6634377d4` serves the same config. The `vllm` profile now
+defaults to it, with the hostmem overlay regenerated against its file (`patches/vllm-hostmem/ngram_embedding.nightly.py`;
+nightly's copy changed, the patch applies unchanged, vllm#59848 still open). Every other "ours" flag is unchanged.
+Rollback: `VLLM_IMAGE=vllm/vllm-openai:qwen4 VLLM_PLE_FILE=./patches/vllm-hostmem/ngram_embedding.py`. The `vllm-dflash`
+profile stays on its `:qwen4`-based overlay image. Raw: `results/raw/run27/`.
+
+| | nightly c0e35334 | `:qwen4`, 128 slots (run22 table; KV at util 0.95 from queue36/37) |
+|---|---|---|
+| KV pool (util 0.95, 128 slots) | 6,802,611 tok | 7.12M |
+| func | 4/4 | 4/4 |
+| decode story / code / math, thinking off | 179-192 / 267 / 259-275 | 168 / 264 / 258 |
+| 1M prompt (1,019,353 tok) | 54.5 s, needle OK | 52.5 s, needle OK |
+| conc 1 / 4 / 8 / 16 aggregate | 180 / 481 / 711 / 1128 | 159 / 462 / 719 / 1115 |
+| 2 x (1 + 4 parallel 4096^2), mm_test incl. 120 s video | all correct, engine healthy | pass |
+| host RAM (cgroup anon + shmem) | 26.6 GiB | ~27 GiB |
+
 ### ViT CUDA graph memory on SM120: the video OOM above, root cause and fix (2026-12-06)
 
 Cause: `ViTCudaGraphRunner` (main) captures one graph per exact `(seq_len, cu_seqlens)` layout, each with its own private

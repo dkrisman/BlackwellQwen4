@@ -1,0 +1,75 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 114.9 - capped headroom 25.9 = 89.0 GiB -> OK
+    image: vllm/vllm-openai:nightly-c0e35334
+        source: ~/docker/qwen4-bench/vllm-hostmem/ngram_embedding.nightly.py
+        target: /usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/common/ngram_embedding.py
+boot ok=1 227s gpu 93325 MiB
+(MainProcess pid=1) INFO 12-06 16:40:28 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwe
+(MainProcess pid=1) INFO 12-06 16:40:37 [cache.py:518] Using nvfp4 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(MainProcess pid=1) INFO 12-06 16:40:44 [utils.py:480] Launching Rust frontend: /usr/local/lib/python3.14/dist-packages/vllm/vllm-rs frontend --listen-fd 16 --input-listener-fd 20 --output-listener-fd 21 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {"attention_config": 
+(EngineCore pid=317) INFO 12-06 16:40:49 [core.py:158] Initializing a V1 LLM engine (v0.35.0rc1.dev342+gc0e35334b) with config: model='/model', speculative_config=SpeculativeConfig(method='mtp', model='/model', num_spec_tokens=3), tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=qwen4, 
+(EngineCore pid=317) INFO 12-06 16:41:24 [ngram_embedding.py:86] PLE table in exact-size registered host memory (THP): 19.07 GiB
+(EngineCore pid=317) INFO 12-06 16:42:03 [utils.py:415]   attention |    10 | QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4]                      | language_model.model.layers.[3-39 (10)].self_attn
+(EngineCore pid=317) INFO 12-06 16:42:03 [utils.py:415]   attention |    20 | QWEN4_EXP_QSA_INDEXER                                      | language_model.model.layers.[3-39 (10)].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+(EngineCore pid=317) INFO 12-06 16:42:04 [utils.py:415]   attention |     1 | QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4]                      | model.layers.[0].self_attn
+(EngineCore pid=317) INFO 12-06 16:42:04 [utils.py:415]   attention |     2 | QWEN4_EXP_QSA_INDEXER                                      | model.layers.[0].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+(EngineCore pid=317) INFO 12-06 16:42:05 [model_runner.py:464] Model loading took 39.39 GiB memory and 74.519534 seconds
+(EngineCore pid=317) INFO 12-06 16:42:55 [gpu_worker.py:838] Available KV cache memory: 48.41 GiB
+(EngineCore pid=317) INFO 12-06 16:43:12 [qwen4_exp_qsa_warmup.py:65] Warmed up Qwen4Exp QSA decode kernels: ((1, 1), (1, 2), (1, 4), (1, 8), (1, 32), (2, 1), (2, 2), (2, 4), (2, 8), (2, 32), (3, 1), (3, 2), (3, 4), (3, 8), (3, 32), (4, 1), (4, 2), (4, 4), (4, 8), (4, 32)).
+(EngineCore pid=317) INFO 12-06 16:43:17 [qwen4_exp_qsa_warmup.py:108] Warmed up Qwen4Exp QSA NVFP4 kernels: (1, 2, 4, 8, 16, 32, 64).
+(EngineCore pid=317) INFO 12-06 16:44:05 [gpu_worker.py:1209] Free memory on device (92.73/94.96 GiB) on startup. Desired GPU memory utilization is (0.95, 90.21 GiB). Actual usage is 40.59 GiB for consumed memory (weights + non-torch), 1.21 GiB for peak activation, and 2.17 GiB for CUDAGraph memory.
+(EngineCore pid=317) INFO 12-06 16:44:07 [kv_cache_utils.py:1218] GPU KV cache size: 6,802,611 tokens, Maximum concurrency for 1,048,576 tokens per request: 6.49x
+  cgroup current      63.99 GiB
+  pid 317 VLLM::EngineCore     size   1.40 rss   1.26 thp   0.00 GiB [heap]  []
+  pid 317 VLLM::EngineCore     size   1.38 rss   1.32 thp   0.00 GiB [heap]  []
+  pid 317 VLLM::EngineCore     size   2.00 rss   2.00 thp   0.00 GiB /dev/zero (deleted) []
+  pid 317 VLLM::EngineCore     size  19.07 rss  19.07 thp  14.12 GiB   []
+run27-vllm-nightly func reasoning_split: OK
+run27-vllm-nightly func thinking_off: OK
+run27-vllm-nightly func tool_nonstream: OK
+run27-vllm-nightly func tool_stream: OK
+run27-vllm-nightly decode story think=False#0: ttft 0.03s decode 192.3 t/s (997 tok)
+run27-vllm-nightly decode story think=False#1: ttft 0.03s decode 178.6 t/s (935 tok)
+run27-vllm-nightly decode code think=False#0: ttft 0.03s decode 267.5 t/s (1024 tok)
+run27-vllm-nightly decode code think=False#1: ttft 0.03s decode 267.4 t/s (1024 tok)
+run27-vllm-nightly decode math think=False#0: ttft 0.03s decode 259.1 t/s (486 tok)
+run27-vllm-nightly decode math think=False#1: ttft 0.03s decode 274.8 t/s (752 tok)
+run27-vllm-nightly decode story think=True#0: ttft 0.03s decode 183.1 t/s (1024 tok)
+run27-vllm-nightly decode story think=True#1: ttft 0.02s decode 190.0 t/s (1024 tok)
+run27-vllm-nightly decode code think=True#0: ttft 0.03s decode 204.2 t/s (1024 tok)
+run27-vllm-nightly decode code think=True#1: ttft 0.03s decode 199.3 t/s (1024 tok)
+run27-vllm-nightly decode math think=True#0: ttft 0.02s decode 270.7 t/s (1024 tok)
+run27-vllm-nightly decode math think=True#1: ttft 0.03s decode 266.7 t/s (1024 tok)
+run27-vllm-nightly depth 8K: 6141 tok, ttft 0.3s prefill 19337 t/s, decode 248.5 t/s
+run27-vllm-nightly depth 128K: 105825 tok, ttft 4.3s prefill 24645 t/s, decode 215.4 t/s
+run27-vllm-nightly depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1203299 t/s, decode 217.7 t/s
+run27-vllm-nightly depth 128K (cache hit): 105825 tok, ttft 0.1s prefill 1253788 t/s, decode 207.2 t/s
+run27-vllm-nightly depth 1000K: 1019353 tok, ttft 54.5s prefill 18692 t/s, decode 224.3 t/s
+run27-vllm-nightly needle @1019374 tok: OK ('quartz-meadow-175')
+run27-vllm-nightly conc 1: aggregate 180 t/s, per stream 180.8 t/s
+run27-vllm-nightly conc 4: aggregate 481 t/s, per stream 123.1 t/s
+run27-vllm-nightly conc 8: aggregate 711 t/s, per stream 94.0 t/s
+run27-vllm-nightly conc 16: aggregate 1128 t/s, per stream 75.9 t/s
+img round1 single big.png: (3.7022531032562256, 'ZEBRA 42', 16414)
+img round1 parallel #0: ttft 6.464256763458252 prompt 16414: APPLE 11
+img round1 parallel #1: ttft 13.34731149673462 prompt 16414: RIVER 12
+img round1 parallel #2: ttft 13.985456228256226 prompt 16414: TIGER 13
+img round1 parallel #3: ttft 9.920586347579956 prompt 16414: Cloud 14
+img round1 wall 14.0s
+img round2 single big.png: (3.0239953994750977, 'ZEBRA 42', 16414)
+img round2 parallel #0: ttft 11.55506682395935 prompt 16414: APPLE 11
+img round2 parallel #1: ttft 8.733479976654053 prompt 16414: RIVER 12
+img round2 parallel #2: ttft 5.910467863082886 prompt 16414: TIGER 13
+img round2 parallel #3: ttft 11.613493204116821 prompt 16414: Cloud 14
+img round2 wall 11.6s
+[small image] ttft 0.08 s, prompt 292 tok: The text written is "BLUE 7" and the background color is red.
+[small image repeat] ttft 0.05 s, prompt 292 tok: The text written is "BLUE 7" and the background color is red.
+[max image] ttft 2.97 s, prompt 16421 tok: ZEBRA 42 kiwi-913
+[video 10 s] ttft 0.38 s, prompt 2318 tok: Here are the numbers shown in the video, in order, along with their background colors:  * **1** – Red * **2** – Orange * **3** – Yellow * **4** – Green * **5** – Cyan * **6** – Blue * **7** – Purple * **8** – Magenta * **9** – Brown * **10** – Gray
+[video 120 s] ttft 1.43 s, prompt 12048 tok: There are 12 scenes in total. The scene labels in order are: 1. SCENE 1 2. SCENE 2 3. SCENE 3 4. SCENE 4 5. SCENE 5 6. SCENE 6 7. SCENE 7 8. SCENE 8 9. SCENE 9 10. SCENE 10 11. SCENE 11 12. SCENE 12
+[4x max image #0] ttft 3.29 s, prompt 16418 tok: ZEBRA 42
+[4x max image #1] ttft 3.22 s, prompt 16418 tok: zebra 42
+[4x max image #2] ttft 3.29 s, prompt 16418 tok: ZEBRA 42
+[4x max image #3] ttft 3.29 s, prompt 16418 tok: ZEBRA 42
+[audio] ttft None s, prompt None tok: HTTP 400: {"error":{"message":"audio decode error: Symphonia audio decode failed: audio decode error: Shape error: Symphonia probe failed: unsupported feature: core (probe): no suitable format reader found; ffmpeg fallback failed: audio decode error: ffprobe f
+[text after mm] ttft 0.03 s, prompt 37 tok: 391
+alive after: yes

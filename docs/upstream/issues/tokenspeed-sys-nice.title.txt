@@ -1,0 +1,1 @@
+[Bug] Startup fails in containers without CAP_SYS_NICE: "PermissionError: [Errno 1] get_mempolicy failed" (NUMA binding, #4163)

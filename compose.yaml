@@ -1,6 +1,6 @@
 # BlackwellQwen4: Qwen4-35B-A3B-FP8 on vLLM / SGLang / TokenSpeed, MTP and DFlash2, 1,048,576 context, on one
 # RTX PRO 6000 Blackwell (SM120, 96 GB). One profile at a time (each takes the whole GPU):
-#   docker compose --profile vllm up -d               # 127.0.0.1:15181  vllm/vllm-openai:qwen4          (recipe rtx_pro_6000)
+#   docker compose --profile vllm up -d               # 127.0.0.1:15181  vllm/vllm-openai:nightly-c0e35334b8c4... (recipe rtx_pro_6000)
 #   docker compose --profile vllm-dflash up -d        # 127.0.0.1:15186  local/vllm-openai:qwen4-dflash  (patches/vllm-dflash)
 #   docker compose --profile sglang up -d             # 127.0.0.1:15182  lmsysorg/sglang:qwen4           (cookbook rtxpro6000 fp8 mtp)
 #   docker compose --profile sglang-dflash up -d      # 127.0.0.1:15184  lmsysorg/sglang:qwen4
@@ -30,7 +30,10 @@ services:
   qwen4-vllm:
     <<: *engine
     profiles: ["vllm"]
-    image: vllm/vllm-openai:qwen4
+    # ours (2026-12-06): public nightly c0e35334 (main + vllm#72087, NVFP4 QSA KV on SM12x), index digest
+    # sha256:4b408d611f4b4ec2956a39e3eea489c4735c602b3923a2551e0fa58c036a3af8. The earlier non-public build:
+    # VLLM_IMAGE=vllm/vllm-openai:qwen4 VLLM_PLE_FILE=./patches/vllm-hostmem/ngram_embedding.py
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:nightly-c0e35334b8c4c904f45bd41eea3035a6634377d4}
     container_name: qwen4-vllm
     ports: ["127.0.0.1:15181:8000"]
     environment:
@@ -46,8 +49,9 @@ services:
     volumes:
       - ${QWEN4_ROOT:-./data}/Qwen4-35B-A3B-FP8:/model:ro
       - ${QWEN4_ROOT:-./data}/cache-vllm:/cache
-      # ours: PLE table in exact-size registered host memory when engram use_thp is on (vllm-hostmem/ngram_embedding.patch); no-op otherwise
-      - ./patches/vllm-hostmem/ngram_embedding.py:/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/common/ngram_embedding.py:ro
+      # ours: PLE table in exact-size registered host memory when engram use_thp is on (vllm-hostmem/ngram_embedding.patch,
+      # open upstream as vllm#59848); no-op otherwise. File = the image's own copy + the patch (.nightly.py for c0e35334)
+      - ${VLLM_PLE_FILE:-./patches/vllm-hostmem/ngram_embedding.nightly.py}:/usr/local/lib/python3.14/dist-packages/vllm/models/qwen4_exp/common/ngram_embedding.py:ro
     entrypoint: ["vllm", "serve", "/model"]
     command:
       - "--served-model-name"

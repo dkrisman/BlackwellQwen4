@@ -19,7 +19,7 @@ images and video, and paired quality. Includes every config change and patch we 
 | host | Ryzen 9 7950X3D, 124 GiB RAM, Ubuntu 24.04, kernel 7.0, Docker 29.10; engines capped at 64 GiB host RAM |
 | model | [Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) @4d35041f (35B total / 3B active, 20B n-gram embedding table in host RAM, 2B MTP head, vision tower) |
 | drafter | [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) @cb9d9b2 |
-| vLLM | `vllm/vllm-openai:qwen4` (0.1.dev26393+gf247de72b), digest `sha256:63a160da...` |
+| vLLM | `vllm/vllm-openai:qwen4` (0.1.dev26393+gf247de72b), digest `sha256:63a160da...`; the compose now defaults to the public `vllm/vllm-openai:nightly-c0e35334b8c4...` (same config passes, KV -4.5%; RESULTS.md "vLLM compose on the public nightly") |
 | SGLang | `lmsysorg/sglang:qwen4` (0.5.24.dev1+gcd1dc28), digest `sha256:a574b8c4...` |
 | TokenSpeed | source build of lightseekorg/tokenspeed @5284403b5 for `12.0a` (published images had no SM120 build) |
 
