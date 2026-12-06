@@ -2,7 +2,7 @@
 issuecomment-7462509499). Finding: on the Qwen4 DFlash config the PR's row bound is not enough, because
 _get_visual_feature materializes every item's pixel values first; per-group materialization fixes it.
 Raw: results/raw/sglang-stack/stack1-default.txt (PR only, round 2 OOM) and stack2-default.txt (+ per-group, pass).
-Fork commit 64709b0e03 on branch qwen4-stack (link once the fork is pushed). SGLang allows AI-written text. Paste below the line. -->
+Fork commit 64709b0e03 on branch qwen4-stack (pushed 2026-12-06, linked below). SGLang allows AI-written text. Paste below the line. -->
 
 ---
 
@@ -19,7 +19,7 @@ The failing call is inside `_run_visual_patch_bounded`: `torch.OutOfMemoryError:
 
 What I think happens: `_get_visual_feature` still calls `_materialize_visual_items(items, range(len(items)), ...)` before the bounded loop, so every image in the step is on the GPU as `pixel_values` before the first ViT chunk runs. A 4096x4096 image is 65,536 patches x 1,536 values, about 192 MiB in bf16, so four images hold roughly 0.6 GiB more than one. The ViT activations are bounded now, but that extra pixel memory is not, and after a 1M prompt at 0.91 there is only about 0.5 GiB free.
 
-The change I tested groups items by the same `SGLANG_VIT_MAX_PATCHES` budget and materializes each group only when it runs. Inside a group, `_run_visual_patch_bounded` still splits an item that is over the cap. `get_image_feature` and `get_video_feature` pass the number of grid rows per item. When that's missing or doesn't match, or the cap is 0, it falls back to one group, which is the PR's current behavior. Your unit test file still passes (6 of 6 on CPU). Here's the diff against this PR:
+The change I tested groups items by the same `SGLANG_VIT_MAX_PATCHES` budget and materializes each group only when it runs. Inside a group, `_run_visual_patch_bounded` still splits an item that is over the cap. `get_image_feature` and `get_video_feature` pass the number of grid rows per item. When that's missing or doesn't match, or the cap is 0, it falls back to one group, which is the PR's current behavior. Your unit test file still passes (6 of 6 on CPU). Here's the diff against this PR (also as a commit: https://github.com/dkrisman/sglang/commit/64709b0e03):
 
 <details><summary>diff (qwen3_vl.py, +67 / -5)</summary>
 
