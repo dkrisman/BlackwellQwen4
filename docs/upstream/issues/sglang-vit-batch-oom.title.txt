@@ -1,0 +1,1 @@
+[Bug] Qwen3-VL family: concurrent large images are encoded in one ViT forward, which OOMs the scheduler and kills the server

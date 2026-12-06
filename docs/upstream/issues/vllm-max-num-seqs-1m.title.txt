@@ -1,0 +1,1 @@
+[Performance]: Default `max_num_seqs` (1024) ignores `max_model_len`; at 1M context it pins ~18 GiB of extra host memory and costs 15% of the KV cache

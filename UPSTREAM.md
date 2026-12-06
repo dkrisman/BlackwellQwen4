@@ -78,6 +78,8 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
 1. Issues: SGLang ViT OOM (with the repro sequence), vLLM `max_num_seqs` at 1M (with the numbers above).
    Facts packets: [sglang-vit-batch-oom](docs/upstream/packets/sglang-vit-batch-oom.md),
    [vllm-max-num-seqs-1m](docs/upstream/packets/vllm-max-num-seqs-1m.md).
+   Issue drafts (paste-ready body + title): `docs/upstream/issues/`; the SGLang standalone repro
+   (`sglang_vit_oom_repro.py`) reproduces on stock main (`results/raw/repro/gap-sgldev-issue-repro.txt`).
 2. SGLang ViT PR once the issue is acknowledged: patch (`environ.py` `EnvInt` + `qwen3_vl.py`) and CPU unit test
    ready in `patches/sglang-vitchunk/` (`vitchunk-main.patch`, `vitchunk-test.patch`).
 3. Small issue: SGLang `nvfp4` error message.
