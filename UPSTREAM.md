@@ -36,7 +36,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 | `tokenspeed-dflash` (Qwen4 taps) | TokenSpeed | disabled on purpose (`supports_aux_capture = False`, #2840) | feature-request issue, patch as reference |
 | `tokenspeed-qsa` (top-k launch tune, 1M 94 -> 86 s) | TokenSpeed | Hopper uses the same triton kernel | PR only after an H100/H200 measurement |
 | `vllm-dflash` ring fix | vLLM | **merged** (#71242, same value) | drop when we move to a newer image |
-| `vllm-dflash` aux taps + `dflash` gate | vLLM | **open PR #66787** (+ issue #56088) | data comment drafted (`docs/upstream/comments/vllm-66787-*`); no new PR |
+| `vllm-dflash` aux taps + `dflash` gate | vLLM | **open PR #66787** (+ issue #56088) | **data comment posted 2026-12-06** (issuecomment-7452700311); no new PR |
 | `vllm-hostmem` (exact-size PLE pinning) | vLLM | **open PR #59848** (same fix, default on, tested on RTX PRO 6000); nightly f8d3513 still pins a 32 GiB block | data comment drafted (`docs/upstream/comments/vllm-59848-*`); no new PR |
 | `sglang-mmcpu` (video on CPU) | SGLang | **open PR #54679** (`--mm-preprocessing-device cpu`) | data comment drafted (`docs/upstream/comments/sglang-54679-*`); drop our env patch when it lands |
 | SGLang level-3 checkpoints for 1st-repeat hits | SGLang | covered (#51901/#52720, fixes #55555/#52724) | none |
