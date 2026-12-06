@@ -1,0 +1,14 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.3 - capped headroom 25.9 = 89.4 GiB -> OK
+model=/data/vllm/hf-cache/hub/models--nvidia--Muse-Glimmer-30B-NVFP4/snapshots/47818374517751c48c55cde2621594926b1888b6 backend=triton_attn
+boot_s=226
+[small image] ttft 7.99 s, prompt 428 tok: to=selfWhat text is written and what is the background color?  The image shows red background, text "BLUE 7". So text is "BLUE 7". Background color is red (or maybe bright red). Could be #FF0000.  Answer: Text is BLUE 7, background is red.  Possibly note discr
+[small image repeat] ttft 0.07 s, prompt 428 tok: to=selfWhat text is written and what is the background color?  The image shows red background, text "BLUE 7". So text is BLUE 7, background color is red (or maybe bright red). Could be #FF0000.  Answer: Text is "BLUE 7" in black on a red background.  Possibly 
+[max image] ttft 1.35 s, prompt 4164 tok: to=selfRead all text in the image, including any small text.  The image has "ZEBRA 42" in center large. Bottom right "kiwi-913". So output text.  Probably just transcribe.  Return both.  Maybe preserve layout? Just read all text.  Answer: ZEBRA 42 kiwi-913  Pr
+[video 10 s] ttft 0.04 s, prompt 71 tok: to=selfThe user says in Mongolian? "List the numbers shown, in order, with each background color."  Probably image? No image provided. Maybe missing? Could be a common problem? "List the numbers shown, in order, with each background color." Might be a referenc
+[video 120 s] ttft 0.07 s, prompt 71 tok: to=selfassistant to=userThere is no text or content provided in your message to analyze.  Please provide the script, screenplay, or document you want me to count scenes from, and I will list each scene label in order.
+[4x max image #0] ttft 1.6 s, prompt 4161 tok: to=selfRequest 0: read the large text.  The image shows "ZEBRA 42" in center, and bottom right "ki
+[4x max image #1] ttft 2.38 s, prompt 4161 tok: to=selfRequest 1: read the large text.  The image shows "ZEBRA 42" large in center. Also bottom right "
+[4x max image #2] ttft 2.4 s, prompt 4161 tok: to=selfRequest 2: read the large text.  The image shows "ZEBRA 42" large in center, and bottom right "
+[4x max image #3] ttft 2.4 s, prompt 4161 tok: to=selfRequest 3: read the large text.  The image shows "ZEBRA 42" large in center, and bottom right "
+[audio] ttft 0.02 s, prompt 60 tok: to=selfTranscribe.  Transcribe.  No context? Probably user wants transcription? Maybe they uploaded image? No image. Might be missing. Could be a request to transcribe something but no source provided.  Possibly user expects transcription of something? Might b
+[text after mm] ttft 0.02 s, prompt 69 tok: to=selfWhat is 17*23? Answer only the number.  Answer only the number.  17*23 = 391? Let's compute: 17*20=340, 17*3=51, total 391. Yes.  Answer only the number. So output 391.  Probably just 391.  No extra text. Probably just number.  Follow instruction: Answe

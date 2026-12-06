@@ -446,6 +446,38 @@ fa4 is 2.5x faster on large images, equal on small ones, no failures.
 -> default `--mm-attention-backend ${SGL_MM_ATTN:-fa4}` (`SGL_MM_ATTN=triton_attn` = old). Defaults-only boot: 136 s,
 KV 6,692,160 tokens, 4.89 GB free; mm_test all correct, 4096^2 image 3.92 s.
 
+### fa4 vision attention on SM120, three models, vs triton_attn and sdpa (2026-12-06)
+
+Stock `lmsysorg/sglang:dev` (bba82113, `vision.py` = main HEAD), only `--mm-attention-backend` changed. Raw:
+`results/raw/fa4vision/` (`kernel_ab.py`, `img_bench.py`, `imgsum.py` + outputs). On SM120 the fa4 call runs through
+the `fa4_sm120` forward-host bridge of the vendored FA4 CuTe interface.
+
+Kernel (16 heads, bf16, non-causal varlen; ms; max abs err vs fp32 <= 0.009 fa4/sdpa, <= 0.013 triton):
+
+| head dim | 1 image 65,536 patches: fa4 / triton / sdpa | 258 x 64-token segments: fa4 / triton / sdpa |
+|---|---|---|
+| 64 | 68 / 121 / 63 | 0.10 / 0.17 / 2.81 |
+| 72 | 85 / 311 / 92 | 0.14 / 0.87 / 2.85 |
+| 80 | 79 / 148 / 90 | 0.16 / 0.22 / 2.85 |
+| 88 | 95 / 315 / 99 | 0.17 / 0.93 / 2.88 |
+| 96 | 103 / 151 / 92 | 0.15 / 0.22 / 2.95 |
+| 112 | 107 / 158 / 128 | 0.19 / 0.23 / 2.95 |
+| 128 | 135 / 165 / 125 | 0.21 / 0.23 / 2.94 |
+| 256 | 287 / fails (smem) / 275 | 0.41 / fails / 3.28 |
+
+End to end (new image each time, after warmup; median TTFT of 3 / wall of 4 concurrent):
+
+| model (ViT head dim) | 4096^2: triton / fa4 / sdpa | 4 x 4096^2: triton / fa4 / sdpa |
+|---|---|---|
+| Qwen3-VL-4B-Instruct (64) | 7.51 / 4.88 / 4.67 s | 40.0 / 24.3 / 23.1 s |
+| Qwen3.8-27B-FP8 (72) | 29.29 / 10.62 / 11.19 s | 116.8 / 41.6 / 44.1 s |
+| Muse-Glimmer-30B-NVFP4 (96) | 1.35 / 1.29 / 1.32 s (downsized ~4K tok) | 5.33 / 5.09 / 5.24 s |
+
+Answers equal across backends (mm_test known-answer set + img_bench). Qwen3.8 120 s video TTFT 3.11 / 2.98 / 3.09 s.
+`SGLANG_VIT_ENABLE_CUDA_GRAPH=1` + fa4 works on SM120 (Qwen3-VL-4B). With the ViT graph, the 120 s video OOMs in the
+tokenizer-process torchvision resize under both backends (unrelated to attention). Open PR #53989 proposes sdpa as
+the SM120 default; sdpa ~= fa4 end to end here, slower on many short segments, and needs a graph special case.
+
 ### SGLang vs vLLM: text, multimodal, quality (2026-12-05, queue36 + queue37)
 
 All four stacks on current defaults, one cold boot each, PL 450 W. Scripts: `queue36.sh` (mm_bench first, then

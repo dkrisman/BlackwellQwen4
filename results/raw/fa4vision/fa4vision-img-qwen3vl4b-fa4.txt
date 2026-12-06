@@ -1,0 +1,19 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.4 - capped headroom 25.9 = 89.5 GiB -> OK
+model=~/.cache/huggingface/hub/models--Qwen--Qwen3-VL-4B-Instruct/snapshots/ebb281ec70b05090aa6165b016eac8ec08e71b17 backend=fa4
+boot_s=56
+{"arm": "qwen3vl4b-fa4", "test": "warmup", "i": 0, "ttft": 9.01, "wall": 14.42, "prompt": 280, "ok": true, "answer": "LEMON 15"}
+{"arm": "qwen3vl4b-fa4", "test": "warmup", "i": 1, "ttft": 5.28, "wall": 14.42, "prompt": 16408, "ok": true, "answer": "ROBOT 82"}
+{"arm": "qwen3vl4b-fa4", "test": "img 1024 x3 sequential", "i": 0, "ttft": 0.1, "wall": 0.39, "prompt": 1048, "ok": false, "answer": "WALRUS 93"}
+{"arm": "qwen3vl4b-fa4", "test": "img 1024 x3 sequential", "i": 1, "ttft": 0.09, "wall": 0.39, "prompt": 1048, "ok": true, "answer": "MANGO 67"}
+{"arm": "qwen3vl4b-fa4", "test": "img 1024 x3 sequential", "i": 2, "ttft": 0.09, "wall": 0.39, "prompt": 1048, "ok": true, "answer": "cloud 44"}
+{"arm": "qwen3vl4b-fa4", "test": "img 2048 x3 sequential", "i": 0, "ttft": 0.42, "wall": 1.4, "prompt": 4120, "ok": true, "answer": "WALRUS 46"}
+{"arm": "qwen3vl4b-fa4", "test": "img 2048 x3 sequential", "i": 1, "ttft": 0.42, "wall": 1.4, "prompt": 4120, "ok": true, "answer": "APPLE 46"}
+{"arm": "qwen3vl4b-fa4", "test": "img 2048 x3 sequential", "i": 2, "ttft": 0.41, "wall": 1.4, "prompt": 4120, "ok": true, "answer": "TIGER 28"}
+{"arm": "qwen3vl4b-fa4", "test": "img 4096 x3 sequential", "i": 0, "ttft": 4.88, "wall": 14.94, "prompt": 16408, "ok": true, "answer": "TIGER 36"}
+{"arm": "qwen3vl4b-fa4", "test": "img 4096 x3 sequential", "i": 1, "ttft": 4.88, "wall": 14.94, "prompt": 16408, "ok": true, "answer": "LEMON 50"}
+{"arm": "qwen3vl4b-fa4", "test": "img 4096 x3 sequential", "i": 2, "ttft": 4.89, "wall": 14.94, "prompt": 16408, "ok": true, "answer": "TIGER 12"}
+{"arm": "qwen3vl4b-fa4", "test": "img 4096 x4 concurrent", "i": 0, "ttft": 7.14, "wall": 24.25, "prompt": 16408, "ok": true, "answer": "MANGO 13"}
+{"arm": "qwen3vl4b-fa4", "test": "img 4096 x4 concurrent", "i": 1, "ttft": 19.83, "wall": 24.25, "prompt": 16408, "ok": true, "answer": "ORBIT 73"}
+{"arm": "qwen3vl4b-fa4", "test": "img 4096 x4 concurrent", "i": 2, "ttft": 13.47, "wall": 24.25, "prompt": 16408, "ok": true, "answer": "PIANO 16"}
+{"arm": "qwen3vl4b-fa4", "test": "img 4096 x4 concurrent", "i": 3, "ttft": 23.99, "wall": 24.25, "prompt": 16408, "ok": true, "answer": "MANGO 55"}
+{"arm": "qwen3vl4b-fa4", "test": "3 images (512+2048+4096) in one request", "i": 0, "ttft": 7.46, "wall": 7.67, "prompt": 20764, "ok": true, "answer": "PIANO 12 SPIDER 56 ORBIT 78"}

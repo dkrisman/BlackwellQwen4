@@ -1,0 +1,14 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 114.4 - capped headroom 25.9 = 88.5 GiB -> OK
+model=/data/vllm/hf-cache/hub/models--Qwen--Qwen3.8-27B-FP8/snapshots/017b9c7af6b5689d5dd426a76e0bc077eb5ca20a backend=fa4
+boot_s=136
+[small image] ttft 8.08 s, prompt 281 tok: The text written is **"BLUE 7"**, and the background color is **red**.
+[small image repeat] ttft 0.04 s, prompt 281 tok: The text written is "BLUE 7" and the background color is red.
+[max image] ttft 10.49 s, prompt 16410 tok: ZEBRA 42 kiwi-913
+[video 10 s] ttft 0.72 s, prompt 2307 tok: Based on the images provided, here is the list of numbers in order with their corresponding background colors:  - **1** on a **red** background - **2** on an **orange** background - **3** on a **yellow** background - **4** on a **green** background - **5** on 
+[video 120 s] ttft 2.98 s, prompt 12037 tok: There are 12 scenes in total. The scene labels in order are: SCENE 1, SCENE 2, SCENE 3, SCENE 4, SCENE 5, SCENE 6, SCENE 7, SCENE 8, SCENE 9, SCENE 10, SCENE 11, SCENE 12.
+[4x max image #0] ttft 5.99 s, prompt 16407 tok: ZEBRA 42
+[4x max image #1] ttft 6.0 s, prompt 16407 tok: ZEBRA 42
+[4x max image #2] ttft 6.0 s, prompt 16407 tok: ZEBRA 42
+[4x max image #3] ttft 6.0 s, prompt 16407 tok: ZEBRA 42
+[audio] ttft None s, prompt None tok: HTTP 400: {"object":"error","message":"Unexpected item type in content.","type":"BadRequest","param":null,"code":400}
+[text after mm] ttft 0.03 s, prompt 26 tok: 391

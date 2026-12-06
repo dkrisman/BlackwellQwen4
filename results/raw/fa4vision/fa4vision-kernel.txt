@@ -1,0 +1,51 @@
+membudget: need 32 + margin 12 GiB vs MemAvailable 115.1 - capped headroom 25.9 = 89.2 GiB -> OK
+{"gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition", "cap": [12, 0], "torch": "2.14.1+cu130"}
+{"D": 64, "case": "varlen", "N": 5447, "fa4": {"err": 0.00452, "first_s": 1.05, "ms": 0.256}, "triton_attn": {"err": 0.00609, "first_s": 1.69, "ms": 0.497}}
+{"D": 64, "case": "varlen+strided", "N": 5447, "fa4": {"err": 0.00508, "first_s": 0.0, "ms": 0.226}, "triton_attn": {"err": 0.00652, "first_s": 0.0, "ms": 0.512}}
+{"D": 64, "case": "window64", "N": 16406, "fa4": {"err": 0.00518, "first_s": 0.0, "ms": 0.092}, "triton_attn": {"err": 0.00911, "first_s": 0.0, "ms": 0.168}}
+{"D": 64, "case": "single16k", "N": 16384, "fa4": {"err": 0.0003, "first_s": 0.0, "ms": 3.168}, "triton_attn": {"err": 0.00029, "first_s": 0.01, "ms": 6.181}}
+{"D": 64, "case": "single16k+strided", "N": 16384, "fa4": {"err": 0.00028, "first_s": 0.0, "ms": 3.967}, "triton_attn": {"err": 0.00035, "first_s": 0.01, "ms": 6.846}}
+{"D": 64, "case": "max65536", "N": 65536, "fa4": {"err": 0.00014, "first_s": 0.07, "ms": 67.167}, "triton_attn": {"err": 0.00015, "first_s": 0.12, "ms": 119.933}}
+{"D": 72, "case": "varlen", "N": 5447, "fa4": {"err": 0.0042, "first_s": 0.86, "ms": 0.347}, "triton_attn": {"err": 0.00833, "first_s": 1.1, "ms": 1.17}}
+{"D": 72, "case": "varlen+strided", "N": 5447, "fa4": {"err": 0.00476, "first_s": 0.0, "ms": 0.353}, "triton_attn": {"err": 0.00685, "first_s": 0.0, "ms": 1.175}}
+{"D": 72, "case": "window64", "N": 16406, "fa4": {"err": 0.00658, "first_s": 0.0, "ms": 0.137}, "triton_attn": {"err": 0.01174, "first_s": 0.0, "ms": 0.927}}
+{"D": 72, "case": "single16k", "N": 16384, "fa4": {"err": 0.00026, "first_s": 0.0, "ms": 4.618}, "triton_attn": {"err": 0.00036, "first_s": 0.02, "ms": 19.154}}
+{"D": 72, "case": "single16k+strided", "N": 16384, "fa4": {"err": 0.00031, "first_s": 0.01, "ms": 5.134}, "triton_attn": {"err": 0.0003, "first_s": 0.02, "ms": 19.72}}
+{"D": 72, "case": "max65536", "N": 65536, "fa4": {"err": 0.00016, "first_s": 0.08, "ms": 84.371}, "triton_attn": {"err": 0.0002, "first_s": 0.31, "ms": 311.737}}
+{"D": 80, "case": "varlen", "N": 5447, "fa4": {"err": 0.00541, "first_s": 0.85, "ms": 0.313}, "triton_attn": {"err": 0.00659, "first_s": 0.46, "ms": 0.614}}
+{"D": 80, "case": "varlen+strided", "N": 5447, "fa4": {"err": 0.00472, "first_s": 0.0, "ms": 0.314}, "triton_attn": {"err": 0.00798, "first_s": 0.0, "ms": 0.614}}
+{"D": 80, "case": "window64", "N": 16406, "fa4": {"err": 0.00705, "first_s": 0.0, "ms": 0.163}, "triton_attn": {"err": 0.01043, "first_s": 0.0, "ms": 0.213}}
+{"D": 80, "case": "single16k", "N": 16384, "fa4": {"err": 0.0003, "first_s": 0.0, "ms": 4.112}, "triton_attn": {"err": 0.00031, "first_s": 0.01, "ms": 8.637}}
+{"D": 80, "case": "single16k+strided", "N": 16384, "fa4": {"err": 0.00027, "first_s": 0.0, "ms": 4.684}, "triton_attn": {"err": 0.00031, "first_s": 0.01, "ms": 8.692}}
+{"D": 80, "case": "max65536", "N": 65536, "fa4": {"err": 0.00014, "first_s": 0.08, "ms": 78.145}, "triton_attn": {"err": 0.00015, "first_s": 0.15, "ms": 148.205}}
+{"D": 88, "case": "varlen", "N": 5447, "fa4": {"err": 0.00455, "first_s": 0.97, "ms": 0.364}, "triton_attn": {"err": 0.0066, "first_s": 1.09, "ms": 1.154}}
+{"D": 88, "case": "varlen+strided", "N": 5447, "fa4": {"err": 0.00621, "first_s": 0.0, "ms": 0.364}, "triton_attn": {"err": 0.0119, "first_s": 0.0, "ms": 1.185}}
+{"D": 88, "case": "window64", "N": 16406, "fa4": {"err": 0.00785, "first_s": 0.0, "ms": 0.167}, "triton_attn": {"err": 0.01292, "first_s": 0.0, "ms": 0.961}}
+{"D": 88, "case": "single16k", "N": 16384, "fa4": {"err": 0.00027, "first_s": 0.01, "ms": 4.96}, "triton_attn": {"err": 0.00028, "first_s": 0.02, "ms": 19.606}}
+{"D": 88, "case": "single16k+strided", "N": 16384, "fa4": {"err": 0.00027, "first_s": 0.01, "ms": 5.699}, "triton_attn": {"err": 0.00044, "first_s": 0.02, "ms": 19.791}}
+{"D": 88, "case": "max65536", "N": 65536, "fa4": {"err": 0.00014, "first_s": 0.09, "ms": 94.132}, "triton_attn": {"err": 0.00016, "first_s": 0.32, "ms": 315.753}}
+{"D": 96, "case": "varlen", "N": 5447, "fa4": {"err": 0.00425, "first_s": 0.69, "ms": 0.349}, "triton_attn": {"err": 0.00623, "first_s": 0.46, "ms": 0.622}}
+{"D": 96, "case": "varlen+strided", "N": 5447, "fa4": {"err": 0.00597, "first_s": 0.0, "ms": 0.328}, "triton_attn": {"err": 0.00744, "first_s": 0.0, "ms": 0.582}}
+{"D": 96, "case": "window64", "N": 16406, "fa4": {"err": 0.00815, "first_s": 0.0, "ms": 0.15}, "triton_attn": {"err": 0.00878, "first_s": 0.0, "ms": 0.215}}
+{"D": 96, "case": "single16k", "N": 16384, "fa4": {"err": 0.00026, "first_s": 0.01, "ms": 5.256}, "triton_attn": {"err": 0.00028, "first_s": 0.01, "ms": 8.993}}
+{"D": 96, "case": "single16k+strided", "N": 16384, "fa4": {"err": 0.00028, "first_s": 0.01, "ms": 6.213}, "triton_attn": {"err": 0.00047, "first_s": 0.01, "ms": 9.115}}
+{"D": 96, "case": "max65536", "N": 65536, "fa4": {"err": 0.00015, "first_s": 0.1, "ms": 102.091}, "triton_attn": {"err": 0.00015, "first_s": 0.15, "ms": 151.105}}
+{"D": 112, "case": "varlen", "N": 5447, "fa4": {"err": 0.00524, "first_s": 1.06, "ms": 0.401}, "triton_attn": {"err": 0.00941, "first_s": 0.47, "ms": 0.593}}
+{"D": 112, "case": "varlen+strided", "N": 5447, "fa4": {"err": 0.00579, "first_s": 0.0, "ms": 0.404}, "triton_attn": {"err": 0.00904, "first_s": 0.0, "ms": 0.628}}
+{"D": 112, "case": "window64", "N": 16406, "fa4": {"err": 0.0084, "first_s": 0.0, "ms": 0.172}, "triton_attn": {"err": 0.01061, "first_s": 0.0, "ms": 0.225}}
+{"D": 112, "case": "single16k", "N": 16384, "fa4": {"err": 0.00029, "first_s": 0.01, "ms": 5.528}, "triton_attn": {"err": 0.00033, "first_s": 0.01, "ms": 9.442}}
+{"D": 112, "case": "single16k+strided", "N": 16384, "fa4": {"err": 0.00027, "first_s": 0.01, "ms": 6.364}, "triton_attn": {"err": 0.00037, "first_s": 0.01, "ms": 9.559}}
+{"D": 112, "case": "max65536", "N": 65536, "fa4": {"err": 0.00015, "first_s": 0.1, "ms": 106.083}, "triton_attn": {"err": 0.00019, "first_s": 0.16, "ms": 156.912}}
+{"D": 128, "case": "varlen", "N": 5447, "fa4": {"err": 0.0052, "first_s": 0.78, "ms": 0.467}, "triton_attn": {"err": 0.00857, "first_s": 0.46, "ms": 0.65}}
+{"D": 128, "case": "varlen+strided", "N": 5447, "fa4": {"err": 0.00444, "first_s": 0.0, "ms": 0.461}, "triton_attn": {"err": 0.00899, "first_s": 0.0, "ms": 0.611}}
+{"D": 128, "case": "window64", "N": 16406, "fa4": {"err": 0.00742, "first_s": 0.0, "ms": 0.207}, "triton_attn": {"err": 0.01051, "first_s": 0.0, "ms": 0.235}}
+{"D": 128, "case": "single16k", "N": 16384, "fa4": {"err": 0.00026, "first_s": 0.01, "ms": 7.085}, "triton_attn": {"err": 0.0003, "first_s": 0.01, "ms": 10.0}}
+{"D": 128, "case": "single16k+strided", "N": 16384, "fa4": {"err": 0.00048, "first_s": 0.01, "ms": 8.26}, "triton_attn": {"err": 0.0005, "first_s": 0.01, "ms": 9.998}}
+{"D": 128, "case": "max65536", "N": 65536, "fa4": {"err": 0.00016, "first_s": 0.13, "ms": 133.981}, "triton_attn": {"err": 0.00015, "first_s": 0.16, "ms": 163.662}}
+{"D": 256, "case": "varlen", "N": 5447, "fa4": {"err": 0.00534, "first_s": 1.28, "ms": 0.979}, "triton_attn": {"fail": "OutOfResources(163840, 101376, 'shared memory')"}}
+{"D": 256, "case": "varlen+strided", "N": 5447, "fa4": {"err": 0.00498, "first_s": 0.0, "ms": 0.987}, "triton_attn": {"fail": "OutOfResources(163840, 101376, 'shared memory')"}}
+{"D": 256, "case": "window64", "N": 16406, "fa4": {"err": 0.00881, "first_s": 0.0, "ms": 0.404}, "triton_attn": {"fail": "OutOfResources(163840, 101376, 'shared memory')"}}
+{"D": 256, "case": "single16k", "N": 16384, "fa4": {"err": 0.00027, "first_s": 0.02, "ms": 17.272}, "triton_attn": {"fail": "OutOfResources(163840, 101376, 'shared memory')"}}
+{"D": 256, "case": "single16k+strided", "N": 16384, "fa4": {"err": 0.00027, "first_s": 0.02, "ms": 17.128}, "triton_attn": {"fail": "OutOfResources(163840, 101376, 'shared memory')"}}
+{"D": 256, "case": "max65536", "N": 65536, "fa4": {"err": 0.00016, "first_s": 0.28, "ms": 283.573}, "triton_attn": {"fail": "OutOfResources(163840, 101376, 'shared memory')"}}
+exit 0 2026-12-06T07:05:00-05:00

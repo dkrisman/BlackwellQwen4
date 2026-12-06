@@ -1,0 +1,19 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.4 - capped headroom 25.9 = 89.5 GiB -> OK
+model=/data/vllm/hf-cache/hub/models--nvidia--Muse-Glimmer-30B-NVFP4/snapshots/47818374517751c48c55cde2621594926b1888b6 backend=triton_attn
+boot_s=206
+{"arm": "muse30b-nvfp4-triton_attn", "test": "warmup", "i": 0, "ttft": 5.34, "wall": 11.49, "prompt": 431, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image s"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "warmup", "i": 1, "ttft": 1.35, "wall": 11.49, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 1024 x3 sequential", "i": 0, "ttft": 0.37, "wall": 2.44, "prompt": 1439, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image s"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 1024 x3 sequential", "i": 1, "ttft": 0.37, "wall": 2.44, "prompt": 1439, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image s"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 1024 x3 sequential", "i": 2, "ttft": 0.37, "wall": 2.44, "prompt": 1439, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image s"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 2048 x3 sequential", "i": 0, "ttft": 1.23, "wall": 5.19, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 2048 x3 sequential", "i": 1, "ttft": 1.38, "wall": 5.19, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 2048 x3 sequential", "i": 2, "ttft": 1.24, "wall": 5.19, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 4096 x3 sequential", "i": 0, "ttft": 1.35, "wall": 5.41, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 4096 x3 sequential", "i": 1, "ttft": 1.35, "wall": 5.41, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 4096 x3 sequential", "i": 2, "ttft": 1.35, "wall": 5.41, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 4096 x4 concurrent", "i": 0, "ttft": 4.39, "wall": 5.33, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image s"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 4096 x4 concurrent", "i": 1, "ttft": 2.91, "wall": 5.33, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 4096 x4 concurrent", "i": 2, "ttft": 4.84, "wall": 5.33, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "img 4096 x4 concurrent", "i": 3, "ttft": 4.84, "wall": 5.33, "prompt": 4166, "ok": true, "answer": "to=selfRead the large text in each image. Reply with the text only.  The image h"}
+{"arm": "muse30b-nvfp4-triton_attn", "test": "3 images (512+2048+4096) in one request", "i": 0, "ttft": 3.72, "wall": 4.17, "prompt": 8623, "ok": false, "answer": "to=selfRead the large text in each image. Reply with the text only.  We need out"}

@@ -1,0 +1,17 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.0 - capped headroom 25.9 = 89.1 GiB -> OK
+model=~/.cache/huggingface/hub/models--Qwen--Qwen3-VL-4B-Instruct/snapshots/ebb281ec70b05090aa6165b016eac8ec08e71b17 backend=fa4 SGLANG_VIT_ENABLE_CUDA_GRAPH=1
+boot_s=56
+[small image] ttft 4.25 s, prompt 277 tok: The text written is "BLUE7" and the background color is red.
+[small image repeat] ttft 0.09 s, prompt 277 tok: The text written is "BLUE7" and the background color is red.
+[max image] ttft 5.18 s, prompt 16406 tok: ZEBRA 42 kiwi-913
+[video 10 s] ttft 0.51 s, prompt 2303 tok: 1 - red 2 - orange 3 - yellow 4 - green 5 - cyan 6 - blue 7 - purple 8 - pink 9 - red 10 - gray
+[video 120 s] ttft None s, prompt None tok: HTTP 500: {"object":"error","message":"Internal server error: CUDA out of memory. Tried to allocate 2.47 GiB. GPU 0 has a total capacity of 94.96 GiB of which 2.02 GiB is free. Including non-PyTorch memory, this process has 7.12 GiB memory in use. Process 132 
+[4x max image #0] ttft 1.58 s, prompt 16403 tok: ZEBRA 42
+[4x max image #1] ttft 1.58 s, prompt 16403 tok: The large text reads: "ZEBRA 42".
+[4x max image #2] ttft 1.58 s, prompt 16403 tok: ZEBRA 42
+[4x max image #3] ttft 1.59 s, prompt 16403 tok: ZEBRA 42
+[audio] ttft 0.01 s, prompt 11 tok: Transcribed.
+[text after mm] ttft 0.02 s, prompt 22 tok: 391
+SGLANG_VIT_ENABLE_CUDA_GRAPH=1
+66:Traceback (most recent call last):
+101:torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.47 GiB. GPU 0 has a total capacity of 94.96 GiB of which 2.02 GiB is free. Including non-PyTorch memory, this process has 7.12 GiB memory in use. Process 132 has 84.29 GiB memory in use. Of the allocated memory 6.12 GiB is allocated
