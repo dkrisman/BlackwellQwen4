@@ -1438,23 +1438,38 @@ class Qwen3VLForConditionalGeneration(nn.Module):
     def _get_visual_feature(
         self, items: List[MultimodalDataItem], grid_thw: torch.Tensor
     ) -> torch.Tensor:
-        # ours (qwen4-bench 2026-12-05, sglang-vitchunk): stock runs ONE ViT forward over every uncached item in the
-        # batch; 4 concurrent 4096^2 images (4 x 65K patches) OOM the scheduler at mem 0.91 (~4.9 GB headroom) while
-        # one fits. Split into groups of <= SGLANG_VIT_MAX_PATCHES pre-merge patches (default 65536 = one max image);
-        # an item above the budget still runs alone. Output rows are per item in order, so dim-0 concat is exact.
+        # One vision-tower forward holds activations for the summed patches of all its
+        # items, so a batch of several large images can run out of memory where one
+        # image at a time fits. Encode in groups of at most SGLANG_VIT_MAX_PATCHES
+        # pre-merge patches; an item above the cap runs alone. Output rows are per
+        # item and in order, so concatenating the groups' outputs is exact.
         assert grid_thw.dim() == 2, grid_thw.dim()
-        budget = int(__import__("os").environ.get("SGLANG_VIT_MAX_PATCHES", "65536") or 0)
-        if budget > 0 and not self.use_data_parallel and len(items) > 1 and grid_thw.shape[0] == len(items):
+        budget = envs.SGLANG_VIT_MAX_PATCHES.get()
+        if (
+            budget > 0
+            and not self.use_data_parallel
+            and len(items) > 1
+            and grid_thw.shape[0] == len(items)
+        ):
             patches = grid_thw.prod(dim=1).tolist()
             if sum(patches) > budget:
-                groups, cur, n = [], [], 0
+                groups, group, group_patches = [], [], 0
                 for i, p in enumerate(patches):
-                    if cur and n + p > budget:
-                        groups.append(cur); cur, n = [], 0
-                    cur.append(i); n += p
-                groups.append(cur)
-                return torch.cat([self._get_visual_feature_group([items[i] for i in g], grid_thw[g])
-                                  for g in groups], dim=0)
+                    if group and group_patches + p > budget:
+                        groups.append(group)
+                        group, group_patches = [], 0
+                    group.append(i)
+                    group_patches += p
+                groups.append(group)
+                return torch.cat(
+                    [
+                        self._get_visual_feature_group(
+                            [items[i] for i in group], grid_thw[group]
+                        )
+                        for group in groups
+                    ],
+                    dim=0,
+                )
         return self._get_visual_feature_group(items, grid_thw)
 
     def _get_visual_feature_group(

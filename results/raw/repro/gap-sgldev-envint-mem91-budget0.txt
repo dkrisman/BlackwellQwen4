@@ -1,0 +1,29 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.8 - capped headroom 25.9 = 89.9 GiB -> OK
+boot ok=1 144s gpu 92760 MiB
+[2026-12-06 02:29:49 PID130] max_total_num_tokens=481365, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=36, context_len=262144, available_gpu_mem=5.24 GB
+text ~245K tok: ttft 61.5401074886322 prompt 199716: The document provided is a compilation of several distinct academic papers and reports, primarily focusing on the security vulnerabilities of Large Language Mod
+/usr/libexec/gnome-remote-desktop-daemon, 558 MiB
+/usr/share/rustdesk/rustdesk, 592 MiB
+python3, 660 MiB
+sglang::scheduler, 91548 MiB
+round1 single big.png: (29.293569803237915, 'ZEBRA 42', 16403)
+round1 parallel #0: ttft None prompt None: HTTP 500: Internal Server Error
+round1 parallel #1: ttft None prompt None: HTTP 500: Internal Server Error
+round1 parallel #2: ttft None prompt None: HTTP 500: Internal Server Error
+round1 parallel #3: ttft None prompt None: HTTP 500: Internal Server Error
+round1 wall 26.3s
+round2 single big.png: (None, "ERR ConnectionResetError(104, 'Connection reset by peer')", None)
+round2 parallel #0: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round2 parallel #1: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round2 parallel #2: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+round2 parallel #3: ttft None prompt None: ERR URLError(ConnectionResetError(104, 'Connection reset by peer'))
+round2 wall 0.0s
+alive after: NO
+98:[2026-12-06 02:31:54 PID130] OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of which 1.03 GiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 91.75 GiB memory in use. Of the allocated memory
+105:[2026-12-06 02:31:54 PID130] Scheduler hit an exception: Traceback (most recent call last):
+217:torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 94.96 GiB of which 1.03 GiB is free. Process 1 has 660.00 MiB memory in use. Including non-PyTorch memory, this process has 91.75 GiB memory in use. Of the allocated memory 89.52 GiB is allocate
+224:Traceback (most recent call last):
+235:Traceback (most recent call last):
+247:Traceback (most recent call last):
+334:Traceback (most recent call last):
+345:Traceback (most recent call last):

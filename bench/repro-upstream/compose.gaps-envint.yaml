@@ -1,0 +1,6 @@
+# Overlay: environ.py with SGLANG_VIT_MAX_PATCHES as an EnvInt (dev-image tree + the one entry), for the upstream form
+# of the vitchunk patch (qwen3_vl.main.py reads envs.SGLANG_VIT_MAX_PATCHES). Use with compose.gaps-vitchunk.yaml.
+services:
+  repro-sglang-min:
+    volumes:
+      - ${SGL_ENVIRON_FILE:-./patches/sglang-vitchunk/environ.dev.py}:/sgl-workspace/sglang/python/sglang/srt/environ.py:ro

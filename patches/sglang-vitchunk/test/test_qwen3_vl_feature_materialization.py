@@ -1,6 +1,5 @@
 """Regression tests for Qwen3-VL multimodal feature materialization."""
 
-import os
 import unittest
 from contextlib import nullcontext
 from types import SimpleNamespace
@@ -8,6 +7,7 @@ from unittest.mock import Mock, patch
 
 import torch
 
+from sglang.srt.environ import envs
 from sglang.srt.managers.req_types import MultimodalDataItem, MultimodalInputs
 from sglang.srt.models.qwen3_vl import Qwen3VLForConditionalGeneration
 from sglang.srt.multimodal.modality import Modality
@@ -210,12 +210,12 @@ class TestQwen3VLFeatureMaterialization(CustomTestCase):
         )
 
     def _image_feature_under_budget(self, items, budget):
-        env = {k: v for k, v in os.environ.items() if k != "SGLANG_VIT_MAX_PATCHES"}
-        if budget is not None:
-            env["SGLANG_VIT_MAX_PATCHES"] = str(budget)
         visual = _BlockDiagonalVisual()
         model = self._model(visual, use_data_parallel=False)
-        with patch.dict(os.environ, env, clear=True):
+        knob = envs.SGLANG_VIT_MAX_PATCHES
+        with knob.override(0 if budget is None else budget):
+            if budget is None:
+                knob.clear()  # unset: the default applies
             output = model.get_image_feature(items)
         return output, visual.calls
 

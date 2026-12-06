@@ -12,8 +12,10 @@ repro), `bench/repro-upstream/gaps.sh` (all arms below); outputs `results/raw/re
   `python3 -m sglang.check_env` output ("Issues without this will be closed"). The smallest repro below was rerun on
   the latest release image (1.0.0) and on the `dev` image (main `bba82113`); both reproduce. `check_env` output of
   the release image: `results/raw/repro/gap-sglmain-check_env.txt`.
-- A PR is judged against main HEAD: `patches/sglang-vitchunk/vitchunk-main.patch` is the diff against main
-  (`python/sglang/srt/models/qwen3_vl.py`, applies to HEAD `291fbfcc` with no offset) and was tested on the `dev` image.
+- A PR is judged against main HEAD: `patches/sglang-vitchunk/vitchunk-main.patch` is the diff against main HEAD
+  `291fbfcc` (`python/sglang/srt/environ.py` + `python/sglang/srt/models/qwen3_vl.py`) and was tested on the `dev`
+  image; `vitchunk-test.patch` adds the unit test. Both follow SGLang's `.agents/skills/env-var-conventions`: the knob
+  is an `EnvInt` in the `Envs` multimodal section, read with `.get()`, overridden in tests with `.override()`.
 - Title format for PRs: `[Type] scope: title`. Fork PRs need a maintainer to add `run-ci` / `/approve-ci` per push.
 - New env knobs must be `SGLANG_*` `EnvInt` entries in `python/sglang/srt/environ.py`; per-deployment knobs go in
   server args. Precedent: `SGLANG_MINIMAX_VIT_TOKEN_BLOCK = EnvInt(32768)` (main `environ.py:2702-2703`).
@@ -135,7 +137,7 @@ Frames (1.0.0 line numbers): `scheduler.run_batch:5436` -> `tp_worker.forward_ba
 |---|---|
 | image | `lmsysorg/sglang:dev` digest `sha256:489d5d2323ea9aad9f1270f730a9f715050ac4ff4bf2f47ef9c1e0f93811f1ab`, created 2026-12-05, sglang `0.0.0.dev1+gbba821131` = main commit `bba82113` (2026-12-04) |
 | vs main HEAD | `291fbfcc` is 51 commits ahead; `managers/mm_schedule.py` and `models/qwen3_vl.py` identical |
-| patch | `vitchunk-main.patch` applies with no offset; patched file identical to patching main HEAD (`qwen3_vl.main.py`) |
+| patch | runs below used the first form of the patch (reads `os.environ`; `qwen3_vl.main.osenv.py`); the upstream form (`EnvInt`, `vitchunk-main.patch`) has its own run below |
 
 Same args and sequence (`gap-sgldev-*`):
 
@@ -144,6 +146,18 @@ Same args and sequence (`gap-sgldev-*`):
 | stock, `--context-length 262144 --mem-fraction-static 0.91` | 5.26 GB | `big.png` OK (29.3 s); 4 parallel -> HTTP 500 x4 after 26.3 s; server down (`Tried to allocate 1.05 GiB ... 1.05 GiB is free`) |
 | patched, same | 5.26 GB | pass; round 2 all four 27.6 s, answers correct |
 | stock, default mem | 16.07 GB | pass |
+
+### Upstream form of the patch on main
+
+`vitchunk-main.patch` as filed (`EnvInt` in `environ.py` + `qwen3_vl.py`), on `lmsysorg/sglang:dev`, Qwen3.8-27B-FP8,
+`--context-length 262144 --mem-fraction-static 0.91`, same sequence (`gap-sgldev-envint-*`, 2026-12-05):
+
+| `SGLANG_VIT_MAX_PATCHES` | available_gpu_mem | round 1 (1 + 4 images) | round 2 | server after |
+|---|---|---|---|---|
+| unset (default 65536) | 5.27 GB | all 5 answered, wall 116.2 s | all 5 answered, 4 parallel TTFT 27.4 s | alive |
+| 0 (no cap) | 5.24 GB | single ok; 4 parallel HTTP 500 | connection reset | dead: OOM "Tried to allocate 1.05 GiB ... 1.03 GiB is free" |
+
+The 0 arm matching stock shows the server reads the knob through `envs`.
 
 ### Failing call size (main, debug copy)
 
@@ -213,9 +227,9 @@ Qwen3.8, round 2 on the Qwen4 DFlash config. ViT call sizes were not logged on t
 
 ## Our patch
 
-`patches/sglang-vitchunk/vitchunk.patch` (applies cleanly to main `qwen3_vl.py`, dry run 2026-12-05):
-`_get_visual_feature` splits the items into groups of at most `SGLANG_VIT_MAX_PATCHES` pre-merge patches (default
-65,536 = one 4096x4096 image; 0 = stock) when there is more than one item, one grid row per item, and no data
+`patches/sglang-vitchunk/vitchunk-main.patch` (against main HEAD `291fbfcc`): adds
+`SGLANG_VIT_MAX_PATCHES = EnvInt(65536)` to the multimodal section of `environ.py`, and `_get_visual_feature` splits the items into groups of at most `SGLANG_VIT_MAX_PATCHES` pre-merge patches (default
+65,536 = one image at 16,384 vision tokens, e.g. 4096x4096; 0 = stock) when there is more than one item, one grid row per item, and no data
 parallelism; groups run in order and their outputs are concatenated on dim 0 (rows are per item, so the result is
 identical in order and shape). An item above the budget still runs alone.
 
@@ -228,9 +242,7 @@ Open questions a maintainer will likely raise:
 - Model-local (qwen3_vl family) vs generic in `_batch_encode_per_image_misses` (all models).
 - Interaction with the ViT CUDA-graph path (`SGLANG_VIT_ENABLE_CUDA_GRAPH`) and `use_data_parallel` (the patch skips
   DP).
-- The patch reads `os.environ` directly; it must become an `environ.py` `EnvInt`.
 - Whether the budget should derive from free memory instead of a fixed patch count.
-- No unit test yet (needs a CPU- or small-GPU test that checks grouped == ungrouped output).
 
 ## Unit test
 
@@ -249,17 +261,18 @@ merge into 1. It records the patch counts of every forward.
 Run in `lmsysorg/sglang:dev` (main bba82113; main HEAD 291fbfcc has no change to either file), CPU only,
 `test/run-test.sh`:
 
-- Stock `qwen3_vl.py`: cases 1 and 2 fail (`[[65536, 65536]] != [[65536], [65536]]`; `[[16, 32, 96, 16, 16, 8]]`);
-  case 3 and the 3 existing cases pass. 6 tests in 0.07 s.
-- Patched: 6/6 pass.
+- Stock (test patch only): the 3 new cases fail. Cases 1 and 2 on the grouping
+  (`[[65536, 65536]] != [[65536], [65536]]`; `[[16, 32, 96, 16, 16, 8]]`); every new case also needs
+  `envs.SGLANG_VIT_MAX_PATCHES`, which stock lacks. The 3 existing cases pass. 6 tests in 0.04 s.
+- Patched (`vitchunk-main.patch` + `vitchunk-test.patch`, `git apply` in the container): 6/6 pass.
 - Mutations of the patch: reversed group order -> cases 1+2 fail; passing the full `grid_thw` to every group -> 1+2
   fail; env not read -> 2+3 fail. Survives: splitting when a group exactly fills the budget (`>=` for `>`); costs one
   extra forward, output unchanged.
-- `vitchunk-main.patch` + `vitchunk-test.patch` apply together (`git apply --check`) on the dev tree.
+- `run-test.sh --mutations` applies the patch files themselves, then breaks the grouping one way per arm.
 - Lint at the repo's pinned versions: isort 7.0.0, ruff 0.15.1 check + format, codespell 2.4.1 -> no changes.
 
-If the knob moves to an `EnvInt` in `environ.py` (planned), `EnvField.get()` can serve frozen reads, so the test
-helper should switch from `patch.dict(os.environ, ...)` to `envs.SGLANG_VIT_MAX_PATCHES.override(...)`.
+The test sets the knob only through the `EnvField` API (`override(budget)`; the default case clears it inside an
+`override`), never `os.environ`, per the conventions (`EnvField.get()` can serve frozen reads).
 
 ## Not measured
 
