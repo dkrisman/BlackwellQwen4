@@ -1,0 +1,6 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.7 - capped headroom 25.9 = 89.8 GiB -> OK
+model=models--llmfan46--gemma-4-E2B-it-ultra-uncensored-heretic
+text only    HTTP 200 prompt_tokens=   28 'Please provide the message you are referring to. I need the message to tell you if there is any audio attached and describe it.'
+input_audio  HTTP 200 prompt_tokens=  104 'There is no audio attached to this message.'
+audio_url    HTTP 200 prompt_tokens=  104 'There is no audio attached to this message.'
+image        HTTP 200 prompt_tokens=  285 'There is no audio attached to this message.'

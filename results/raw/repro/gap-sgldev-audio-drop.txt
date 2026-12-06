@@ -1,0 +1,8 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.5 - capped headroom 25.9 = 89.6 GiB -> OK
+text only    HTTP 200 prompt_tokens=   30 'No, there is no audio attached to this message.'
+input_audio  HTTP 400 {"object":"error","message":"Unexpected item type in content.","type":"BadRequest","param":null,"code":400}
+audio_url    HTTP 400 {"object":"error","message":"Unexpected item type in content.","type":"BadRequest","param":null,"code":400}
+image        HTTP 200 prompt_tokens=   96 'No, there is no audio attached to this message.'
+16:[2026-12-06 06:46:24 PID131] Ignore import error when loading sglang.srt.models.modernbert: cannot import name 'add_prefix' from 'sglang.srt.utils' (/sgl-workspace/sglang/python/sglang/srt/utils/__init__.py)
+17:[2026-12-06 06:46:24] Ignore import error when loading sglang.srt.models.modernbert: cannot import name 'add_prefix' from 'sglang.srt.utils' (/sgl-workspace/sglang/python/sglang/srt/utils/__init__.py)
+66:  return super().create_error_response(message, err_type, status_code, param)

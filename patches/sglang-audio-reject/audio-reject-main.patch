@@ -1,0 +1,27 @@
+diff --git a/python/sglang/srt/managers/tokenizer_manager.py b/python/sglang/srt/managers/tokenizer_manager.py
+index 213e22dd59..541982d957 100644
+--- a/python/sglang/srt/managers/tokenizer_manager.py
++++ b/python/sglang/srt/managers/tokenizer_manager.py
+@@ -305,6 +305,14 @@ def _reject_missing_dispatched_encoder_embedding(request_obj, mm_inputs):
+         )
+ 
+ 
++def _reject_unused_audio(request_obj, mm_inputs):
++    """Reject audio that the model's processor did not turn into an audio item."""
++    if not request_obj.audio_data or mm_inputs is None:
++        return
++    if not any(item.is_audio() for item in (mm_inputs.mm_items or [])):
++        raise ValueError("This model does not accept audio input.")
++
++
+ def _reject_local_mm_without_encoder(*, mm_needs_remote_encoder: bool):
+     """Refuse local multimodal work on a language-only server that built no encoder."""
+     if mm_needs_remote_encoder:
+@@ -1592,6 +1600,7 @@ class TokenizerManager(TokenizerControlMixin, TokenizerManagerScoreMixin):
+                         request_obj=obj,
+                     )
+ 
++                _reject_unused_audio(obj, mm_inputs)
+                 if mm_inputs and mm_inputs.input_ids is not None:
+                     input_ids = mm_inputs.input_ids
+                 if mm_inputs and mm_inputs.token_type_ids is not None:

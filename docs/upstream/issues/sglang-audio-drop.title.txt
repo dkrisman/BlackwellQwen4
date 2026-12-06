@@ -1,0 +1,1 @@
+[Bug] Audio parts sent to a multimodal model without audio input are silently dropped (HTTP 200, no audio features)

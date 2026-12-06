@@ -1,0 +1,6 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.8 - capped headroom 25.9 = 89.9 GiB -> OK
+image=lmsysorg/sglang:qwen4 model=llmbench/Qwen4-35B-A3B-FP8
+text only    HTTP 200 prompt_tokens=   41 'No, there is no audio attached to this message. It appears to be a plain text message.'
+input_audio  HTTP 200 prompt_tokens=   44 'No, there is no audio attached to this message — it contains only text.'
+audio_url    HTTP 200 prompt_tokens=   44 'No, there is no audio attached to this message — it contains only text.'
+image        HTTP 200 prompt_tokens=  107 'Yes, there is audio attached. It appears to be a short burst of white noise or static.'
