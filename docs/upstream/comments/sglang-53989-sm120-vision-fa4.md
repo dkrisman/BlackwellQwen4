@@ -1,4 +1,5 @@
-<!-- Draft comment for sgl-project/sglang#53989 (open PR, "[Perf] vision: Prefer SDPA over the fused kernel on consumer
+<!-- POSTED 2026-12-06: https://github.com/sgl-project/sglang/pull/53989#issuecomment-7460323256
+Draft comment for sgl-project/sglang#53989 (open PR, "[Perf] vision: Prefer SDPA over the fused kernel on consumer
 Blackwell (SM120)", by Siziyou, 2026-11-30). Thread state read 2026-12-06: one author ping, only the claude[bot] fork
 notice as review. The PR's premise is that fa4 is unavailable on SM120; on main it runs there through the fa4_sm120
 bridge. This adds fa4 / triton_attn / sdpa data on SM120 across head dims and 3 models. Paste below the line. -->
