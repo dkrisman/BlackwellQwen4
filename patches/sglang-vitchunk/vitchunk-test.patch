@@ -1,0 +1,113 @@
+--- a/test/registered/unit/models/test_qwen3_vl_feature_materialization.py
++++ b/test/registered/unit/models/test_qwen3_vl_feature_materialization.py
+@@ -1,5 +1,6 @@
+ """Regression tests for Qwen3-VL multimodal feature materialization."""
+ 
++import os
+ import unittest
+ from contextlib import nullcontext
+ from types import SimpleNamespace
+@@ -35,6 +36,45 @@
+         return pixel_values
+ 
+ 
++class _BlockDiagonalVisual:
++    """Stands in for the vision tower: rows of one image mix only with each other
++    (as under per-image cu_seqlens attention), then every 4 rows merge into one
++    (2x2 spatial merge). Records the patch count of every image in each call."""
++
++    device = torch.device("cpu")
++    dtype = torch.float32
++
++    def __init__(self):
++        self.calls = []
++
++    def __call__(self, pixel_values, *, grid_thw):
++        sizes = grid_thw.prod(dim=1).tolist()
++        self.calls.append(sizes)
++        out = []
++        for seg in pixel_values.split(sizes):
++            mixed = seg + seg.mean(dim=0, keepdim=True)
++            out.append(mixed.view(-1, 4, seg.shape[1]).mean(dim=1))
++        return torch.cat(out)
++
++
++def _image_items(grids, dim=8, seed=0):
++    gen = torch.Generator().manual_seed(seed)
++    return [
++        SimpleNamespace(
++            feature=torch.randn(t * h * w, dim, generator=gen),
++            image_grid_thw=torch.tensor([[t, h, w]]),
++        )
++        for t, h, w in grids
++    ]
++
++
++def _single_call_reference(items):
++    return _BlockDiagonalVisual()(
++        torch.cat([item.feature for item in items]),
++        grid_thw=torch.cat([item.image_grid_thw for item in items]),
++    )
++
++
+ class TestQwen3VLFeatureMaterialization(CustomTestCase):
+     def setUp(self):
+         # The transport decision is read from the `mm` bag.
+@@ -169,6 +209,57 @@
+             torch.equal(visual.grid_thw, torch.tensor([[1, 1, 3], [1, 1, 2]]))
+         )
+ 
++    def _image_feature_under_budget(self, items, budget):
++        env = {k: v for k, v in os.environ.items() if k != "SGLANG_VIT_MAX_PATCHES"}
++        if budget is not None:
++            env["SGLANG_VIT_MAX_PATCHES"] = str(budget)
++        visual = _BlockDiagonalVisual()
++        model = self._model(visual, use_data_parallel=False)
++        with patch.dict(os.environ, env, clear=True):
++            output = model.get_image_feature(items)
++        return output, visual.calls
++
++    def test_max_size_images_get_one_vit_forward_each_by_default(self):
++        """Regression: every uncached image of a prefill batch went through one
++        vision-tower forward, whose activations scale with the summed patch count.
++        Two concurrent 4096x4096 images (65536 patches each) in one forward ran the
++        scheduler out of GPU memory where one image at a time fit. By default a
++        forward holds at most 65536 patches, and the features are unchanged."""
++        items = _image_items([(1, 256, 256), (1, 256, 256)], dim=4)
++
++        output, calls = self._image_feature_under_budget(items, budget=None)
++
++        self.assertEqual(calls, [[65536], [65536]])
++        self.assertTrue(torch.equal(output, _single_call_reference(items)))
++
++    def test_vit_groups_respect_patch_budget_and_keep_item_order(self):
++        """Grouping must keep features identical to one forward over all items:
++        groups run in item order, each forward gets its own items' grid rows, and
++        no forward exceeds the budget unless it holds a single oversized item
++        (which cannot be split further)."""
++        grids = [(1, 4, 4), (1, 4, 8), (1, 8, 12), (1, 4, 4), (1, 4, 4), (1, 2, 4)]
++        items = _image_items(grids)
++        budget = 64
++
++        output, calls = self._image_feature_under_budget(items, budget=budget)
++
++        self.assertEqual(
++            [size for call in calls for size in call], [t * h * w for t, h, w in grids]
++        )
++        for call in calls:
++            self.assertTrue(len(call) == 1 or sum(call) <= budget, calls)
++        self.assertLess(len(calls), len(items), "items within budget were not packed")
++        self.assertTrue(torch.equal(output, _single_call_reference(items)))
++
++    def test_vit_patch_budget_zero_keeps_single_forward(self):
++        """SGLANG_VIT_MAX_PATCHES=0 restores the previous single-forward behavior."""
++        items = _image_items([(1, 256, 256), (1, 256, 256)], dim=4)
++
++        output, calls = self._image_feature_under_budget(items, budget=0)
++
++        self.assertEqual(calls, [[65536, 65536]])
++        self.assertTrue(torch.equal(output, _single_call_reference(items)))
++
+ 
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)

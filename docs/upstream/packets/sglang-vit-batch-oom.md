@@ -232,8 +232,36 @@ Open questions a maintainer will likely raise:
 - Whether the budget should derive from free memory instead of a fixed patch count.
 - No unit test yet (needs a CPU- or small-GPU test that checks grouped == ungrouped output).
 
+## Unit test
+
+`patches/sglang-vitchunk/vitchunk-test.patch` adds 3 cases to the existing CPU unit test
+`test/registered/unit/models/test_qwen3_vl_feature_materialization.py` (`register_cpu_ci`, `base-a-test-cpu`), per
+the repo rule that new cases join an existing file in the same subsystem. No server, weights or GPU. The vision tower
+is a stand-in: rows of one image mix only with each other (as under per-image `cu_seqlens` attention), then 4 rows
+merge into 1. It records the patch counts of every forward.
+
+| Case | Kind (admission rule) | Asserts |
+|---|---|---|
+| `test_max_size_images_get_one_vit_forward_each_by_default` | bug regression | env unset, 2 items of grid `[1,256,256]` (the logged failing call) -> forwards `[[65536],[65536]]`; output `torch.equal` to one forward over both |
+| `test_vit_groups_respect_patch_budget_and_keep_item_order` | derived property | budget 64, patches `[16,32,96,16,16,8]`: item order kept across forwards, each forward <= budget or a single item, fewer forwards than items, output `torch.equal` to one forward |
+| `test_vit_patch_budget_zero_keeps_single_forward` | negative branch | `SGLANG_VIT_MAX_PATCHES=0`, same 2 max-size items -> one forward `[[65536,65536]]` |
+
+Run in `lmsysorg/sglang:dev` (main bba82113; main HEAD 291fbfcc has no change to either file), CPU only,
+`test/run-test.sh`:
+
+- Stock `qwen3_vl.py`: cases 1 and 2 fail (`[[65536, 65536]] != [[65536], [65536]]`; `[[16, 32, 96, 16, 16, 8]]`);
+  case 3 and the 3 existing cases pass. 6 tests in 0.07 s.
+- Patched: 6/6 pass.
+- Mutations of the patch: reversed group order -> cases 1+2 fail; passing the full `grid_thw` to every group -> 1+2
+  fail; env not read -> 2+3 fail. Survives: splitting when a group exactly fills the budget (`>=` for `>`); costs one
+  extra forward, output unchanged.
+- `vitchunk-main.patch` + `vitchunk-test.patch` apply together (`git apply --check`) on the dev tree.
+- Lint at the repo's pinned versions: isort 7.0.0, ruff 0.15.1 check + format, codespell 2.4.1 -> no changes.
+
+If the knob moves to an `EnvInt` in `environ.py` (planned), `EnvField.get()` can serve frozen reads, so the test
+helper should switch from `patch.dict(os.environ, ...)` to `envs.SGLANG_VIT_MAX_PATCHES.override(...)`.
+
 ## Not measured
 
 - ViT calls with more than 2 images (needs a larger `chunked_prefill_size`/`max_prefill_tokens` or smaller images).
-- A unit test for grouped == ungrouped at the module level (the end-to-end check above is the only evidence).
 - Other GPUs and smaller images (we used only 4096x4096); the default-memory headroom on smaller cards.
