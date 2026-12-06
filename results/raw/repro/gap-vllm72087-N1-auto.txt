@@ -1,0 +1,55 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+boot ok=1 211s gpu 90262 MiB
+(MainProcess pid=1) INFO 12-06 09:10:40 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwe
+(MainProcess pid=1) INFO 12-06 09:10:48 [cache.py:518] Using nvfp4 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(MainProcess pid=1) INFO 12-06 09:10:54 [utils.py:480] Launching Rust frontend: /usr/local/lib/python3.14/dist-packages/vllm/vllm-rs frontend --listen-fd 15 --input-listener-fd 20 --output-listener-fd 21 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {"attention_config": 
+(EngineCore pid=317) INFO 12-06 09:10:59 [core.py:158] Initializing a V1 LLM engine (v0.35.0rc1.dev342+gc0e35334b) with config: model='/model', speculative_config=SpeculativeConfig(method='mtp', model='/model', num_spec_tokens=3), tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=qwen4, 
+(EngineCore pid=317) INFO 12-06 09:11:52 [utils.py:415]   attention |    10 | QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4]                      | language_model.model.layers.[3-39 (10)].self_attn
+(EngineCore pid=317) INFO 12-06 09:11:52 [utils.py:415]   attention |    20 | QWEN4_EXP_QSA_INDEXER                                      | language_model.model.layers.[3-39 (10)].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+(EngineCore pid=317) INFO 12-06 09:11:55 [utils.py:415]   attention |     1 | QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4]                      | model.layers.[0].self_attn
+(EngineCore pid=317) INFO 12-06 09:11:55 [utils.py:415]   attention |     2 | QWEN4_EXP_QSA_INDEXER                                      | model.layers.[0].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+(EngineCore pid=317) INFO 12-06 09:11:56 [model_runner.py:464] Model loading took 39.39 GiB memory and 53.687973 seconds
+(EngineCore pid=317) INFO 12-06 09:12:51 [gpu_worker.py:838] Available KV cache memory: 48.83 GiB
+(EngineCore pid=317) INFO 12-06 09:13:07 [qwen4_exp_qsa_warmup.py:65] Warmed up Qwen4Exp QSA decode kernels: ((1, 1), (1, 2), (1, 4), (1, 8), (1, 32), (2, 1), (2, 2), (2, 4), (2, 8), (2, 32), (3, 1), (3, 2), (3, 4), (3, 8), (3, 32), (4, 1), (4, 2), (4, 4), (4, 8), (4, 32)).
+(EngineCore pid=317) INFO 12-06 09:13:12 [qwen4_exp_qsa_warmup.py:108] Warmed up Qwen4Exp QSA NVFP4 kernels: (1, 2, 4, 8, 16, 32, 64).
+(EngineCore pid=317) INFO 12-06 09:14:00 [gpu_worker.py:1209] Free memory on device (92.72/94.96 GiB) on startup. Desired GPU memory utilization is (1.0, 94.96 GiB). Actual usage is 41.96 GiB for consumed memory (weights + non-torch), 4.18 GiB for peak activation, and 2.69 GiB for CUDAGraph memory. 
+(EngineCore pid=317) INFO 12-06 09:14:01 [kv_cache_utils.py:1218] GPU KV cache size: 6,061,132 tokens, Maximum concurrency for 1,048,576 tokens per request: 5.78x
+gap-vllm72087-N1-auto func reasoning_split: OK
+gap-vllm72087-N1-auto func thinking_off: OK
+gap-vllm72087-N1-auto func tool_nonstream: OK
+gap-vllm72087-N1-auto func tool_stream: OK
+gap-vllm72087-N1-auto decode story think=False#0: ttft 0.03s decode 190.5 t/s (997 tok)
+gap-vllm72087-N1-auto decode story think=False#1: ttft 0.03s decode 177.9 t/s (935 tok)
+gap-vllm72087-N1-auto decode code think=False#0: ttft 0.03s decode 268.1 t/s (1024 tok)
+gap-vllm72087-N1-auto decode code think=False#1: ttft 0.03s decode 268.1 t/s (1024 tok)
+gap-vllm72087-N1-auto decode math think=False#0: ttft 0.03s decode 259.1 t/s (486 tok)
+gap-vllm72087-N1-auto decode math think=False#1: ttft 0.03s decode 274.8 t/s (752 tok)
+gap-vllm72087-N1-auto decode story think=True#0: ttft 0.03s decode 183.1 t/s (1024 tok)
+gap-vllm72087-N1-auto decode story think=True#1: ttft 0.02s decode 189.8 t/s (1024 tok)
+gap-vllm72087-N1-auto decode code think=True#0: ttft 0.03s decode 204.1 t/s (1024 tok)
+gap-vllm72087-N1-auto decode code think=True#1: ttft 0.03s decode 199.1 t/s (1024 tok)
+gap-vllm72087-N1-auto decode math think=True#0: ttft 0.02s decode 270.1 t/s (1024 tok)
+gap-vllm72087-N1-auto decode math think=True#1: ttft 0.03s decode 264.8 t/s (1024 tok)
+gap-vllm72087-N1-auto depth 8K: 6141 tok, ttft 0.3s prefill 18346 t/s, decode 241.6 t/s
+gap-vllm72087-N1-auto depth 128K: 105824 tok, ttft 4.3s prefill 24642 t/s, decode 201.7 t/s
+gap-vllm72087-N1-auto depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1192785 t/s, decode 218.7 t/s
+gap-vllm72087-N1-auto depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1252008 t/s, decode 204.9 t/s
+gap-vllm72087-N1-auto depth 1000K: 1019353 tok, ttft 54.5s prefill 18704 t/s, decode 210.3 t/s
+gap-vllm72087-N1-auto needle @1019373 tok: OK ('summit-quartz-387')
+gap-vllm72087-N1-auto conc 1: aggregate 178 t/s, per stream 179.2 t/s
+gap-vllm72087-N1-auto conc 4: aggregate 481 t/s, per stream 123.0 t/s
+gap-vllm72087-N1-auto conc 8: aggregate 726 t/s, per stream 95.6 t/s
+gap-vllm72087-N1-auto conc 16: aggregate 1151 t/s, per stream 77.2 t/s
+img round1 single big.png: (3.7184112071990967, 'The large text is: **ZEBRA 42**', 16414)
+img round1 parallel #0: ttft 13.3598952293396 prompt 16414: APPLE 11
+img round1 parallel #1: ttft 6.487439393997192 prompt 16414: 'RIVER 12'
+img round1 parallel #2: ttft 13.985623359680176 prompt 16414: TIGER 13
+img round1 parallel #3: ttft 9.921367406845093 prompt 16414: 'CLOUD 14'
+img round1 wall 14.1s
+img round2 single big.png: (3.0127055644989014, 'The large text is "ZEBRA 42".', 16414)
+img round2 parallel #0: ttft 11.564611911773682 prompt 16414: APPLE 11
+img round2 parallel #1: ttft 5.882954120635986 prompt 16414: 'River 12'
+img round2 parallel #2: ttft 11.50184178352356 prompt 16414: TIGER 13
+img round2 parallel #3: ttft 8.687306880950928 prompt 16414: 'CLOUD 14'
+img round2 wall 11.6s
+alive after: yes

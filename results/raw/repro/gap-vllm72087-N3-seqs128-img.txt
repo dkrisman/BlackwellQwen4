@@ -1,0 +1,16 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.7 - capped headroom 25.9 = 89.8 GiB -> OK
+boot ok=1 181s gpu 94870 MiB
+(MainProcess pid=1) INFO 12-06 09:26:08 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwen4'], 'reasoning_parser': 'qwen4', 'kv_cache_dtype': 'nvfp4', 'enable_prefix_caching': True, 'max_num_seqs': 128, 'enabl
+(EngineCore pid=147) INFO 12-06 09:27:50 [gpu_worker.py:838] Available KV cache memory: 53.14 GiB
+(EngineCore pid=147) INFO 12-06 09:28:59 [gpu_worker.py:1209] Free memory on device (92.74/94.96 GiB) on startup. Desired GPU memory utilization is (1.0, 94.96 GiB). Actual usage is 40.61 GiB for consumed memory (weights + non-torch), 1.21 GiB for peak activation, and 2.17 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=54567612416` (50.82 GiB) to fit into requested memory, or 
+(EngineCore pid=147) INFO 12-06 09:29:00 [kv_cache_utils.py:1218] GPU KV cache size: 7,024,853 tokens, Maximum concurrency for 1,048,576 tokens per request: 6.70x
+img round1 single big.png: (1.276494026184082, '', None)
+img round1 parallel #0: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+img round1 parallel #1: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+img round1 parallel #2: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+img round1 parallel #3: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+img round1 wall 0.0s
+engine healthy after: NO
+196:(EngineCore pid=147) ERROR 12-06 09:29:04 [core.py:1829] Traceback (most recent call last):
+289:(EngineCore pid=147) ERROR 12-06 09:29:04 [core.py:1829] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 538.00 MiB. GPU 0 has a total capacity of 94.96 GiB of which 717.81 MiB is free. Including non-PyTorch memory, this process has 92.67 GiB memory in use. 44.17 GiB allowed; Of th
+298:(MainProcess pid=1) ERROR 12-06 09:29:04 [utils.py:712] Traceback (most recent call last):

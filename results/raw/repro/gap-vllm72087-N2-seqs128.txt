@@ -1,0 +1,59 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.5 - capped headroom 25.9 = 89.6 GiB -> OK
+boot ok=1 191s gpu 94871 MiB
+(MainProcess pid=1) INFO 12-06 09:18:35 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwe
+(MainProcess pid=1) INFO 12-06 09:18:36 [cache.py:518] Using nvfp4 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+(MainProcess pid=1) INFO 12-06 09:18:37 [utils.py:480] Launching Rust frontend: /usr/local/lib/python3.14/dist-packages/vllm/vllm-rs frontend --listen-fd 19 --input-listener-fd 20 --output-listener-fd 21 --engine-start-index 0 --engine-count 1 --data-parallel-size 1 --args-json {"attention_config": 
+(EngineCore pid=147) INFO 12-06 09:18:42 [core.py:158] Initializing a V1 LLM engine (v0.35.0rc1.dev342+gc0e35334b) with config: model='/model', speculative_config=SpeculativeConfig(method='mtp', model='/model', num_spec_tokens=3), tokenizer='/model', skip_tokenizer_init=False, tokenizer_mode=qwen4, 
+(EngineCore pid=147) INFO 12-06 09:19:34 [utils.py:415]   attention |    10 | QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4]                      | language_model.model.layers.[3-39 (10)].self_attn
+(EngineCore pid=147) INFO 12-06 09:19:34 [utils.py:415]   attention |    20 | QWEN4_EXP_QSA_INDEXER                                      | language_model.model.layers.[3-39 (10)].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+(EngineCore pid=147) INFO 12-06 09:19:38 [utils.py:415]   attention |     1 | QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4]                      | model.layers.[0].self_attn
+(EngineCore pid=147) INFO 12-06 09:19:38 [utils.py:415]   attention |     2 | QWEN4_EXP_QSA_INDEXER                                      | model.layers.[0].self_attn.indexer.{raw_key_cache,compressed_key_cache}
+(EngineCore pid=147) INFO 12-06 09:19:38 [model_runner.py:464] Model loading took 39.39 GiB memory and 55.143323 seconds
+(EngineCore pid=147) INFO 12-06 09:20:28 [gpu_worker.py:838] Available KV cache memory: 53.14 GiB
+(EngineCore pid=147) INFO 12-06 09:20:44 [qwen4_exp_qsa_warmup.py:65] Warmed up Qwen4Exp QSA decode kernels: ((1, 1), (1, 2), (1, 4), (1, 8), (1, 32), (2, 1), (2, 2), (2, 4), (2, 8), (2, 32), (3, 1), (3, 2), (3, 4), (3, 8), (3, 32), (4, 1), (4, 2), (4, 4), (4, 8), (4, 32)).
+(EngineCore pid=147) INFO 12-06 09:20:49 [qwen4_exp_qsa_warmup.py:108] Warmed up Qwen4Exp QSA NVFP4 kernels: (1, 2, 4, 8, 16, 32, 64).
+(EngineCore pid=147) INFO 12-06 09:21:37 [gpu_worker.py:1209] Free memory on device (92.73/94.96 GiB) on startup. Desired GPU memory utilization is (1.0, 94.96 GiB). Actual usage is 40.61 GiB for consumed memory (weights + non-torch), 1.21 GiB for peak activation, and 2.17 GiB for CUDAGraph memory. 
+(EngineCore pid=147) INFO 12-06 09:21:38 [kv_cache_utils.py:1218] GPU KV cache size: 7,024,853 tokens, Maximum concurrency for 1,048,576 tokens per request: 6.70x
+gap-vllm72087-N2-seqs128 func reasoning_split: OK
+gap-vllm72087-N2-seqs128 func thinking_off: OK
+gap-vllm72087-N2-seqs128 func tool_nonstream: OK
+gap-vllm72087-N2-seqs128 func tool_stream: OK
+gap-vllm72087-N2-seqs128 decode story think=False#0: ttft 0.03s decode 192.5 t/s (997 tok)
+gap-vllm72087-N2-seqs128 decode story think=False#1: ttft 0.03s decode 179.0 t/s (935 tok)
+gap-vllm72087-N2-seqs128 decode code think=False#0: ttft 0.03s decode 269.5 t/s (1024 tok)
+gap-vllm72087-N2-seqs128 decode code think=False#1: ttft 0.03s decode 269.8 t/s (1024 tok)
+gap-vllm72087-N2-seqs128 decode math think=False#0: ttft 0.03s decode 261.2 t/s (486 tok)
+gap-vllm72087-N2-seqs128 decode math think=False#1: ttft 0.03s decode 277.1 t/s (752 tok)
+gap-vllm72087-N2-seqs128 decode story think=True#0: ttft 0.03s decode 184.6 t/s (1024 tok)
+gap-vllm72087-N2-seqs128 decode story think=True#1: ttft 0.02s decode 191.5 t/s (1024 tok)
+gap-vllm72087-N2-seqs128 decode code think=True#0: ttft 0.03s decode 205.4 t/s (1024 tok)
+gap-vllm72087-N2-seqs128 decode code think=True#1: ttft 0.03s decode 200.5 t/s (1024 tok)
+gap-vllm72087-N2-seqs128 decode math think=True#0: ttft 0.02s decode 272.3 t/s (1024 tok)
+gap-vllm72087-N2-seqs128 decode math think=True#1: ttft 0.03s decode 267.2 t/s (1024 tok)
+gap-vllm72087-N2-seqs128 depth 8K: 6141 tok, ttft 0.3s prefill 19238 t/s, decode 247.5 t/s
+gap-vllm72087-N2-seqs128 depth 128K: 105824 tok, ttft 4.3s prefill 24477 t/s, decode 210.5 t/s
+gap-vllm72087-N2-seqs128 depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1167571 t/s, decode 210.9 t/s
+gap-vllm72087-N2-seqs128 depth 128K (cache hit): 105824 tok, ttft 0.1s prefill 1279428 t/s, decode 202.6 t/s
+gap-vllm72087-N2-seqs128 depth 1000K: 1019353 tok, ttft 54.8s prefill 18599 t/s, decode 228.5 t/s
+gap-vllm72087-N2-seqs128 needle @1019374 tok: OK ('harbor-lantern-332')
+gap-vllm72087-N2-seqs128 conc 1: aggregate 180 t/s, per stream 181.1 t/s
+gap-vllm72087-N2-seqs128 conc 4: aggregate 482 t/s, per stream 123.4 t/s
+gap-vllm72087-N2-seqs128 conc 8: aggregate 724 t/s, per stream 96.0 t/s
+gap-vllm72087-N2-seqs128 conc 16: aggregate 1132 t/s, per stream 76.1 t/s
+img round1 single big.png: (0.4168069362640381, '', None)
+img round1 parallel #0: ttft None prompt None: ERR URLError(ConnectionResetError(104, 'Connection reset by peer'))
+img round1 parallel #1: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+img round1 parallel #2: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+img round1 parallel #3: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+img round1 wall 0.0s
+img round2 single big.png: (None, "ERR ConnectionResetError(104, 'Connection reset by peer')", None)
+img round2 parallel #0: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+img round2 parallel #1: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+img round2 parallel #2: ttft None prompt None: ERR URLError(BrokenPipeError(32, 'Broken pipe'))
+img round2 parallel #3: ttft None prompt None: ERR ConnectionResetError(104, 'Connection reset by peer')
+img round2 wall 0.0s
+alive after: yes
+293:(EngineCore pid=147) ERROR 12-06 09:25:13 [core.py:1829] Traceback (most recent call last):
+390:(EngineCore pid=147) ERROR 12-06 09:25:13 [core.py:1829] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 538.00 MiB. GPU 0 has a total capacity of 94.96 GiB of which 639.88 MiB is free. Including non-PyTorch memory, this process has 92.74 GiB memory in use. 44.17 GiB allowed; Of th
+395:(MainProcess pid=1) ERROR 12-06 09:25:13 [utils.py:712] Traceback (most recent call last):
+400:(MainProcess pid=1) ERROR 12-06 09:25:13 [utils.py:712] RuntimeError: Process RustFrontend (PID: 148) died with exit code 1

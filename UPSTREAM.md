@@ -27,8 +27,8 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 | SGLang cookbook RTX PRO 6000 DFlash2 cell (892K pool < 1M, stale warning) | sgl cookbook | not fixed | **submitted #55744 (2026-12-06)**, Playground verified-cell form (`docs/upstream/cookbook/`): FP4 target + draft ring (fa4), run18 on stock: pool 893K -> 3.72M, 1M + needle OK; template labels did not apply; past submissions all closed, often by the inactivity bot |
 | ~~`sglang-fp4kv`~~ (FP4 compaction byte view) | - | **not a bug**: stock `fp4_e4m3_block16` passes to 1M + needle; the kernel gets raw uint8, so the patch was a no-op | dropped |
 | TokenSpeed Qwen4 recipe names no parsers | TokenSpeed docs | not fixed | **opened lightseekorg/tokenspeed#4276 (2026-12-06)** from fork branch `docs/qwen4-parsers`; DCO + language checks pass; stale bot closes after 14+3 days idle |
-| vLLM one max image OOMs the engine (extensible KV cap) | vLLM main | **not reproduced on nightly** (fp8 KV, auto util: 1 and 4 max images pass); NVFP4 cannot run on SM120 on main yet | recheck on a nightly with #72087 (merged 2026-12-06, replaces #72026) |
-| vLLM main refuses NVFP4 KV on SM120 (`QSA NVFP4 is not supported on DeviceCapability(major=12, minor=0)`): the recipe's rtx_pro_6000 config only boots on the `:qwen4` image (it ships extra SM12x kernels) | vLLM main | **fixed on main by #72087** (Triton NVFP4 QSA path for SM11x-12x, stock FlashInfer pin; merged 2026-12-06 03:38Z, 4f086f584). #72026 closed as superseded | data comment was on #72026 (issuecomment-7452719402). Next: run a nightly with #72087 on this card (nvfp4 vs `:qwen4` 7.33M KV, needle, decode); unblocks recipe verification |
+| vLLM one max image OOMs the engine (extensible KV cap) | vLLM main | **reproduced on nightly c0e35334** (run22-23): fresh engine, `--max-num-seqs 128`, auto util, ONE 4096^2 image -> OOM in `encoder_runner.execute_mm_encoder` (538 MiB, "44.17 GiB allowed"), engine dead; fp8 and nvfp4 alike. Default 1024 slots pass (4.18 vs 1.21 GiB profiled peak: the 1M-wide per-slot buffers hide the ViT transient); util 0.95 passes. Earlier "not reproduced" ran 1024 slots only | issue candidate: profile run misses the max-image encoder transient. Interacts with #72161 option A (1M default -> 128 slots would expose it). Raise on #72161 first |
+| vLLM main refuses NVFP4 KV on SM120 (`QSA NVFP4 is not supported on DeviceCapability(major=12, minor=0)`): the recipe's rtx_pro_6000 config only boots on the `:qwen4` image (it ships extra SM12x kernels) | vLLM main | **fixed on main by #72087** (Triton NVFP4 QSA path for SM11x-12x, stock FlashInfer pin; merged 2026-12-06 03:38Z, 4f086f584). #72026 closed as superseded. **Verified here 2026-12-06** (run22, nightly c0e35334): boots `QWEN4_EXP_QSA_TRITON [kv_cache=nvfp4]`; 128 slots KV 7,024,853 tok (-4% vs `:qwen4` 7.33M), func 4/4, 1M 54.8 s, needle OK, decode 270/261-277/179-193, conc 16 = 1132; auto slots 6.06M, all pass | data comment was on #72026 (issuecomment-7452719402); optional thank-you/data note on #72087. Unblocks recipe verification (needs a run of the exact generated command) |
 | vLLM recipe: mark rtx_pro_6000 verified | vllm `recipes/models/Qwen/Qwen4-35B-A3B.yaml` | listed "supported" | recipe PR after a run of the exact generated command (our runs added flags) |
 | SGLang fa4 vision attention on SM120 (2.5x) | SGLang main | SM120 excluded from FA4 on purpose (#21595) | issue first; needs checks on other vision models |
 | SGLang drops `input_audio` silently | SGLang main | reproduced on main (run19-21): Muse-Glimmer-30B 200 + audio unused; Qwen3.8 400 via template raise; Qwen4 (qwen4 branch) silent too. Generic tokenizer-manager check (`patches/sglang-audio-reject/`) verified: 400 on Muse, Gemma-4-E2B audio unaffected | **FILED 2026-12-06 as sgl-project/sglang#55761** (`docs/upstream/issues/sglang-audio-drop.*`); PR with unit test if asked |
@@ -64,8 +64,8 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
 | SGLang `nvfp4` | `KeyError: 'float4_e2m1fn_x2'` on the first request |
 | SGLang fp8 KV, fresh boot, 1 + 4 max images | pass (13.9 s) |
 | SGLang default, 1M prompt, then 2 x (1 + 4 max images) | stock: 2nd burst OOM (1.27 GiB alloc, 228 MiB free), HTTP 500 x4; patched: pass |
-| vLLM nightly, recipe flags (nvfp4) | refused on f8d35134; #72087 (merged 2026-12-06) should fix it, not yet run here |
-| vLLM nightly, fp8 KV, auto max_num_seqs vs 128 | pinned 16 + 32 + 4 vs 2 + 32 GiB; KV 3.74M vs 4.31M; 1 + 4 max images pass |
+| vLLM nightly, recipe flags (nvfp4) | refused on f8d35134; c0e35334 (with #72087): boots, 1M + needle OK, 6.06M KV (auto slots) / 7.02M (128) |
+| vLLM nightly, fp8 KV, auto max_num_seqs vs 128 | pinned 16 + 32 + 4 vs 2 + 32 GiB; KV 3.74M vs 4.31M; 1 + 4 max images pass at auto slots (128 not image-tested then; run23: 128 OOMs) |
 | SGLang Qwen3.8-27B-FP8, `--mem-fraction-static 0.91` only, 200K prompt, then 1 + 4 max images | stock: 4-image step OOM (1.05 GiB alloc, 1.03 GiB free), server down; patched: pass. Default mem: pass |
 | SGLang main (`dev` = bba82113), Qwen3.8 + mem 0.91 | stock: OOM in a 2-image ViT call; patched: pass; grouped vs single-call output 16/16 tokens, max logprob diff 0.0165 (noise floor 0.0122) |
 | SGLang Qwen4 MTP cookbook / minimal defaults, same sequence at 1M | pass (13.6 / 14.4 GB free after boot) |
@@ -85,9 +85,10 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
 3. Small issue: SGLang `nvfp4` on QSA (**filed sgl-project/sglang#55739**; `docs/upstream/issues/sglang-qsa-nvfp4-kv.{title.txt,body.md}`; gate patch
    `patches/sglang-qsa-kv4-gate/qsa-kv4-gate.patch` against `qwen4` @ b69214f3; raw `results/raw/repro/gap-sglq4-*`).
 4. Docs: TokenSpeed parsers PR **opened #4276**; SGLang cookbook verified-cell **submitted #55744** (2026-12-06). vLLM recipe verification
-   waits for a run of a nightly with #72087 (it superseded #72026).
+   unblocked: nightly c0e35334 (with #72087, which superseded #72026) serves the NVFP4 config (run22); next = run the exact
+   generated recipe command.
 5. Data comments: **all four posted 2026-12-06** (vLLM #66787, #59848, #72026; SGLang #54679); drafts in `docs/upstream/comments/`.
-   #72026: offered a branch test; PR closed 2026-12-06, superseded by merged #72087 (no FlashInfer change needed). Test a nightly instead.
+   #72026: offered a branch test; PR closed 2026-12-06, superseded by merged #72087 (no FlashInfer change needed); nightly verified (run22).
 
 The submitter opens and defends every issue and PR personally. We prepare the repro data, branches and tests.
 No private repo names (this one included) in anything posted upstream.

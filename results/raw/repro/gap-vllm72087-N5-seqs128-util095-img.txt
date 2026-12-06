@@ -1,0 +1,19 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+boot ok=1 167s gpu 93319 MiB
+(MainProcess pid=1) INFO 12-06 09:32:40 [startup.py:96] non-default args: {'model_tag': '/model', 'api_server_count': 1, 'enable_auto_tool_choice': True, 'tool_call_parser': 'qwen4', 'host': '0.0.0.0', 'model': '/model', 'trust_remote_code': True, 'max_model_len': 1048576, 'served_model_name': ['qwen4'], 'reasoning_parser': 'qwen4', 'gpu_memory_utilization': 0.95, 'kv_cache_dtype': 'nvfp4', 'enable_prefix_caching': T
+(EngineCore pid=147) INFO 12-06 09:34:10 [gpu_worker.py:838] Available KV cache memory: 48.39 GiB
+(EngineCore pid=147) INFO 12-06 09:35:18 [gpu_worker.py:1209] Free memory on device (92.74/94.96 GiB) on startup. Desired GPU memory utilization is (0.95, 90.21 GiB). Actual usage is 40.61 GiB for consumed memory (weights + non-torch), 1.21 GiB for peak activation, and 2.17 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=49469088564` (46.07 GiB) to fit into requested memory, or
+(EngineCore pid=147) INFO 12-06 09:35:19 [kv_cache_utils.py:1218] GPU KV cache size: 6,798,570 tokens, Maximum concurrency for 1,048,576 tokens per request: 6.48x
+img round1 single big.png: (29.781902313232422, 'The large text is "ZEBRA 42".', 16414)
+img round1 parallel #0: ttft 31.775087118148804 prompt 16414: APPLE 11
+img round1 parallel #1: ttft 38.78836989402771 prompt 16414: River 12
+img round1 parallel #2: ttft 38.181440591812134 prompt 16414: TIGER 13
+img round1 parallel #3: ttft 34.928386926651 prompt 16414: The large text is: **CLOUD 14**
+img round1 wall 38.8s
+img round2 single big.png: (2.9442012310028076, 'ZEBRA 42', 16414)
+img round2 parallel #0: ttft 16.08922004699707 prompt 16414: APPLE 11
+img round2 parallel #1: ttft 13.409441947937012 prompt 16414: RIVER 12
+img round2 parallel #2: ttft 10.734259605407715 prompt 16414: TIGER 13
+img round2 parallel #3: ttft 16.144048929214478 prompt 16414: Cloud 14
+img round2 wall 16.2s
+engine healthy after: yes
