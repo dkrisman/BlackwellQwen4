@@ -1,0 +1,6 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+SGL_ARGS=--context-length 262144 --kv-cache-dtype fp4_mx_block16
+boot ok=0 21s
+alive after: NO
+13:Traceback (most recent call last):
+29:AssertionError: KV4 MHA expects attention_backend to be one of ['triton', 'torch_native', 'flex_attention', 'trtllm_mha'], but got flashinfer

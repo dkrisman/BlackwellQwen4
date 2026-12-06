@@ -45,6 +45,7 @@ Read-only research. Nothing was posted to GitHub.
 - **(ii)** No matching issue/PR. Related: #54780 (OPEN feature, "FP8 keys with FP4 values as a KV cache recipe", mentions `fp4_e4m3_block16`).
 - **(iii)** About 5 lines: a `ValueError` in the Qwen4 override or `handle_kv4_compatibility` when `is_qwen_qsa(...)` and `kv_cache_dtype in ("nvfp4", "fp4_mx_block16")`, naming `fp4_e4m3_block16`. Plus a unit test (arg-validation tests live under `test/registered/unit/`).
 - **(iv)** Same issue/PR as candidate 1 (or a second tiny PR on `qwen4`). Low effort, prevents a confusing crash.
+- **Update 2026-12-06 (run16/run17).** Crashes at boot without speculative decoding (decode graph capture -> `_forward_trtllm_sparse`). `fp4_mx_block16` stops earlier at a misleading attention-backend assert. The gate in `patches/sglang-qsa-kv4-gate/` (ValueError in `handle_kv4_compatibility` for `is_qwen_qsa` models) gives both a clear error on the image. Candidate 1 is moot (not a bug), so this is a standalone issue: `docs/upstream/issues/sglang-qsa-nvfp4-kv.*`.
 
 ## 3. Video decode/resize on GPU in the tokenizer process (outside mem fraction)
 

@@ -1,0 +1,4 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.5 - capped headroom 25.9 = 89.6 GiB -> OK
+14:Traceback (most recent call last):
+28:    raise ValueError(
+29:ValueError: --kv-cache-dtype=nvfp4 is not supported by the QSA backend (Qwen4-Exp). Use --kv-cache-dtype=fp4_e4m3_block16 for FP4 KV.

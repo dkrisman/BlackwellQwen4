@@ -1,0 +1,7 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+SGL_ARGS=--context-length 262144 --kv-cache-dtype nvfp4
+boot ok=0 127s
+alive after: NO
+48:[2026-12-06 05:40:57 PID130] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 2799808, K size: 8.84 GB, V size: 8.84 GB
+65:[2026-12-06 05:41:47 PID130] Scheduler hit an exception: Traceback (most recent call last):
+188:KeyError: 'float4_e2m1fn_x2'

@@ -1,0 +1,7 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 115.6 - capped headroom 25.9 = 89.7 GiB -> OK
+SGL_ARGS=--context-length 262144 --kv-cache-dtype fp4_e4m3_block16
+boot ok=1 102s
+text ~1K tok: ttft 7.9898762702941895 prompt 760: This paper establishes a benchmark for evaluating the robustness of instruction-following large language models against prompt injection attacks, revealing thro
+text ~32K tok: ttft 1.1650712490081787 prompt 25722: This paper establishes a benchmark to evaluate the robustness of instruction-following large language models against prompt injection attacks, where attackers i
+alive after: yes
+47:[2026-12-06 05:43:16 PID130] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 3248192, K size: 8.71 GB, V size: 8.71 GB

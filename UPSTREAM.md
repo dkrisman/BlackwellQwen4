@@ -23,7 +23,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 |---|---|---|---|
 | `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | **filed #55738 (2026-12-06)**; reproduced on stock, 2 models: Qwen3.8-27B-FP8 with only `--context-length 262144 --mem-fraction-static 0.91`, ~200K prompt, then 4 distinct 4096x4096 images at once -> OOM, server down; patched passes. Also Qwen4 DFlash config. Default mem fraction (13-16 GB free) passes. Same on release 1.0.0 and on main (`dev` image); failing ViT call = 2 images (logged). Patch for main (`vitchunk-main.patch`) tested on main: fixes it, output = stock within boot-to-boot noise (16/16 tokens). Patch in upstream form (`SGLANG_VIT_MAX_PATCHES` = `EnvInt` in `environ.py`) rerun on main: default passes, `=0` OOMs like stock. CPU unit test (`vitchunk-test.patch`, 3 cases in the existing Qwen3-VL test file, knob via `envs` API): stock fails 3, patched 6/6. Issue filed | **PR after a maintainer responds on #55738** (patch + test ready) |
 | vLLM `max_num_seqs` auto 1024 x 1M | vLLM main | **filed #72161 (2026-12-06)**; reproduced on nightly f8d3513 (fp8 KV): pinned host 16 + 4 GiB -> 2 GiB at 128, KV +15%; scales with max_model_len (+11.6% at 256K); Gemma 4 (no M-RoPE) +8.7%; `ngram_gpu` puts the 4 GiB on the GPU (KV +23%); throughput unchanged at conc <= 16. Draft fix (option A, default bounded to `2**27 // max_model_len`, + config and LLM-level tests) ready: on nightly 1M default = 128 slots, KV = the explicit-128 run. No issue | **issue with data**; no PR until a maintainer picks an approach (core default); draft A kept ready |
-| `nvfp4` KV on SGLang crashes with `KeyError: 'float4_e2m1fn_x2'` instead of pointing to `fp4_e4m3_block16` | SGLang `qwen4` | reproduced on stock (first request) | small issue (error message only) |
+| `nvfp4` KV on SGLang crashes with `KeyError: 'float4_e2m1fn_x2'` instead of pointing to `fp4_e4m3_block16` | SGLang `qwen4` | reproduced on stock 2026-12-06 **at boot, no spec decoding needed** (decode graph capture); `fp4_mx_block16` gets a misleading attention-backend assert; 8-line ValueError gate in `patches/sglang-qsa-kv4-gate/` verified on the image | **issue drafted** (`docs/upstream/issues/sglang-qsa-nvfp4-kv.*`), PR on `qwen4` if asked |
 | SGLang cookbook RTX PRO 6000 DFlash2 cell (892K pool < 1M, stale warning) | sgl cookbook | not fixed | **cookbook PR** via the verified-cell template: fp8+fp8 now, FP4 + draft ring after the FP4 fix lands |
 | ~~`sglang-fp4kv`~~ (FP4 compaction byte view) | - | **not a bug**: stock `fp4_e4m3_block16` passes to 1M + needle; the kernel gets raw uint8, so the patch was a no-op | dropped |
 | TokenSpeed Qwen4 recipe names no parsers | TokenSpeed docs | not fixed | **docs PR** (works on any GPU; host-pool knobs can ride along) |
@@ -36,9 +36,9 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 | `tokenspeed-dflash` (Qwen4 taps) | TokenSpeed | disabled on purpose (`supports_aux_capture = False`, #2840) | feature-request issue, patch as reference |
 | `tokenspeed-qsa` (top-k launch tune, 1M 94 -> 86 s) | TokenSpeed | Hopper uses the same triton kernel | PR only after an H100/H200 measurement |
 | `vllm-dflash` ring fix | vLLM | **merged** (#71242, same value) | drop when we move to a newer image |
-| `vllm-dflash` aux taps + `dflash` gate | vLLM | **open PR #66787** (+ issue #56088) | optional data comment; no new PR |
-| `vllm-hostmem` (exact-size PLE pinning) | vLLM | **open PR #59848** (same fix, default on, tested on RTX PRO 6000); nightly f8d3513 still pins a 32 GiB block | optional data comment; no new PR |
-| `sglang-mmcpu` (video on CPU) | SGLang | **open PR #54679** (`--mm-preprocessing-device cpu`) | optional data comment; drop our env patch when it lands |
+| `vllm-dflash` aux taps + `dflash` gate | vLLM | **open PR #66787** (+ issue #56088) | data comment drafted (`docs/upstream/comments/vllm-66787-*`); no new PR |
+| `vllm-hostmem` (exact-size PLE pinning) | vLLM | **open PR #59848** (same fix, default on, tested on RTX PRO 6000); nightly f8d3513 still pins a 32 GiB block | data comment drafted (`docs/upstream/comments/vllm-59848-*`); no new PR |
+| `sglang-mmcpu` (video on CPU) | SGLang | **open PR #54679** (`--mm-preprocessing-device cpu`) | data comment drafted (`docs/upstream/comments/sglang-54679-*`); drop our env patch when it lands |
 | SGLang level-3 checkpoints for 1st-repeat hits | SGLang | covered (#51901/#52720, fixes #55555/#52724) | none |
 | Rust frontend `SMG_*` video knobs | smg-project/smg | defaults and pixel counting are documented behavior | none (body-limit reset without an error: only if it reproduces on main) |
 | SGLang MoE tuner arch / token-space list | SGLang | did not reproduce / already filed (#55490, #55515) | none |
@@ -82,9 +82,11 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
    (`sglang_vit_oom_repro.py`) reproduces on stock main (`results/raw/repro/gap-sgldev-issue-repro.txt`).
 2. SGLang ViT PR once the issue is acknowledged: patch (`environ.py` `EnvInt` + `qwen3_vl.py`) and CPU unit test
    ready in `patches/sglang-vitchunk/` (`vitchunk-main.patch`, `vitchunk-test.patch`).
-3. Small issue: SGLang `nvfp4` error message.
+3. Small issue: SGLang `nvfp4` on QSA (drafted: `docs/upstream/issues/sglang-qsa-nvfp4-kv.{title.txt,body.md}`; gate patch
+   `patches/sglang-qsa-kv4-gate/qsa-kv4-gate.patch` against `qwen4` @ b69214f3; raw `results/raw/repro/gap-sglq4-*`).
 4. Docs: TokenSpeed parsers, SGLang cookbook DFlash2 cell. vLLM recipe verification waits for #72026.
-5. Data comments on the PRs that already cover our fixes (vLLM #66787, #59848, #72026; SGLang #54679).
+5. Data comments on the PRs that already cover our fixes: drafted in `docs/upstream/comments/` (vLLM #66787, #59848,
+   #72026; SGLang #54679). #72026 is the weakest (refusal already posted by another user); post after testing the branch.
 
 The submitter opens and defends every issue and PR personally. We prepare the repro data, branches and tests.
 No private repo names (this one included) in anything posted upstream.
