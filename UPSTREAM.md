@@ -21,7 +21,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 
 | ours | target | upstream state | action |
 |---|---|---|---|
-| `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | **reproduced on stock, 2 models**: Qwen3.8-27B-FP8 with only `--context-length 262144 --mem-fraction-static 0.91`, ~200K prompt, then 4 distinct 4096x4096 images at once -> OOM, server down; patched passes. Also Qwen4 DFlash config. Default mem fraction (13-16 GB free) passes. Same on release 1.0.0 and on main (`dev` image); failing ViT call = 2 images (logged). Patch for main (`vitchunk-main.patch`) tested on main: fixes it, output = stock within boot-to-boot noise (16/16 tokens). Patch in upstream form (`SGLANG_VIT_MAX_PATCHES` = `EnvInt` in `environ.py`) rerun on main: default passes, `=0` OOMs like stock. CPU unit test (`vitchunk-test.patch`, 3 cases in the existing Qwen3-VL test file, knob via `envs` API): stock fails 3, patched 6/6. No issue | **issue + PR** (patch + test ready) |
+| `sglang-vitchunk` (one ViT pass for all images, OOM) | SGLang main | **filed #55738 (2026-12-06)**; reproduced on stock, 2 models: Qwen3.8-27B-FP8 with only `--context-length 262144 --mem-fraction-static 0.91`, ~200K prompt, then 4 distinct 4096x4096 images at once -> OOM, server down; patched passes. Also Qwen4 DFlash config. Default mem fraction (13-16 GB free) passes. Same on release 1.0.0 and on main (`dev` image); failing ViT call = 2 images (logged). Patch for main (`vitchunk-main.patch`) tested on main: fixes it, output = stock within boot-to-boot noise (16/16 tokens). Patch in upstream form (`SGLANG_VIT_MAX_PATCHES` = `EnvInt` in `environ.py`) rerun on main: default passes, `=0` OOMs like stock. CPU unit test (`vitchunk-test.patch`, 3 cases in the existing Qwen3-VL test file, knob via `envs` API): stock fails 3, patched 6/6. Issue filed | **PR after a maintainer responds on #55738** (patch + test ready) |
 | vLLM `max_num_seqs` auto 1024 x 1M | vLLM main | **reproduced on nightly f8d3513** (fp8 KV): pinned host 16 + 4 GiB -> 2 GiB at 128, KV +15%; scales with max_model_len (+11.6% at 256K); Gemma 4 (no M-RoPE) +8.7%; `ngram_gpu` puts the 4 GiB on the GPU (KV +23%); throughput unchanged at conc <= 16. Draft fix (option A, default bounded to `2**27 // max_model_len`, + config and LLM-level tests) ready: on nightly 1M default = 128 slots, KV = the explicit-128 run. No issue | **issue with data**; no PR until a maintainer picks an approach (core default); draft A kept ready |
 | `nvfp4` KV on SGLang crashes with `KeyError: 'float4_e2m1fn_x2'` instead of pointing to `fp4_e4m3_block16` | SGLang `qwen4` | reproduced on stock (first request) | small issue (error message only) |
 | SGLang cookbook RTX PRO 6000 DFlash2 cell (892K pool < 1M, stale warning) | sgl cookbook | not fixed | **cookbook PR** via the verified-cell template: fp8+fp8 now, FP4 + draft ring after the FP4 fix lands |
@@ -75,7 +75,7 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
 
 ## Suggested order (after the repro pass)
 
-1. Issues: SGLang ViT OOM (with the repro sequence), vLLM `max_num_seqs` at 1M (with the numbers above).
+1. Issues: SGLang ViT OOM (**filed sgl-project/sglang#55738**), vLLM `max_num_seqs` at 1M (with the numbers above).
    Facts packets: [sglang-vit-batch-oom](docs/upstream/packets/sglang-vit-batch-oom.md),
    [vllm-max-num-seqs-1m](docs/upstream/packets/vllm-max-num-seqs-1m.md).
    Issue drafts (paste-ready body + title): `docs/upstream/issues/`; the SGLang standalone repro
