@@ -2,11 +2,13 @@
 
 The Qwen4-35B-A3B recipe commands set no `--reasoning-parser` or `--tool-call-parser`. `_args_with_default_model_parsers` in `serve_smg.py` has no Qwen entry, so those commands fall back to the passthrough reasoning parser and no tool-call parser. Replies then carry no `reasoning_content`, and tool calls come back unparsed (`tool_calls` empty, `finish_reason: stop`).
 
-This adds `--reasoning-parser qwen3_thinking --tool-call-parser qwen_coder` to the three Qwen4 commands, along with the same "no parser auto-selection" note the Qwen3.8 section already has. Docs only.
+This adds `--reasoning-parser qwen3_thinking --tool-call-parser qwen_coder` to the three commands in `docs/recipes/qwen4.md` and to the matching command-builder entries in `docs/.vitepress/theme/recipes.ts`. It also adds the "no parser auto-selection" note the Qwen3.8 recipe already has. Docs only.
+
+This replaces #4276, which made the same change to the old `models.md` and was closed when the recipes moved to per-model pages.
 
 ## Test Plan
 
-`Qwen/Qwen4-35B-A3B-FP8`, TokenSpeed built from source at `5284403b5` (`serve_smg.py` is unchanged on main since then), FP8 recipe command plus the flags below, single GPU. Four OpenAI-API checks:
+`Qwen/Qwen4-35B-A3B-FP8`, TokenSpeed built from source at `5284403b5`, FP8 recipe command plus the flags below, single GPU. `serve_smg.py` on current main still has no Qwen parser default. Four OpenAI-API checks:
 
 | check | recipe as is | + `qwen3_thinking` / `qwen_coder` |
 |---|---|---|
@@ -16,6 +18,8 @@ This adds `--reasoning-parser qwen3_thinking --tool-call-parser qwen_coder` to t
 | tool call, streaming | FAIL (`tool_calls` empty) | OK |
 
 `--reasoning-parser qwen3` with `qwen_coder` also passed all four. I picked `qwen3_thinking` to match the Qwen3.8 commands.
+
+Docs: `vitepress build` succeeds. The rendered Qwen4 page and the command builder's Qwen4 commands (FP8, BF16, AMD) include both flags.
 
 Caveats:
 - The GPU was an RTX PRO 6000 (SM120), which is outside the supported list. Parser selection happens in the gateway and does not depend on the GPU.
