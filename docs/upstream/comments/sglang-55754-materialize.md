@@ -1,4 +1,4 @@
-<!-- DRAFT 2026-12-06 (not posted). Follow-up on sgl-project/sglang#55754 (head 5f265d91; our earlier test comment
+<!-- POSTED 2026-12-06: https://github.com/sgl-project/sglang/pull/55754#issuecomment-7465570317 Follow-up on sgl-project/sglang#55754 (head 5f265d91; our earlier test comment
 issuecomment-7462509499). Finding: on the Qwen4 DFlash config the PR's row bound is not enough, because
 _get_visual_feature materializes every item's pixel values first; per-group materialization fixes it.
 Raw: results/raw/sglang-stack/stack1-default.txt (PR only, round 2 OOM) and stack2-default.txt (+ per-group, pass).
