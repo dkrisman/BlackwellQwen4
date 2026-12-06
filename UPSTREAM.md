@@ -28,7 +28,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 | ~~`sglang-fp4kv`~~ (FP4 compaction byte view) | - | **not a bug**: stock `fp4_e4m3_block16` passes to 1M + needle; the kernel gets raw uint8, so the patch was a no-op | dropped |
 | TokenSpeed Qwen4 recipe names no parsers | TokenSpeed docs | not fixed | **docs PR** (works on any GPU; host-pool knobs can ride along) |
 | vLLM one max image OOMs the engine (extensible KV cap) | vLLM main | **not reproduced on nightly** (fp8 KV, auto util: 1 and 4 max images pass); NVFP4 cannot run on SM120 on main yet | recheck after #72026 lands |
-| vLLM main refuses NVFP4 KV on SM120 (`QSA NVFP4 is not supported on DeviceCapability(major=12, minor=0)`): the recipe's rtx_pro_6000 config only boots on the `:qwen4` image (it ships extra SM12x kernels) | vLLM main | **open PR #72026** "Support Qwen4's NVFP4 KV cache on SM120" | none; also blocks the recipe-verification PR until it lands |
+| vLLM main refuses NVFP4 KV on SM120 (`QSA NVFP4 is not supported on DeviceCapability(major=12, minor=0)`): the recipe's rtx_pro_6000 config only boots on the `:qwen4` image (it ships extra SM12x kernels) | vLLM main | **open PR #72026** "Support Qwen4's NVFP4 KV cache on SM120" | data comment posted 2026-12-06 (issuecomment-7452719402; offered a branch test once FlashInfer #10402 ships); also blocks the recipe-verification PR until it lands |
 | vLLM recipe: mark rtx_pro_6000 verified | vllm `recipes/models/Qwen/Qwen4-35B-A3B.yaml` | listed "supported" | recipe PR after a run of the exact generated command (our runs added flags) |
 | SGLang fa4 vision attention on SM120 (2.5x) | SGLang main | SM120 excluded from FA4 on purpose (#21595) | issue first; needs checks on other vision models |
 | SGLang drops `input_audio` silently | SGLang main | no issue; another model already rejects it | issue + small PR (locate the drop point first) |
@@ -38,7 +38,7 @@ So every item needs a repro on the current upstream build, unpatched, before fil
 | `vllm-dflash` ring fix | vLLM | **merged** (#71242, same value) | drop when we move to a newer image |
 | `vllm-dflash` aux taps + `dflash` gate | vLLM | **open PR #66787** (+ issue #56088) | **data comment posted 2026-12-06** (issuecomment-7452700311); no new PR |
 | `vllm-hostmem` (exact-size PLE pinning) | vLLM | **open PR #59848** (same fix, default on, tested on RTX PRO 6000); nightly f8d3513 still pins a 32 GiB block | **data comment posted 2026-12-06** (issuecomment-7452717804); no new PR |
-| `sglang-mmcpu` (video on CPU) | SGLang | **open PR #54679** (`--mm-preprocessing-device cpu`) | data comment drafted (`docs/upstream/comments/sglang-54679-*`); drop our env patch when it lands |
+| `sglang-mmcpu` (video on CPU) | SGLang | **open PR #54679** (`--mm-preprocessing-device cpu`) | **data comment posted 2026-12-06** (issuecomment-7452718774); drop our env patch when it lands |
 | SGLang level-3 checkpoints for 1st-repeat hits | SGLang | covered (#51901/#52720, fixes #55555/#52724) | none |
 | Rust frontend `SMG_*` video knobs | smg-project/smg | defaults and pixel counting are documented behavior | none (body-limit reset without an error: only if it reproduces on main) |
 | SGLang MoE tuner arch / token-space list | SGLang | did not reproduce / already filed (#55490, #55515) | none |
@@ -85,8 +85,8 @@ f8d3513 (2026-12-05). Scripts `bench/repro-upstream/` (`gaps.sh` = the gap-closi
 3. Small issue: SGLang `nvfp4` on QSA (**filed sgl-project/sglang#55739**; `docs/upstream/issues/sglang-qsa-nvfp4-kv.{title.txt,body.md}`; gate patch
    `patches/sglang-qsa-kv4-gate/qsa-kv4-gate.patch` against `qwen4` @ b69214f3; raw `results/raw/repro/gap-sglq4-*`).
 4. Docs: TokenSpeed parsers, SGLang cookbook DFlash2 cell. vLLM recipe verification waits for #72026.
-5. Data comments on the PRs that already cover our fixes: drafted in `docs/upstream/comments/` (vLLM #66787, #59848,
-   #72026; SGLang #54679). #72026 is the weakest (refusal already posted by another user); post after testing the branch.
+5. Data comments: **all four posted 2026-12-06** (vLLM #66787, #59848, #72026; SGLang #54679); drafts in `docs/upstream/comments/`.
+   #72026: offered to run the rebased branch on this card once FlashInfer #10402 is released.
 
 The submitter opens and defends every issue and PR personally. We prepare the repro data, branches and tests.
 No private repo names (this one included) in anything posted upstream.
