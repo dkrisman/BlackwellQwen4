@@ -1,4 +1,5 @@
-<!-- Draft reply for sgl-project/sglang#55761 (our issue: audio parts silently dropped on models without audio input).
+<!-- POSTED 2026-12-06: https://github.com/sgl-project/sglang/issues/55761#issuecomment-7461618221
+Draft reply for sgl-project/sglang#55761 (our issue: audio parts silently dropped on models without audio input).
 Thread read 2026-12-06: CAOShurong suggests has_valid_data(obj.audio_data) for the tokenizer guard (a list of only None
 is truthy -> the issue's check would reject image-only requests); jgjoe asks to take the PR. Agree + hand it over.
 Paste below the line. -->
