@@ -20,7 +20,7 @@ images and video, and paired quality. Includes every config change and patch we 
 | model | [Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) @4d35041f (35B total / 3B active, 20B n-gram embedding table in host RAM, 2B MTP head, vision tower) |
 | drafter | [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) @cb9d9b2 |
 | vLLM | `vllm/vllm-openai:qwen4` (0.1.dev26393+gf247de72b), digest `sha256:63a160da...`; the compose now defaults to the public `vllm/vllm-openai:nightly-c0e35334b8c4...` (same config passes, KV -4.5%; RESULTS.md "vLLM compose on the public nightly") |
-| SGLang | `lmsysorg/sglang:qwen4` (0.5.24.dev1+gcd1dc28), digest `sha256:a574b8c4...`; the compose runs `local/sglang:qwen4-stack-2` = that digest + fork branch `qwen4-stack` (tag `bq4-1`), built by [docker/sglang-stack](docker/sglang-stack) |
+| SGLang | `lmsysorg/sglang:qwen4` (0.5.24.dev1+gcd1dc28), digest `sha256:a574b8c4...`; the compose runs `local/sglang:qwen4-stack-3` = that digest + fork branch `qwen4-stack` (tag `bq4-2`, on `qwen4` @ `1aa4540d`), built by [docker/sglang-stack](docker/sglang-stack) |
 | TokenSpeed | source build of lightseekorg/tokenspeed @5284403b5 for `12.0a` (published images had no SM120 build) |
 
 ## Verdict

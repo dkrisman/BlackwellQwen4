@@ -2,8 +2,8 @@
 # RTX PRO 6000 Blackwell (SM120, 96 GB). One profile at a time (each takes the whole GPU):
 #   docker compose --profile vllm up -d               # 127.0.0.1:15181  vllm/vllm-openai:nightly-c0e35334b8c4... (recipe rtx_pro_6000)
 #   docker compose --profile vllm-dflash up -d        # 127.0.0.1:15186  local/vllm-openai:qwen4-dflash  (patches/vllm-dflash)
-#   docker compose --profile sglang up -d             # 127.0.0.1:15182  local/sglang:qwen4-stack-2      (cookbook rtxpro6000 fp8 mtp)
-#   docker compose --profile sglang-dflash up -d      # 127.0.0.1:15184  local/sglang:qwen4-stack-2
+#   docker compose --profile sglang up -d             # 127.0.0.1:15182  local/sglang:qwen4-stack-3      (cookbook rtxpro6000 fp8 mtp)
+#   docker compose --profile sglang-dflash up -d      # 127.0.0.1:15184  local/sglang:qwen4-stack-3
 #   (SGLang image: docker/sglang-stack/build-overlay.sh = lmsysorg/sglang:qwen4 digest + fork branch qwen4-stack)
 #   docker compose --profile tokenspeed up -d         # 127.0.0.1:15183  local/tokenspeed:qwen4-5284403b5 (source build, 12.0a)
 #   docker compose --profile tokenspeed-dflash up -d  # 127.0.0.1:15185  local/tokenspeed:qwen4-5284403b5-dflash
@@ -156,7 +156,7 @@ services:
   qwen4-sglang:
     <<: *engine
     profiles: ["sglang"]
-    image: local/sglang:qwen4-stack-2  # docker/sglang-stack/build-overlay.sh
+    image: local/sglang:qwen4-stack-3  # docker/sglang-stack/build-overlay.sh
     container_name: qwen4-sglang
     ports: ["127.0.0.1:15182:8000"]
     environment:
@@ -288,7 +288,7 @@ services:
   qwen4-sglang-dflash:
     <<: *engine
     profiles: ["sglang-dflash"]
-    image: local/sglang:qwen4-stack-2  # docker/sglang-stack (fork branch qwen4-stack on the lmsysorg/sglang:qwen4 digest); model card wants radixark/sglang-day0-qwen4 @e5465283 (not public)
+    image: local/sglang:qwen4-stack-3  # docker/sglang-stack (fork branch qwen4-stack on the lmsysorg/sglang:qwen4 digest); model card wants radixark/sglang-day0-qwen4 @e5465283 (not public)
     container_name: qwen4-sglang-dflash
     ports: ["127.0.0.1:15184:8000"]
     environment:

@@ -1,0 +1,28 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 114.5 - capped headroom 1.9 = 112.6 GiB -> OK
+boot ok=1 137s image=local/sglang:qwen4-stack-2 gpu 92924 MiB
+[2026-12-06 21:52:25 PID148] max_total_num_tokens=6695040, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=4.88 GB
+stack2 func reasoning_split: OK
+stack2 func thinking_off: OK
+stack2 func tool_nonstream: OK
+stack2 func tool_stream: OK
+stack2 decode story think=False#0: ttft 0.04s decode 180.5 t/s (885 tok)
+stack2 decode story think=False#1: ttft 0.04s decode 188.9 t/s (946 tok)
+stack2 decode story think=False#2: ttft 0.04s decode 173.8 t/s (940 tok)
+stack2 decode code think=False#0: ttft 0.04s decode 406.2 t/s (1024 tok)
+stack2 decode code think=False#1: ttft 0.04s decode 384.1 t/s (1024 tok)
+stack2 decode code think=False#2: ttft 0.04s decode 434.5 t/s (1024 tok)
+stack2 decode math think=False#0: ttft 0.04s decode 378.3 t/s (713 tok)
+stack2 decode math think=False#1: ttft 0.04s decode 418.0 t/s (594 tok)
+stack2 decode math think=False#2: ttft 0.04s decode 441.3 t/s (735 tok)
+stack2 decode story think=True#0: ttft 0.04s decode 211.3 t/s (1024 tok)
+stack2 decode story think=True#1: ttft 0.04s decode 215.0 t/s (1024 tok)
+stack2 decode story think=True#2: ttft 0.04s decode 225.1 t/s (1024 tok)
+stack2 decode code think=True#0: ttft 0.04s decode 269.8 t/s (1024 tok)
+stack2 decode code think=True#1: ttft 0.04s decode 300.1 t/s (1024 tok)
+stack2 decode code think=True#2: ttft 0.04s decode 264.2 t/s (1024 tok)
+stack2 decode math think=True#0: ttft 0.04s decode 425.9 t/s (1024 tok)
+stack2 decode math think=True#1: ttft 0.04s decode 387.7 t/s (1024 tok)
+stack2 decode math think=True#2: ttft 0.04s decode 417.8 t/s (1024 tok)
+stack2 conc 1: aggregate 179 t/s, per stream 180.1 t/s
+stack2 conc 4: aggregate 454 t/s, per stream 125.5 t/s
+stack2 conc 16: aggregate 1018 t/s, per stream 67.0 t/s

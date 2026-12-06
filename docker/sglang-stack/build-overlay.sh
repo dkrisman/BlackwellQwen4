@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Build the SGLang overlay image from the fork branch qwen4-stack.
-# Usage: docker/sglang-stack/build-overlay.sh [TAG=local/sglang:qwen4-stack-2] [REF=bq4-1] [REPO_URL=https://github.com/dkrisman/sglang]
+# Usage: docker/sglang-stack/build-overlay.sh [TAG=local/sglang:qwen4-stack-3] [REF=bq4-2] [REPO_URL=https://github.com/dkrisman/sglang]
 # Base image = lmsysorg/sglang:qwen4 pinned by digest (its python/ tree == sglang branch qwen4 @ b69214f3). Only the
 # python/ files the ref changes vs b69214f3 are copied in: a COPY-only layer, no compile.
 set -euo pipefail
-TAG=${1:-local/sglang:qwen4-stack-2}; REF=${2:-bq4-1}; URL=${3:-https://github.com/dkrisman/sglang}; BASE=b69214f3
+TAG=${1:-local/sglang:qwen4-stack-3}; REF=${2:-bq4-2}; URL=${3:-https://github.com/dkrisman/sglang}; BASE=b69214f3
 HERE=$(cd "$(dirname "$0")" && pwd); SRC=$HERE/src
 [ -d "$SRC/.git" ] || git clone --filter=blob:none --no-checkout "$URL" "$SRC"
 git -C "$SRC" fetch --filter=blob:none origin "$REF"   # the fork has the full history, b69214f3 included

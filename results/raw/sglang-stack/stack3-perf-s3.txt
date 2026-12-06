@@ -1,0 +1,55 @@
+membudget: need 64 + margin 12 GiB vs MemAvailable 114.5 - capped headroom 1.9 = 112.5 GiB -> OK
+boot ok=1 131s image=local/sglang:qwen4-stack-3 gpu 92248 MiB
+[2026-12-06 21:56:27 PID148] max_total_num_tokens=6695424, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=16, context_len=1048576, available_gpu_mem=4.88 GB
+stack3 func reasoning_split: OK
+stack3 func thinking_off: OK
+stack3 func tool_nonstream: OK
+stack3 func tool_stream: OK
+stack3 decode story think=False#0: ttft 0.04s decode 179.8 t/s (839 tok)
+stack3 decode story think=False#1: ttft 0.04s decode 196.7 t/s (950 tok)
+stack3 decode story think=False#2: ttft 0.04s decode 182.3 t/s (916 tok)
+stack3 decode code think=False#0: ttft 0.04s decode 410.3 t/s (1024 tok)
+stack3 decode code think=False#1: ttft 0.04s decode 455.2 t/s (1024 tok)
+stack3 decode code think=False#2: ttft 0.04s decode 478.0 t/s (1024 tok)
+stack3 decode math think=False#0: ttft 0.04s decode 439.8 t/s (724 tok)
+stack3 decode math think=False#1: ttft 0.04s decode 413.5 t/s (937 tok)
+stack3 decode math think=False#2: ttft 0.04s decode 433.4 t/s (1024 tok)
+stack3 decode story think=True#0: ttft 0.04s decode 210.6 t/s (1024 tok)
+stack3 decode story think=True#1: ttft 0.04s decode 245.3 t/s (1024 tok)
+stack3 decode story think=True#2: ttft 0.04s decode 218.1 t/s (1024 tok)
+stack3 decode code think=True#0: ttft 0.04s decode 298.6 t/s (1024 tok)
+stack3 decode code think=True#1: ttft 0.04s decode 302.5 t/s (1024 tok)
+stack3 decode code think=True#2: ttft 0.03s decode 275.7 t/s (1024 tok)
+stack3 decode math think=True#0: ttft 0.04s decode 428.6 t/s (1024 tok)
+stack3 decode math think=True#1: ttft 0.04s decode 412.3 t/s (1024 tok)
+stack3 decode math think=True#2: ttft 0.04s decode 415.8 t/s (1024 tok)
+stack3 conc 1: aggregate 179 t/s, per stream 180.1 t/s
+stack3 conc 4: aggregate 492 t/s, per stream 128.3 t/s
+stack3 conc 16: aggregate 1015 t/s, per stream 67.7 t/s
+tool call: tool_calls [{"id": "call_93db1d18e8e342df86276131", "index": 0, "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Boston\"}"}}]
+text: '391'
+[small image] ttft 0.12 s, prompt 292 tok: The text written is "BLUE 7" and the background color is red.
+[small image repeat] ttft 0.09 s, prompt 292 tok: The text written is "BLUE 7" and the background color is red.
+[max image] ttft 4.03 s, prompt 16421 tok: ZEBRA 42 kiwi-913
+[video 10 s] ttft 0.27 s, prompt 2318 tok: Here are the numbers in order with their background colors:  1 – Red   2 – Orange   3 – Yellow   4 – Green   5 – Cyan   6 – Blue   7 – Purple   8 – Magenta   9 – Brown   10 – Gray
+[video 120 s] ttft 3.35 s, prompt 12048 tok: There are a total of 12 scenes. Here is the list of each scene label in order: - Scene 1 - Scene 2 - Scene 3 - Scene 4 - Scene 5 - Scene 6 - Scene 7 - Scene 8 - Scene 9 - Scene 10 - Scene 11 - Scene 12
+[4x max image #0] ttft 3.68 s, prompt 16418 tok: ZEBRA 42
+[4x max image #1] ttft 3.68 s, prompt 16418 tok: ZEBA 42
+[4x max image #2] ttft 3.68 s, prompt 16418 tok: ZEBRA 42
+[4x max image #3] ttft 3.68 s, prompt 16418 tok: The large text reads **ZEBRA 42**.
+[audio] ttft 0.04 s, prompt 29 tok: I'm not sure what you're referring to. Please provide a clear and concise question for me to help you.
+[text after mm] ttft 0.04 s, prompt 37 tok: 391
+text ~1000K tok: ttft 57.21177816390991 prompt 1011661: The user's request is to "Summarize the first paragraph in one sentence." But which document? The conversation contains a large amount of pasted
+round1 single big.png: (0.7131571769714355, 'ZEBRA 42', 16414)
+round1 parallel #0: ttft 7.551946401596069 prompt 16414: APPLE 11
+round1 parallel #1: ttft 10.9236319065094 prompt 16414: RIVER 12
+round1 parallel #2: ttft 14.304328441619873 prompt 16414: TIGER 13
+round1 parallel #3: ttft 14.408547163009644 prompt 16414: Cloud 14
+round1 wall 14.4s
+round2 single big.png: (3.464197874069214, 'zebra 42', 16414)
+round2 parallel #0: ttft 11.869532346725464 prompt 16414: APPLE 11
+round2 parallel #1: ttft 11.874030828475952 prompt 16414: RIVER 12
+round2 parallel #2: ttft 11.873841285705566 prompt 16414: TIGER 13
+round2 parallel #3: ttft 11.873514175415039 prompt 16414: The large text is: **CLOUD 14**
+round2 wall 11.9s
+alive after: yes

@@ -24,7 +24,11 @@ SGLang patches now ship as a fork branch instead of whole-file mounts (2026-12-0
 `bq4-1`; overlay image via `docker/sglang-stack/build-overlay.sh` (FROM the `:qwen4` digest, copies only the changed
 `python/` files; refuses a ref not based on `b69214f3`). Verified on the DFlash config (`results/raw/sglang-stack/`):
 tool call, mm_test incl. 120 s CPU video, 1M, 2 x (1 + 4 max images), `nvfp4` -> startup ValueError. Drop a commit when
-its upstream lands; rebase onto `qwen4` @ `1aa4540d` (or main after #55182) as its own tested step.
+its upstream lands.
+Rebased 2026-12-06 onto `qwen4` @ `1aa4540d` = tag `bq4-2` (upstream added one commit, #55370: SM120 GDN target-verify
+BV=8, Python only; the `:qwen4` digest did not move, so the overlay gains that file). A/B on the DFlash config
+(`stack3-perf-s{2,3}`): decode story / code / math +3 / +8 / +3% (within the +-8% sampled spread), conc equal; full
+functional set passes. Next base move: main after #55182 merges.
 
 | ours | target | upstream state | action |
 |---|---|---|---|
