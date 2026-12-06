@@ -1,3 +1,5 @@
+<!-- OPENED 2026-12-06: https://github.com/lightseekorg/tokenspeed/pull/4294 (replaces closed #4276). -->
+
 ## Summary
 
 The Qwen4-35B-A3B recipe commands set no `--reasoning-parser` or `--tool-call-parser`. `_args_with_default_model_parsers` in `serve_smg.py` has no Qwen entry, so those commands fall back to the passthrough reasoning parser and no tool-call parser. Replies then carry no `reasoning_content`, and tool calls come back unparsed (`tool_calls` empty, `finish_reason: stop`).
