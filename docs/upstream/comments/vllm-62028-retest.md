@@ -1,3 +1,4 @@
+<!-- POSTED 2026-12-08: https://github.com/vllm-project/vllm/issues/62028#issuecomment-7507910358 -->
 Confirmed on a newer build: the draft loads and serves, so I'm closing this. Thanks for tracking it to #61879, @waynehacking8.
 
 - **Setup:** one RTX PRO 6000 Blackwell Workstation (96 GB, sm_120). Same command as the report, plus `--max-model-len 8192 --gpu-memory-utilization 0.85 --seed 0`.
