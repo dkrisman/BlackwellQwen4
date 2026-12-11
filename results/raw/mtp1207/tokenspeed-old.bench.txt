@@ -1,0 +1,5 @@
+tokenspeed-old func reasoning_split: OK
+tokenspeed-old func thinking_off: OK
+tokenspeed-old func tool_nonstream: OK
+tokenspeed-old func tool_stream: OK
+tokenspeed-old needle @1019376 tok: OK ('willow-meadow-643')

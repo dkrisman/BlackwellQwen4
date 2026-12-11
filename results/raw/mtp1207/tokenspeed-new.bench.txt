@@ -1,0 +1,5 @@
+tokenspeed-new func reasoning_split: OK
+tokenspeed-new func thinking_off: OK
+tokenspeed-new func tool_nonstream: OK
+tokenspeed-new func tool_stream: OK
+tokenspeed-new needle @1019374 tok: OK ('ember-summit-222')

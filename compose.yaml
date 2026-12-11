@@ -7,7 +7,7 @@
 #   (SGLang image: docker/sglang-stack/build-overlay.sh = lmsysorg/sglang:qwen4 digest + fork branch qwen4-stack)
 #   docker compose --profile tokenspeed up -d         # 127.0.0.1:15183  local/tokenspeed:qwen4-5284403b5 (source build, 12.0a)
 #   docker compose --profile tokenspeed-dflash up -d  # 127.0.0.1:15185  local/tokenspeed:qwen4-5284403b5-dflash
-# Same checkpoint (Qwen/Qwen4-35B-A3B-FP8 @4d35041f), 1,048,576 context, qwen4 parsers, served model name qwen4.
+# Same checkpoint (Qwen/Qwen4-35B-A3B-FP8 @96ea0a85; results before 2026-12-10 used @4d35041f), 1,048,576 context, qwen4 parsers, served model name qwen4.
 # Recipe flags kept as published; every deviation is marked "ours" with the reason. Paths: QWEN4_ROOT (.env).
 # Mounted files under patches/ replace files inside the images; each dir holds the full file + a .patch vs the image.
 

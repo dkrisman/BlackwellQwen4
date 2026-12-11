@@ -8,7 +8,7 @@ What this is: a measured record of serving Qwen4-35B-A3B-FP8 at 1M context on on
 - `patches/<dir>/`: files mounted over image internals; each dir has the full file and a `.patch` vs the image copy
   (regenerate the `.patch` when the file changes: `docker run --rm --entrypoint cat <image> <path>` for the original).
   `vllm-dflash/` and `tokenspeed-dflash/` are Dockerfile overlays (build them first).
-- `bench/`: `qwen4bench.py` (text, stdlib only), `mm_*.py` (images/video), `quality.sh` + `quality/` (paired suite),
+- `bench/`: `qwen4bench.py` (text, stdlib only), `codeconc.py` (parallel coding requests), `mm_*.py` (images/video), `quality.sh` + `quality/` (paired suite),
   `run.sh` (one stack end to end).
 - `results/raw/`: raw outputs; `RESULTS.md` is the notebook that interprets them; `UPSTREAM.md` the upstream plan.
 

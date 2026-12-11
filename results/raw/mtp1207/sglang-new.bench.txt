@@ -1,0 +1,30 @@
+sglang-mtp1207 func reasoning_split: OK
+sglang-mtp1207 func thinking_off: OK
+sglang-mtp1207 func tool_nonstream: OK
+sglang-mtp1207 func tool_stream: OK
+sglang-mtp1207 decode story think=False#0: ttft 0.05s decode 187.0 t/s (1012 tok)
+sglang-mtp1207 decode story think=False#1: ttft 0.05s decode 189.4 t/s (1024 tok)
+sglang-mtp1207 decode code think=False#0: ttft 0.04s decode 327.4 t/s (1024 tok)
+sglang-mtp1207 decode code think=False#1: ttft 0.04s decode 332.6 t/s (1024 tok)
+sglang-mtp1207 decode math think=False#0: ttft 0.05s decode 307.5 t/s (1024 tok)
+sglang-mtp1207 decode math think=False#1: ttft 0.04s decode 316.7 t/s (783 tok)
+sglang-mtp1207 decode story think=True#0: ttft 0.04s decode 201.0 t/s (1024 tok)
+sglang-mtp1207 decode story think=True#1: ttft 0.04s decode 199.5 t/s (1024 tok)
+sglang-mtp1207 decode code think=True#0: ttft 0.04s decode 227.7 t/s (1024 tok)
+sglang-mtp1207 decode code think=True#1: ttft 0.05s decode 204.2 t/s (1024 tok)
+sglang-mtp1207 decode math think=True#0: ttft 0.05s decode 295.3 t/s (1024 tok)
+sglang-mtp1207 decode math think=True#1: ttft 0.04s decode 306.0 t/s (1024 tok)
+sglang-mtp1207 depth 8K: 6139 tok, ttft 0.3s prefill 20396 t/s, decode 263.8 t/s
+sglang-mtp1207 depth 32K: 25967 tok, ttft 1.2s prefill 21967 t/s, decode 255.6 t/s
+sglang-mtp1207 depth 128K: 105825 tok, ttft 4.8s prefill 21891 t/s, decode 212.3 t/s
+sglang-mtp1207 depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2207435 t/s, decode 215.0 t/s
+sglang-mtp1207 depth 128K (cache hit): 105825 tok, ttft 0.0s prefill 2226704 t/s, decode 218.2 t/s
+sglang-mtp1207 depth 256K: 207469 tok, ttft 9.8s prefill 21151 t/s, decode 274.8 t/s
+sglang-mtp1207 depth 512K: 485131 tok, ttft 25.0s prefill 19391 t/s, decode 275.0 t/s
+sglang-mtp1207 depth 1000K: 1019353 tok, ttft 61.5s prefill 16580 t/s, decode 242.7 t/s
+sglang-mtp1207 needle @1019375 tok: OK ('lantern-lantern-469')
+sglang-mtp1207 conc 1: aggregate 182 t/s, per stream 183.5 t/s
+sglang-mtp1207 conc 4: aggregate 509 t/s, per stream 136.7 t/s
+sglang-mtp1207 conc 8: aggregate 840 t/s, per stream 113.1 t/s
+sglang-mtp1207 conc 16: aggregate 1294 t/s, per stream 86.3 t/s
+sglang-mtp1207 conc 32: aggregate 1792 t/s, per stream 60.3 t/s

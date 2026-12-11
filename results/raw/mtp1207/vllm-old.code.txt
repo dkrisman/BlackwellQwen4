@@ -1,0 +1,6 @@
+vllm-old think   C=1  agg    222  steady    222  per   222 t/s  ttft p50 0.02 max 0.02s  prompt 69  ok 2/2 err 0
+vllm-old think   C=8  agg    760  steady    804  per   102 t/s  ttft p50 0.07 max 0.07s  prompt 65  ok 16/16 err 0
+vllm-old think   C=16 agg   1142  steady   1225  per    77 t/s  ttft p50 0.09 max 0.09s  prompt 63  ok 32/32 err 0
+vllm-old nothink C=1  agg    266  steady    267  per   267 t/s  ttft p50 0.03 max 0.03s  prompt 70  ok 2/2 err 0
+vllm-old nothink C=8  agg    977  steady   1009  per   127 t/s  ttft p50 0.06 max 0.07s  prompt 66  ok 16/16 err 0
+vllm-old nothink C=16 agg   1419  steady   1470  per    93 t/s  ttft p50 0.09 max 0.10s  prompt 64  ok 32/32 err 0

@@ -1,4 +1,4 @@
-# Results and findings (2026-12-04 .. 2026-12-05)
+# Results and findings (2026-12-04 .. 2026-12-10)
 
 Full lab notebook behind the README: every arm, the numbers, and why each non-recipe flag or patch exists.
 `queueNN` / arm tags name run batches; their raw outputs are in `results/raw/` (`<stack>-<tag>.{jsonl,bench.txt,boot,hostmem}`).
@@ -28,13 +28,13 @@ Goal: serve Qwen4-35B-A3B on the three published recipe stacks (vLLM, SGLang, To
 
 | what | where |
 |---|---|
-| checkpoint | `$QWEN4_ROOT/Qwen4-35B-A3B-FP8` = Qwen/Qwen4-35B-A3B-FP8 @4d35041fcd (56.1 GiB, public) |
+| checkpoint | `$QWEN4_ROOT/Qwen4-35B-A3B-FP8` = Qwen/Qwen4-35B-A3B-FP8 @96ea0a85 since 2026-12-10, @4d35041fcd before (56.1 GiB, public) |
 | drafter | `$QWEN4_ROOT/Qwen4-35B-A3B-Dflash2` = RadixArk/Qwen4-35B-A3B-Dflash2 |
 | images | `vllm/vllm-openai:qwen4`, `lmsysorg/sglang:qwen4`, `local/tokenspeed:qwen4-5284403b5`, overlays `local/vllm-openai:qwen4-dflash` (`vllm-dflash/`), `local/tokenspeed:qwen4-5284403b5-dflash` (`tokenspeed-dflash/`) |
 | caches | `$QWEN4_ROOT/cache-<stack>` |
 | results | `results/raw/<stack>-<tag>.{jsonl,bench.txt,boot,log}` |
 
-Download: `uvx --from huggingface_hub hf download Qwen/Qwen4-35B-A3B-FP8 --revision 4d35041fcd017a5608bd83bb65388757919d029c --local-dir $QWEN4_ROOT/Qwen4-35B-A3B-FP8`
+Download: `uvx --from huggingface_hub hf download Qwen/Qwen4-35B-A3B-FP8 --revision 96ea0a8503cae69ab63ba4710bce595e50d2998e --local-dir $QWEN4_ROOT/Qwen4-35B-A3B-FP8`
 
 TokenSpeed build: `git clone https://github.com/lightseekorg/tokenspeed && cd tokenspeed && git checkout 5284403b5 && docker buildx build -f docker/Dockerfile.nvidia --build-arg MAX_JOBS=4 --build-arg CUDA_ARCH_LIST="12.0a" -t local/tokenspeed:qwen4-5284403b5 --load .`
 (We built in a memory-capped buildx builder: the CUDA compile peaks high at MAX_JOBS 4.)
@@ -607,6 +607,39 @@ Verdict: SGLang = faster decode (DFlash2 +5-15% code/math) and concurrency; vLLM
 58 s), 0.6M more KV, faster image TTFT on small images and video on synthetic clips. Quality equal. Both need our
 fixes for multimodal under load.
 
+## New MTP weights (2026-12-10)
+
+Qwen replaced the 3 MTP shards (31-33 of 33) of the FP8 checkpoint on 2026-12-07: @96ea0a85 vs @4d35041f. Other than
+those shards only the model README differs. The compose and download command now use @96ea0a85; every MTP number elsewhere in
+this file used @4d35041f. Same flags and images as compose.yaml, `bench/codeconc.py` (parallel coding tasks, 2048 max
+tokens, 1 warm-up + 2 measured waves), total output tok/s by number of requests. Raw: `results/raw/mtp1207/`.
+
+SGLang (MTP 3/1/4):
+
+| | 1 | 4 | 8 | 12 | 16 | 32 |
+|---|---|---|---|---|---|---|
+| thinking: old | 200 | 557 | 846 | 1033 | 1239 | 1727 |
+| thinking: new | 210 | 608 | 902 | 1128 | 1339 | 1858 |
+| thinking off: old | 264 | 708 | 1105 | 1356 | 1586 | 2199 |
+| thinking off: new | 314 | 846 | 1354 | 1678 | 1944 | 2672 |
+| thinking, ~32K tokens of source in the prompt: old | 183 | 397 | 517 | 555 | 629 | 727 |
+| thinking, ~32K tokens of source in the prompt: new | 194 | 421 | 537 | 624 | 644 | 767 |
+
+vLLM (nightly c0e35334) and TokenSpeed (MTP 3):
+
+| | thinking 1 | 8 | 16 | off 1 | 8 | 16 |
+|---|---|---|---|---|---|---|
+| vLLM: old | 222 | 760 | 1142 | 266 | 977 | 1419 |
+| vLLM: new | 261 | 816 | 1245 | 322 | 1158 | 1753 |
+| TokenSpeed: old | 182 | 725 | 1074 | 252 | 942 | 1329 |
+| TokenSpeed: new | 255 | 790 | 1167 | 299 | 1112 | 1652 |
+
+- SGLang: +5-9% thinking, +19-24% thinking off, +2-12% at ~32K context.
+- vLLM and TokenSpeed at 8-16 requests: +7-9% thinking, +18-24% thinking off.
+- 1 request = 2 samples per cell: noisy (TokenSpeed thinking 182 -> 255 is not a claim).
+- New weights: func 4/4 and the 1M needle pass on all three; 0 request errors. Quality not rerun (target weights
+  unchanged). Not remeasured: the decode, prefill, multimodal and KV tables above.
+
 ## History (lab log)
 
 - 2026-12-04: compose + bench; downloads and the TokenSpeed SM120 build started.
@@ -648,3 +681,4 @@ fixes for multimodal under load.
   Fixes it forced: `sglang-vitchunk` (4 concurrent max images OOM'd SGLang at mem 0.91), vLLM MTP util 0.95
   (extensible KV cache caps torch below the max-image ViT peak), vLLM Rust frontend video/body limits. Quality equal
   (macro +0.27 [-0.92, +1.52]); SGLang faster decode/concurrency, vLLM faster prefill.
+- 2026-12-10: checkpoint pin moved to @96ea0a85 (new MTP shards), measured on SGLang, vLLM and TokenSpeed MTP.

@@ -1,0 +1,6 @@
+tokenspeed-new think   C=1  agg    255  steady    257  per   257 t/s  ttft p50 0.05 max 0.05s  prompt 69  ok 2/2 err 0
+tokenspeed-new think   C=8  agg    790  steady    882  per   111 t/s  ttft p50 0.07 max 0.08s  prompt 65  ok 16/16 err 0
+tokenspeed-new think   C=16 agg   1167  steady   1287  per    80 t/s  ttft p50 0.09 max 0.09s  prompt 63  ok 32/32 err 0
+tokenspeed-new nothink C=1  agg    299  steady    301  per   301 t/s  ttft p50 0.05 max 0.05s  prompt 70  ok 2/2 err 0
+tokenspeed-new nothink C=8  agg   1112  steady   1159  per   147 t/s  ttft p50 0.07 max 0.07s  prompt 66  ok 16/16 err 0
+tokenspeed-new nothink C=16 agg   1652  steady   1750  per   110 t/s  ttft p50 0.09 max 0.09s  prompt 64  ok 32/32 err 0

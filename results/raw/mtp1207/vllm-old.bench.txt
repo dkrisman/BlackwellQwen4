@@ -1,0 +1,5 @@
+vllm-old func reasoning_split: OK
+vllm-old func thinking_off: OK
+vllm-old func tool_nonstream: OK
+vllm-old func tool_stream: OK
+vllm-old needle @1019375 tok: OK ('falcon-willow-766')

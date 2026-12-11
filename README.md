@@ -17,7 +17,7 @@ images and video, and paired quality. Includes every config change and patch we 
 |---|---|
 | GPU | RTX PRO 6000 Blackwell Workstation Edition, 96 GB, SM120, power limit 450 W, driver 580.196.11 (CUDA 13.0) |
 | host | Ryzen 9 7950X3D, 124 GiB RAM, Ubuntu 24.04, kernel 7.0, Docker 29.10; engines capped at 64 GiB host RAM |
-| model | [Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) @4d35041f (35B total / 3B active, 20B n-gram embedding table in host RAM, 2B MTP head, vision tower) |
+| model | [Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) @96ea0a85 since 2026-12-10; results below use @4d35041f unless marked (only the 3 MTP shards and the README differ) (35B total / 3B active, 20B n-gram embedding table in host RAM, 2B MTP head, vision tower) |
 | drafter | [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) @cb9d9b2 |
 | vLLM | `vllm/vllm-openai:qwen4` (0.1.dev26393+gf247de72b), digest `sha256:63a160da...`; the compose now defaults to the public `vllm/vllm-openai:nightly-c0e35334b8c4...` (same config passes, KV -4.5%; RESULTS.md "vLLM compose on the public nightly") |
 | SGLang | `lmsysorg/sglang:qwen4` (0.5.24.dev1+gcd1dc28), digest `sha256:a574b8c4...`; the compose runs `local/sglang:qwen4-stack-3` = that digest + fork branch `qwen4-stack` (tag `bq4-2`, on `qwen4` @ `1aa4540d`), built by [docker/sglang-stack](docker/sglang-stack) |
@@ -27,7 +27,7 @@ images and video, and paired quality. Includes every config change and patch we 
 
 - **SGLang**: best all-round. Fastest decode and concurrency, lowest host RAM, DFlash2 from the published image.
 - **vLLM**: fastest prefill (1M prompt in ~51 s vs ~58 s), most KV room, least setup friction for text.
-- **DFlash2** (any stack): ~1.6x on code and math (410-485 tok/s single stream). No gain on prose, and 5-20% less
+- **DFlash2** (any stack): ~1.6x on code and math vs the old MTP weights (410-485 tok/s single stream). No gain on prose, and 5-20% less
   aggregate throughput at 16 streams.
 - **TokenSpeed**: works, but needed a source build plus 7 fixes on SM120, and has the slowest prefill (1M in 86 s
   after our kernel tune).
@@ -37,7 +37,8 @@ images and video, and paired quality. Includes every config change and patch we 
 
 ## Results
 
-Current defaults, one cold boot per stack (2026-12-05, `results/raw/cmp-*`). TokenSpeed from 2026-12-04 runs.
+Current defaults, one cold boot per stack (2026-12-05, `results/raw/cmp-*`). TokenSpeed from 2026-12-04 runs. All with
+the old MTP weights (@4d35041f), so the MTP columns understate current speed: see [New MTP weights](#new-mtp-weights).
 
 ### Text
 
@@ -54,6 +55,24 @@ Current defaults, one cold boot per stack (2026-12-05, `results/raw/cmp-*`). Tok
 
 Tool calls (streaming and not), thinking split, thinking off and a passphrase needle at 50% of a 1M prompt pass on
 every stack.
+
+### New MTP weights
+
+Qwen replaced the MTP head on 2026-12-07 (@96ea0a85). Parallel coding requests ([bench/codeconc.py](bench/codeconc.py),
+2048 max tokens, 2026-12-10), old vs new weights by number of requests:
+
+| total tok/s, old -> new | 1 | 8 | 16 |
+|---|---|---|---|
+| SGLang, thinking | 200 -> 210 | 846 -> 902 | 1239 -> 1339 |
+| SGLang, thinking off | 264 -> 314 | 1105 -> 1354 | 1586 -> 1944 |
+| vLLM, thinking | 222 -> 261 | 760 -> 816 | 1142 -> 1245 |
+| vLLM, thinking off | 266 -> 322 | 977 -> 1158 | 1419 -> 1753 |
+| TokenSpeed, thinking | 182 -> 255 | 725 -> 790 | 1074 -> 1167 |
+| TokenSpeed, thinking off | 252 -> 299 | 942 -> 1112 | 1329 -> 1652 |
+
+At 8-16 requests: +7-9% with thinking, +18-24% with thinking off, on all three engines. The 1-request column is two
+requests per cell, so it is noisy. Tool calls, thinking split and the 1M needle pass; quality was not rerun (the
+target weights are unchanged). DFlash2 does not use the MTP head. Full numbers: RESULTS.md "New MTP weights".
 
 ### Images and video
 
@@ -128,7 +147,7 @@ cp .env.example .env    # set QWEN4_ROOT
 ```
 
 ```bash
-uvx --from huggingface_hub hf download Qwen/Qwen4-35B-A3B-FP8 --revision 4d35041fcd017a5608bd83bb65388757919d029c --local-dir $QWEN4_ROOT/Qwen4-35B-A3B-FP8
+uvx --from huggingface_hub hf download Qwen/Qwen4-35B-A3B-FP8 --revision 96ea0a8503cae69ab63ba4710bce595e50d2998e --local-dir $QWEN4_ROOT/Qwen4-35B-A3B-FP8
 ```
 
 ```bash

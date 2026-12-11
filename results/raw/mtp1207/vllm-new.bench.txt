@@ -1,0 +1,5 @@
+vllm-new func reasoning_split: OK
+vllm-new func thinking_off: OK
+vllm-new func tool_nonstream: OK
+vllm-new func tool_stream: OK
+vllm-new needle @1019375 tok: OK ('meadow-cobalt-187')
